@@ -168,7 +168,7 @@
   .seg input[type=date]{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
   .daybar{margin-bottom:12px}
   .filter-seg button{flex:1 1 0;min-width:0;padding:9px 4px;gap:4px;font-size:12.5px}
-  .filter-seg .cnt{min-width:18px;height:18px;padding:0 5px;font-size:10.5px}
+  .filter-seg .cnt{min-width:18px;height:18px;padding:0 5px;font-size:11px}
 
   /* ===== Lauki ===== */
   .field{margin-bottom:16px}
@@ -273,7 +273,7 @@
   .jrow-h b i{width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;font-style:normal;font-size:12px;color:#fff;background:linear-gradient(145deg,var(--brand-2),var(--brand-dark))}
   .jrow .field{margin-bottom:12px}
   .jrow .field:last-child{margin-bottom:0}
-  .jdel{border:0;background:none;color:var(--red);font-weight:800;font-size:13px;cursor:pointer}
+  .jdel{border:0;background:none;color:var(--red);font-weight:800;font-size:13px;cursor:pointer;min-height:44px;padding:0 8px}
 
   /* ===== Kartītes ===== */
   .list{display:flex;flex-direction:column;gap:12px}
@@ -971,6 +971,7 @@ function placeTabs(){
 addEventListener('resize', placeTabs);
 $('refreshBtn').onclick = async () => { if(!S.user) return; const b=$('refreshBtn'); b.classList.add('spin'); try{ if(S.view==='edit'&&S.id&&!S.dirty) await openBudget(S.id,S.histVer); else if(S.view!=='edit') await load(); } finally { b.classList.remove('spin'); } };
 $('backBtn').onclick = () => switchView('list');
+document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if ($('sheet') && $('sheet').classList.contains('open')) closeSheet(); else if (S.view === 'edit') $('backBtn').click(); });
 $('helpBtn').onclick = () => {
   if(!S.user) return openSheet(`<h3>SH | Budžets</h3><p class="lead">Sanitārās apkopes tāmes pēc MK 408 (poz. 1.1.). Ienāciet ar savu PIN kodu — to izsniedz admins.</p><button class="btn btn-glass btn-block" onclick="closeSheet()">Aizvērt</button>`, true);
   openSheet(`<h3>${esc(S.user.name)}</h3><p class="lead">Profils: <b>${roleLabel(S.user.role)}</b></p>
@@ -1507,7 +1508,7 @@ const PANES={
 /* ---- AI: kadastrs ---- */
 const KAD_BM = "javascript:(function(){var s=document.createElement('script');s.src='https://vaitkevix.github.io/budzets/kadastrs.js?'+Date.now();document.body.appendChild(s)})()";
 function kadHelp(){ return `<div class="ai-prev" style="margin-top:14px"><b>Precīzāk — telpas no kadastrs.lv (ar Smart-ID)</b>
-  <div style="display:block;color:var(--ink-2);padding:6px 0">1) Ievelciet šo pogu pārlūka grāmatzīmju joslā: <a class="chip-link" style="min-height:34px;padding:6px 12px" href="${KAD_BM}" onclick="event.preventDefault();toast('Ievelciet pogu grāmatzīmju joslā','err')">SH Kadastrs</a><br>
+  <div style="display:block;color:var(--ink-2);padding:6px 0">1) Ievelciet šo pogu pārlūka grāmatzīmju joslā: <a class="chip-link" style="min-height:44px;padding:6px 12px" href="${KAD_BM}" onclick="event.preventDefault();toast('Ievelciet pogu grāmatzīmju joslā','err')">SH Kadastrs</a><br>
   2) kadastrs.lv ar Smart-ID atveriet būvi (Meklēt būves) un spiediet «SH Kadastrs».<br>3) Spiediet «Atvērt Budžetā» — jauns budžets ar dzīvokļiem, telpām pa zonām un teritoriju.</div></div>`; }
 function aiSheet(){
   openSheet(`<h3>${IC.spark} Kadastra dati → forma</h3>
