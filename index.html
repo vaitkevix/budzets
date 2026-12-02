@@ -1459,16 +1459,17 @@ const PANES={
       ${S.ro?'':`<button class="btn btn-primary btn-block" onclick="setSec('platibas')">Tālāk: platības</button>`}</div>`;
   },
   platibas(c){
-    const COLS='minmax(160px,1fr) 240px 110px 40px';
+    const COLS='minmax(200px,1fr) 260px 120px 32px';
     const row=(z,i)=>`<div class="ct-row" style="--cols:${COLS}">
       <div class="cell c-s5" data-l="Zona">${ci(`telpas.${i}.nosaukums`,{ph:'piem. Kāpņu telpas',ch:1})}</div>
-      <div class="cell c-del"><button class="ct-x" onclick="delRow('telpas',${i})" aria-label="Dzēst">${IC.x}</button></div>
+      <div class="cell c-del c-mob"><button class="ct-x" onclick="delRow('telpas',${i})" aria-label="Dzēst">${IC.x}</button></div>
       <div class="cell c-s4" data-l="Tips"><select class="select ci" onchange="setTips(${i},this.value)">
         <option value="iek" ${z.tips==='iek'?'selected':''}>Koplietošanas iekštelpa</option>
         <option value="cieti" ${z.tips==='cieti'?'selected':''}>Teritorija — cietie segumi</option>
         <option value="zale" ${z.tips==='zale'?'selected':''}>Teritorija — zālāji</option>
         <option value="gar" ${z.tips==='gar'?'selected':''}>Garāža / pazemes stāvvieta</option></select></div>
-      <div class="cell" data-l="m²">${ci(`telpas.${i}.m2`,{t:'n'})}</div></div>`;
+      <div class="cell" data-l="m²">${ci(`telpas.${i}.m2`,{t:'n'})}</div>
+      <div class="cell c-del c-desk"><button class="ct-x" onclick="delRow('telpas',${i})" aria-label="Dzēst">${IC.x}</button></div></div>`;
     const head=`<div class="ct-row ct-head" style="--cols:${COLS}"><span>Zona</span><span>Tips</span><span class="r">m²</span><span></span></div>`;
     const grp=t=>{ const r=S.d.telpas.map((z,i)=>(t==='ter'?(z.tips==='cieti'||z.tips==='zale'):z.tips===t)?row(z,i):'').join(''); return r?`<div class="ct">${head}${r}</div>`:''; };
     return vh('Platības','Koplietošanas telpas un teritorija — no tām rēķinās darbi.')+kadCard()+(S.ro?'':`<div class="card panel" style="margin-bottom:12px">${aiBtn()}</div>`)+
