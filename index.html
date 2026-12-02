@@ -501,6 +501,42 @@
   .hist .st{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;margin-right:4px;vertical-align:-4px}
   .hist .st svg{width:12px;height:12px}
   .st.ok{background:var(--green-soft);color:var(--green)} .st.bad{background:var(--red-soft);color:var(--red)} .st.wait{background:var(--surface-2);color:var(--ink-3)}
+  /* Kompaktās tabulas (Darbi, Sezonālie, Inventārs, Platības): datorā rindas kā Excel, telefonā 2–3 rindu kartīte */
+  .ct{margin:0 0 10px;border-radius:var(--r-sm,10px);background:var(--sh-surf,var(--surface));border:1px solid var(--g-brd-2);overflow:hidden}
+  .ct-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px 8px;align-items:center;padding:10px 10px;border-top:1px solid var(--line)}
+  .ct-row:first-child{border-top:0}
+  .ct-row.off>.cell:not(.c-on){opacity:.5}
+  .ct-head{display:none}
+  .ct .cell{min-width:0;grid-column:span 2}
+  .ct .c-on{grid-column:span 1;display:flex;align-items:center}
+  .ct .c-nm{grid-column:span 4}.ct .c-s3{grid-column:span 3}.ct .c-s4{grid-column:span 4}.ct .c-s5{grid-column:span 5}.ct .c-s6{grid-column:span 6}
+  .ct .c-del{grid-column:span 1;display:flex;justify-content:flex-end}
+  .ct .cell[data-l]::before{content:attr(data-l);display:block;font-size:11px;font-weight:700;color:var(--ink-3);margin:0 0 3px 2px}
+  .ct .ci{min-height:38px;padding:7px 9px;font-size:14px;border-radius:8px!important;background-color:var(--sh-surf-2,var(--surface-2))!important}
+  .ct .ci:hover{border-color:var(--line-2)!important}
+  .ct-row{align-items:end}
+  .ct .c-nm[data-l]::before{display:none}
+  .ct .c-s3 .ro-v{min-height:24px}
+  .ct .select.ci{padding-right:24px;background-position:right 8px center}
+  .ct .ro-v{display:flex;align-items:center;min-height:38px;padding:0 4px;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ct .ro-v.mut{font-weight:600;color:var(--ink-2)}
+  .ct .sw{width:40px;height:24px}.ct .sw i::after{width:18px;height:18px}.ct .sw input:checked+i::after{transform:translateX(16px)}
+  .ct-x{width:32px;height:32px;border:0;border-radius:50%;background:none;color:var(--ink-3);display:grid;place-items:center;cursor:pointer}
+  .ct-x:hover{background:var(--red-soft);color:var(--red)}
+  .ct .num{text-align:right}
+  .ct .c-desk{display:none}
+  @media (min-width:1000px){ .app main:has(.ct){max-width:1240px} }
+  @media (min-width:760px){
+    .ct-row{grid-template-columns:var(--cols);padding:4px 8px;gap:6px}
+    .ct .cell,.ct .c-on,.ct .c-nm,.ct .c-s3,.ct .c-s4,.ct .c-s5,.ct .c-s6,.ct .c-del{grid-column:auto}
+    .ct .cell[data-l]::before{display:none}
+    .ct-row{align-items:center}
+    .ct-head{display:grid;padding:8px 8px 6px;background:transparent;font-size:11px;font-weight:700;color:var(--ink-3)}
+    .ct-head span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .ct-head .r{text-align:right}
+    .ct .ro-v{justify-content:flex-end}
+    .ct .c-mob{display:none}.ct .c-desk{display:flex}
+  }
   /* Datorā cilnes augšā zem virsraksta — kā Izvešanas pieteikumos */
   @media (min-width:760px){
     .topbar .tabs{position:relative;left:auto;right:auto;bottom:auto;max-width:none;margin:10px 0 2px;border-radius:var(--r-pill,999px);background:var(--surface-2);
@@ -1373,6 +1409,7 @@ async function mlLoad(adrese){
   toast('Ielādēju Mājas lietas datus…');
   try{ const r=await api('mlKad',{adrese}); kadStart(r.kad); }catch(err){ toast(netMsg(err),'err'); }
 }
+const ci=(p,o)=>inp(p,o).replace('class="input','class="input ci');
 const fld=(label,html,hint)=>`<div class="field"><span class="label">${label}</span>${html}${hint?`<div class="hint">${hint}</div>`:''}</div>`;
 const sw=(p,on)=>`<label class="sw"><input type="checkbox" data-p="${p}" ${on?'checked':''} onchange="onIn(this,true)"><i></i></label>`;
 function srcOptions(sel, manualLabel){
@@ -1422,15 +1459,18 @@ const PANES={
       ${S.ro?'':`<button class="btn btn-primary btn-block" onclick="setSec('platibas')">Tālāk: platības</button>`}</div>`;
   },
   platibas(c){
-    const row=(z,i)=>`<div class="jrow"><div class="jrow-h"><b><i>${i+1}</i>${z.tips==='iek'?'Iekštelpa':z.tips==='gar'?'Garāža':'Teritorija'}</b><button class="jdel" onclick="delRow('telpas',${i})">Dzēst</button></div>
-      ${fld('Zonas nosaukums',inp(`telpas.${i}.nosaukums`,{ph:'piem. Kāpņu telpas',ch:1}))}
-      <div class="g2"><div class="field"><span class="label">Tips</span><select class="select" onchange="setTips(${i},this.value)">
+    const COLS='minmax(160px,1fr) 240px 110px 40px';
+    const row=(z,i)=>`<div class="ct-row" style="--cols:${COLS}">
+      <div class="cell c-s5" data-l="Zona">${ci(`telpas.${i}.nosaukums`,{ph:'piem. Kāpņu telpas',ch:1})}</div>
+      <div class="cell c-del"><button class="ct-x" onclick="delRow('telpas',${i})" aria-label="Dzēst">${IC.x}</button></div>
+      <div class="cell c-s4" data-l="Tips"><select class="select ci" onchange="setTips(${i},this.value)">
         <option value="iek" ${z.tips==='iek'?'selected':''}>Koplietošanas iekštelpa</option>
         <option value="cieti" ${z.tips==='cieti'?'selected':''}>Teritorija — cietie segumi</option>
         <option value="zale" ${z.tips==='zale'?'selected':''}>Teritorija — zālāji</option>
         <option value="gar" ${z.tips==='gar'?'selected':''}>Garāža / pazemes stāvvieta</option></select></div>
-        ${fld('Platība, m²',inp(`telpas.${i}.m2`,{t:'n'}))}</div></div>`;
-    const grp=t=>S.d.telpas.map((z,i)=>(t==='ter'?(z.tips==='cieti'||z.tips==='zale'):z.tips===t)?row(z,i):'').join('');
+      <div class="cell" data-l="m²">${ci(`telpas.${i}.m2`,{t:'n'})}</div></div>`;
+    const head=`<div class="ct-row ct-head" style="--cols:${COLS}"><span>Zona</span><span>Tips</span><span class="r">m²</span><span></span></div>`;
+    const grp=t=>{ const r=S.d.telpas.map((z,i)=>(t==='ter'?(z.tips==='cieti'||z.tips==='zale'):z.tips===t)?row(z,i):'').join(''); return r?`<div class="ct">${head}${r}</div>`:''; };
     return vh('Platības','Koplietošanas telpas un teritorija — no tām rēķinās darbi.')+kadCard()+(S.ro?'':`<div class="card panel" style="margin-bottom:12px">${aiBtn()}</div>`)+
       `<div class="section-t">Koplietošanas iekštelpas <span data-o="iek">${OUT.iek(c)}</span></div>${grp('iek')}
       <div class="section-t">Teritorija <span data-o="ter">${OUT.ter(c)}</span></div>${grp('ter')}
@@ -1442,36 +1482,57 @@ const PANES={
         ${fld('Dzīvokļu m²',inp('objekts.lietderiga',{t:'n'}),'€ / m² rādītājam')}</div></div>`;
   },
   darbi(c){
-    const it=(w,i,n)=>`<div class="jrow ${w.on?'':'off'}"><div class="jrow-h"><b><i>${n}</i>${esc(w.izp)}</b>${sw(`darbi.${i}.on`,w.on)}<button class="jdel" onclick="delRow('darbi',${i})">Dzēst</button></div>
-      ${fld('Darbs',inp(`darbi.${i}.nosaukums`,{ph:'Darba nosaukums'}))}
-      <div class="g2"><div class="field"><span class="label">Izpildītājs</span><select class="select" data-p="darbi.${i}.izp" onchange="onIn(this,true)"><option ${w.izp==='Apkopēja'?'selected':''}>Apkopēja</option><option ${w.izp==='Sētnieks'?'selected':''}>Sētnieks</option></select></div>
-        <div class="field"><span class="label">Zona</span><select class="select" data-p="darbi.${i}.zona" onchange="onIn(this,true)"><option ${w.zona==='iekštelpas'?'selected':''}>iekštelpas</option><option ${w.zona==='teritorija'?'selected':''}>teritorija</option></select></div></div><div class="gap"></div>
-      <div class="field"><span class="label">Platība no</span><select class="select" data-p="darbi.${i}.src" onchange="onIn(this,true)">${srcOptions(w.src,'Ievadīt m² manuāli')}</select></div>
-      <div class="g3">${w.src?`<div class="field"><span class="label">m²</span><div class="input num" style="opacity:.8" data-o="area" data-k="${w.id}">${OUT.area(c,w.id)}</div></div>`:fld('m²',inp(`darbi.${i}.m2`,{t:'n'}))}
-        ${fld('Reizes / mēn.',inp(`darbi.${i}.reizes`,{t:'n'}))}${fld('Ražība m²/h',inp(`darbi.${i}.raziba`,{t:'n'}))}</div>
-      <div class="jres"><span class="chip" data-o="h" data-k="${w.id}">${OUT.h(c,w.id)}</span><span class="chip crew" data-o="cost" data-k="${w.id}">${OUT.cost(c,w.id)}</span></div></div>`;
-    let n=0; const g=z=>S.d.darbi.map((w,i)=>w.zona===z?it(w,i,++n):'').join('');
+    const COLS='44px minmax(220px,1fr) 108px 108px 160px 70px 62px 66px 64px 88px 32px';
+    const sel=(p,v,opts)=>`<select class="select ci" data-p="${p}" onchange="onIn(this,true)">${opts.map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('')}</select>`;
+    const it=(w,i)=>`<div class="ct-row ${w.on?'':'off'}" style="--cols:${COLS}">
+      <div class="cell c-on">${sw(`darbi.${i}.on`,w.on)}</div>
+      <div class="cell c-nm" data-l="Darbs">${ci(`darbi.${i}.nosaukums`,{ph:'Darba nosaukums'})}</div>
+      <div class="cell c-del c-mob"><button class="ct-x" onclick="delRow('darbi',${i})" aria-label="Dzēst">${IC.x}</button></div>
+      <div class="cell c-s3" data-l="Izpildītājs">${sel(`darbi.${i}.izp`,w.izp,['Apkopēja','Sētnieks'])}</div>
+      <div class="cell c-s3" data-l="Zona">${sel(`darbi.${i}.zona`,w.zona,['iekštelpas','teritorija'])}</div>
+      <div class="cell c-s6" data-l="Platība no"><select class="select ci" data-p="darbi.${i}.src" onchange="onIn(this,true)">${srcOptions(w.src,'Ievadīt m²')}</select></div>
+      <div class="cell" data-l="m²">${w.src?`<div class="ro-v mut" data-o="area" data-k="${w.id}">${OUT.area(c,w.id)}</div>`:ci(`darbi.${i}.m2`,{t:'n'})}</div>
+      <div class="cell" data-l="Reizes / mēn.">${ci(`darbi.${i}.reizes`,{t:'n'})}</div>
+      <div class="cell" data-l="m²/h">${ci(`darbi.${i}.raziba`,{t:'n'})}</div>
+      <div class="cell c-s3"><div class="ro-v mut" data-o="h" data-k="${w.id}">${OUT.h(c,w.id)}</div></div>
+      <div class="cell c-s3"><div class="ro-v" data-o="cost" data-k="${w.id}">${OUT.cost(c,w.id)}</div></div>
+      <div class="cell c-del c-desk"><button class="ct-x" onclick="delRow('darbi',${i})" aria-label="Dzēst">${IC.x}</button></div></div>`;
+    const head=`<div class="ct-row ct-head" style="--cols:${COLS}"><span></span><span>Darbs</span><span>Izpildītājs</span><span>Zona</span><span>Platība no</span><span class="r">m²</span><span class="r">Reizes</span><span class="r">m²/h</span><span class="r">h</span><span class="r">€ mēn.</span><span></span></div>`;
+    const g=z=>{ const r=S.d.darbi.map((w,i)=>w.zona===z?it(w,i):'').join(''); return r?`<div class="ct">${head}${r}</div>`:''; };
     return vh('Regulārie darbi',`Stundas = m² × reizes ÷ ražība × (1 + ${pct(S.d.param.neprod,0)} neproduktīvais laiks). Pilnā stundas cena: apkopēja <b data-o="fullA">${OUT.fullA(c)}</b>, sētnieks <b data-o="fullS">${OUT.fullS(c)}</b>.`)+
       `<div class="section-t">Iekštelpas</div>${g('iekštelpas')}<div class="section-t">Teritorija</div>${g('teritorija')}
       <button class="more-btn" onclick="addRow('darbi')">${IC.plus.replace('<svg','<svg width="18" height="18"')}Pievienot darbu</button>
       <div class="card panel"><div class="sumline"><span>Kopā (ieslēgtie)</span><b data-o="darbiSum">${OUT.darbiSum(c)}</b></div></div>`;
   },
   sezon(c){
-    const it=(x,i)=>`<div class="jrow ${x.on?'':'off'}"><div class="jrow-h"><b><i>${i+1}</i>Sezonālais darbs</b>${sw(`sezon.${i}.on`,x.on)}<button class="jdel" onclick="delRow('sezon',${i})">Dzēst</button></div>
-      ${fld('Darbs',inp(`sezon.${i}.nosaukums`,{ph:'Sezonālais darbs'}))}
-      <div class="field"><span class="label">Platība / daudzums no</span><select class="select" data-p="sezon.${i}.src" onchange="onIn(this,true)">${srcOptions(x.src,'Ievadīt manuāli (m² vai gab.)')}</select></div>
-      <div class="g3">${x.src?`<div class="field"><span class="label">m²</span><div class="input num" style="opacity:.8" data-o="area" data-k="${x.id}">${OUT.area(c,x.id)}</div></div>`:fld('m² / gab.',inp(`sezon.${i}.m2`,{t:'n'}))}
-        ${fld('Cena reizē, €',inp(`sezon.${i}.cena`,{t:'n'}))}${fld('Reizes gadā',inp(`sezon.${i}.reizes`,{t:'n'}))}</div>
-      <div class="jres"><span class="chip">gadā&nbsp;<b data-o="gada" data-k="${x.id}">${OUT.gada(c,x.id)}</b></span><span class="chip crew" data-o="men" data-k="${x.id}">${OUT.men(c,x.id)}</span></div></div>`;
-    return vh('Sezonālie darbi','Summa gadā sadalīta pa 12 mēnešiem.')+S.d.sezon.map(it).join('')+
+    const COLS='44px minmax(160px,1fr) 170px 84px 90px 74px 96px 88px 36px';
+    const it=(x,i)=>`<div class="ct-row ${x.on?'':'off'}" style="--cols:${COLS}">
+      <div class="cell c-on">${sw(`sezon.${i}.on`,x.on)}</div>
+      <div class="cell c-nm" data-l="Darbs">${ci(`sezon.${i}.nosaukums`,{ph:'Sezonālais darbs'})}</div>
+      <div class="cell c-del c-mob"><button class="ct-x" onclick="delRow('sezon',${i})" aria-label="Dzēst">${IC.x}</button></div>
+      <div class="cell c-s6" data-l="Daudzums no"><select class="select ci" data-p="sezon.${i}.src" onchange="onIn(this,true)">${srcOptions(x.src,'Ievadīt (m² vai gab.)')}</select></div>
+      <div class="cell" data-l="m² / gab.">${x.src?`<div class="ro-v mut" data-o="area" data-k="${x.id}">${OUT.area(c,x.id)}</div>`:ci(`sezon.${i}.m2`,{t:'n'})}</div>
+      <div class="cell" data-l="Cena reizē, €">${ci(`sezon.${i}.cena`,{t:'n'})}</div>
+      <div class="cell" data-l="Reizes gadā">${ci(`sezon.${i}.reizes`,{t:'n'})}</div>
+      <div class="cell c-s3"><div class="ro-v mut" data-o="gada" data-k="${x.id}">${OUT.gada(c,x.id)}</div></div>
+      <div class="cell c-s3"><div class="ro-v" data-o="men" data-k="${x.id}">${OUT.men(c,x.id)}</div></div>
+      <div class="cell c-del c-desk"><button class="ct-x" onclick="delRow('sezon',${i})" aria-label="Dzēst">${IC.x}</button></div></div>`;
+    const head=`<div class="ct-row ct-head" style="--cols:${COLS}"><span></span><span>Darbs</span><span>Daudzums no</span><span class="r">m² / gab.</span><span class="r">€ reizē</span><span class="r">Reizes</span><span class="r">Gadā</span><span class="r">€ mēn.</span><span></span></div>`;
+    return vh('Sezonālie darbi','Summa gadā sadalīta pa 12 mēnešiem.')+(S.d.sezon.length?`<div class="ct">${head}${S.d.sezon.map(it).join('')}</div>`:'')+
       `<button class="more-btn" onclick="addRow('sezon')">${IC.plus.replace('<svg','<svg width="18" height="18"')}Pievienot darbu</button>
       <div class="card panel"><div class="sumline"><span>Kopā</span><b data-o="sezSum">${OUT.sezSum(c)}</b></div></div>`;
   },
   inv(c){
+    const COLS='44px minmax(160px,1fr) minmax(140px,1fr) 100px 36px';
+    const head=`<div class="ct-row ct-head" style="--cols:${COLS}"><span></span><span>Pozīcija</span><span>Apraksts</span><span class="r">Cena, €</span><span></span></div>`;
     const lst=(k,title,o)=>`<div class="section-t">${title} <span data-o="${o}">${OUT[o](c)}</span></div>
-      ${S.d[k].map((x,i)=>`<div class="jrow ${x.on?'':'off'}"><div class="jrow-h"><b><i>${i+1}</i>${esc(x.nosaukums||'Pozīcija')}</b>${sw(`${k}.${i}.on`,x.on)}<button class="jdel" onclick="delRow('${k}',${i})">Dzēst</button></div>
-        <div class="g2" style="grid-template-columns:1fr 110px">${fld('Pozīcija',inp(`${k}.${i}.nosaukums`,{ph:'Pozīcija',ch:1}))}${fld('Cena, €',inp(`${k}.${i}.cena`,{t:'n'}))}</div><div class="gap"></div>
-        ${fld('Apraksts <span class="opt">· nav obligāti</span>',inp(`${k}.${i}.apraksts`,{ph:'Apraksts'}))}</div>`).join('')}
+      ${S.d[k].length?`<div class="ct">${head}${S.d[k].map((x,i)=>`<div class="ct-row ${x.on?'':'off'}" style="--cols:${COLS}">
+        <div class="cell c-on">${sw(`${k}.${i}.on`,x.on)}</div>
+        <div class="cell c-nm" data-l="Pozīcija">${ci(`${k}.${i}.nosaukums`,{ph:'Pozīcija',ch:1})}</div>
+        <div class="cell c-del c-mob"><button class="ct-x" onclick="delRow('${k}',${i})" aria-label="Dzēst">${IC.x}</button></div>
+        <div class="cell c-s4" data-l="Apraksts">${ci(`${k}.${i}.apraksts`,{ph:'nav obligāti'})}</div>
+        <div class="cell" data-l="Cena, €">${ci(`${k}.${i}.cena`,{t:'n'})}</div>
+        <div class="cell c-del c-desk"><button class="ct-x" onclick="delRow('${k}',${i})" aria-label="Dzēst">${IC.x}</button></div></div>`).join('')}</div>`:''}
       <button class="more-btn" onclick="addRow('${k}')">${IC.plus.replace('<svg','<svg width="18" height="18"')}Pievienot</button>`;
     return vh('Inventārs','Ieslēgtās pozīcijas sadala nolietojumā pa mēnešiem.')+lst('invIek','Iekštelpu uzkopšanai','invI')+lst('invPag','Pagalma uzkopšanai','invP')+
       `<div class="card panel"><div class="g2">${fld('Nolietojums, mēn.',inp('param.invMen',{t:'n'}))}<div class="field"><span class="label">Tāmē</span><div class="input" data-o="inv">${OUT.inv(c)}</div></div></div></div>`;
