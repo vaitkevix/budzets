@@ -525,13 +525,13 @@
   .ct-x:hover{background:var(--red-soft);color:var(--red)}
   .ct .num{text-align:right}
   .ct .c-desk{display:none}
-  @media (min-width:1000px){ .app main:has(.ct){max-width:1240px} }
+  @media (min-width:1000px){ .app main:has(.ct){max-width:1320px} }
   @media (min-width:760px){
-    .ct-row{grid-template-columns:var(--cols);padding:4px 8px;gap:6px}
+    .ct-row{grid-template-columns:var(--cols);padding:7px 14px;gap:14px}
     .ct .cell,.ct .c-on,.ct .c-nm,.ct .c-s3,.ct .c-s4,.ct .c-s5,.ct .c-s6,.ct .c-del{grid-column:auto}
     .ct .cell[data-l]::before{display:none}
     .ct-row{align-items:center}
-    .ct-head{display:grid;padding:8px 8px 6px;background:transparent;font-size:11px;font-weight:700;color:var(--ink-3)}
+    .ct-head{display:grid;padding:10px 14px 6px;background:transparent;font-size:11px;font-weight:700;color:var(--ink-3)}
     .ct-head span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .ct-head .r{text-align:right}
     .ct .ro-v{justify-content:flex-end}
@@ -1483,7 +1483,7 @@ const PANES={
         ${fld('Dzīvokļu m²',inp('objekts.lietderiga',{t:'n'}),'€ / m² rādītājam')}</div></div>`;
   },
   darbi(c){
-    const COLS='44px minmax(220px,1fr) 108px 108px 160px 70px 62px 66px 64px 88px 32px';
+    const COLS='44px minmax(220px,1fr) 116px 116px 170px 76px 66px 72px 64px 92px 32px';
     const sel=(p,v,opts)=>`<select class="select ci" data-p="${p}" onchange="onIn(this,true)">${opts.map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('')}</select>`;
     const it=(w,i)=>`<div class="ct-row ${w.on?'':'off'}" style="--cols:${COLS}">
       <div class="cell c-on">${sw(`darbi.${i}.on`,w.on)}</div>
