@@ -502,7 +502,7 @@
   .hist .st svg{width:12px;height:12px}
   .st.ok{background:var(--green-soft);color:var(--green)} .st.bad{background:var(--red-soft);color:var(--red)} .st.wait{background:var(--surface-2);color:var(--ink-3)}
   /* Kompaktās tabulas (Darbi, Sezonālie, Inventārs, Platības): datorā rindas kā Excel, telefonā 2–3 rindu kartīte */
-  .ct{margin:0 0 10px;border-radius:var(--r-sm,10px);background:var(--sh-surf,var(--surface));border:1px solid var(--g-brd-2);overflow:hidden}
+  .ct{margin:0 0 10px;border-radius:10px;background:var(--sh-surf,var(--surface));border:1px solid var(--g-brd-2);overflow:hidden}
   .ct-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px 8px;align-items:center;padding:10px 10px;border-top:1px solid var(--line)}
   .ct-row:first-child{border-top:0}
   .ct-row.off>.cell:not(.c-on){opacity:.5}
@@ -512,7 +512,7 @@
   .ct .c-nm{grid-column:span 4}.ct .c-s3{grid-column:span 3}.ct .c-s4{grid-column:span 4}.ct .c-s5{grid-column:span 5}.ct .c-s6{grid-column:span 6}
   .ct .c-del{grid-column:span 1;display:flex;justify-content:flex-end}
   .ct .cell[data-l]::before{content:attr(data-l);display:block;font-size:11px;font-weight:700;color:var(--ink-3);margin:0 0 3px 2px}
-  .ct .ci{min-height:38px;padding:7px 9px;font-size:14px;border-radius:8px!important;background-color:var(--sh-surf-2,var(--surface-2))!important}
+  html[data-sh] .ct .ci,.ct .ci{min-height:38px;padding:7px 9px;font-size:14px;border-radius:6px!important;background-color:var(--sh-surf-2,var(--surface-2))!important}
   .ct .ci:hover{border-color:var(--line-2)!important}
   .ct-row{align-items:end}
   .ct .c-nm[data-l]::before{display:none}
