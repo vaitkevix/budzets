@@ -128,10 +128,29 @@
     try {
       if (!/kadastrs\.lv/.test(location.hostname)) return fail('Atver šo grāmatzīmi kadastrs.lv būves lapā (ar Smart-ID pieslēgšanos).');
       let doc = document;
+      const pv = (d) => [...d.querySelectorAll('a')].find(a => /buildings\/physical_view/.test(a.href)) || [...d.querySelectorAll('a')].find(a => /physical_view/.test(a.href));
+      const noLogin = /Pieslēgties ar/.test(document.body.innerText) && !/Iziet|Atslēgties/.test(document.body.innerText);
       if (!/physical_view/.test(location.href)) {
-        const a = [...document.querySelectorAll('a')].find(a => /buildings\/physical_view/.test(a.href)) || [...document.querySelectorAll('a')].find(a => /physical_view/.test(a.href));
-        if (!a) return fail('Atver būvi kadastrs.lv (Meklēt būves → būve) un spied grāmatzīmi vēlreiz.');
-        st('Atveru objektu sarakstu…', 5); doc = await get(a.href);
+        let a = pv(document);
+        if (!a) {
+          /* Meklēšanas rezultātu saraksts — ļauj izvēlēties būvi, tad atver tās lapu fonā */
+          const seenB = {};
+          const list = [...document.querySelectorAll('a')].filter(x => /^\d{14}$/.test(x.textContent.trim()) && !seenB[x.textContent.trim()] && (seenB[x.textContent.trim()] = 1))
+            .map(x => { const tr = x.closest('tr'); return { t: x.textContent.trim(), h: x.href, adr: tr ? (tr.textContent.match(/[A-ZĀČĒĢĪĶĻŅŠŪŽ][^\n]*?, LV-\d{4}/) || [''])[0] : '' }; });
+          if (!list.length) return fail((noLogin ? 'Vispirms pieslēdzies ar Latvija.lv (Smart-ID). ' : '') + 'Atver būvi kadastrs.lv (Meklēt būves → būve) un spied pogu vēlreiz.');
+          st((noLogin ? '<span class="err">Neesi pieslēdzies — telpu grupas var nebūt redzamas. Pieslēdzies ar Latvija.lv.</span><span class="mut"></span>' : '') +
+            '<b>Izvēlies būvi</b><span class="mut">Atrastas ' + list.length + ' būves.</span>' +
+            list.slice(0, 30).map((b, i) => '<label class="pick"><input type="radio" name="shkb" data-i="' + i + '"' + (i ? '' : ' checked') + '><span><b>' + esc(b.t) + '</b><small>' + esc(b.adr || '—') + '</small></span></label>').join('') +
+            '<button class="btn p full" id="shk_go">Nolasīt</button>', 3);
+          await new Promise(res => { box.querySelector('#shk_go').onclick = res; });
+          const pick = list[+box.querySelector('input[name=shkb]:checked').dataset.i];
+          st('Atveru būvi ' + esc(pick.t) + '…', 4);
+          const d0 = await get(pick.h);
+          a = pv(d0);
+          if (!a) { if ([...d0.querySelectorAll('a')].some(x => /^\d{17}$/.test(x.textContent.trim()) || /^\d{11}$/.test(x.textContent.trim()))) doc = d0;
+            else return fail((noLogin ? 'Vispirms pieslēdzies ar Latvija.lv (Smart-ID). ' : '') + 'Neizdevās atvērt būves datus.'); }
+        }
+        if (a) { st('Atveru objektu sarakstu…', 5); doc = await get(a.href); }
       }
       const seen = {};
       const rows = [...doc.querySelectorAll('tr')].filter(tr => !tr.querySelector('tr')).map(tr => { const a = tr.querySelector('a'); const t = a && a.textContent.trim(); return a && /^\d{11}(\d{3}(\d{3})?)?$/.test(t) ? { t, h: a.href, row: tr.textContent.replace(/\s+/g, ' ') } : null; }).filter(r => r && !seen[r.t] && (seen[r.t] = 1));
