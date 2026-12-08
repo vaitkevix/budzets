@@ -10,37 +10,40 @@
   const root = host.attachShadow ? host.attachShadow({ mode: 'open' }) : host;
   root.innerHTML = '<style>' +
     ':host,.w{all:initial}' +
-    '.w{--acc:#e2ddf2;--bg:#f1f4f2;--surf:#fff;--surf2:#f3f5f4;--ink:#17201c;--ink2:#4a534f;--ink3:#6d7672;--dark:#17201c;--ondark:#fff;--err:#b42318;' +
-      'display:block;max-height:calc(100vh - 32px);overflow:auto;box-sizing:border-box;padding:12px;border-radius:32px;background:var(--bg);color:var(--ink);' +
-      'font:15px/1.45 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 24px 60px -16px rgba(16,32,26,.45)}' +
-    '@media (prefers-color-scheme:dark){.w{--acc:#2c2840;--bg:#0b120f;--surf:#151d1a;--surf2:#1b2521;--ink:#eef2ef;--ink2:#b4bdb8;--ink3:#8b958f;--dark:#eef2ef;--ondark:#0b120f;--err:#ff8a80}}' +
+    '.w{--bg:#f1f4f2;--surf:#fff;--field:#f5f7f6;--line:#dfe5e2;--ink:#17201c;--ink2:#3c4541;--ink3:#59625e;--brand:#0f6b5c;--dark:#17201c;--ondark:#fff;--err:#9b1c1c;--tile1:#f2e8dd;--tile2:#e0cdb8;--glyph:#6e4b2c;' +
+      'display:block;max-height:calc(100vh - 32px);overflow:auto;box-sizing:border-box;padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);' +
+      'font:15px/1.45 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 20px 50px -16px rgba(16,32,26,.35)}' +
+    '@media (prefers-color-scheme:dark){.w{--bg:#0b120f;--surf:#151d1a;--field:#1b2521;--line:#2b3833;--ink:#eef2ef;--ink2:#c9d1cd;--ink3:#9aa49f;--brand:#22a08c;--dark:#eef2ef;--ondark:#0b120f;--err:#f4a3a3;--tile1:#3a3027;--tile2:#3a3027;--glyph:#eadfd3}}' +
     '.w *{box-sizing:border-box;font:inherit;color:inherit}' +
-    '.hero{position:relative;padding:20px 20px 18px;border-radius:28px;background:var(--acc)}' +
-    '.kick{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}' +
-    '.h{display:block;margin-top:4px;font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.1}' +
-    '.x{position:absolute;right:12px;top:12px;width:40px;height:40px;border:0;border-radius:50%;background:var(--surf);cursor:pointer;font-size:20px;line-height:40px;text-align:center;padding:0}' +
-    '.bar{display:block;height:8px;margin-top:16px;border-radius:999px;background:rgba(255,255,255,.55);overflow:hidden}' +
-    '.bar i{display:block;height:100%;width:3%;border-radius:999px;background:var(--dark);transition:width .25s}' +
-    '.card{display:block;margin-top:8px;padding:16px 18px;border-radius:28px;background:var(--surf)}' +
+    '.hero{position:relative;display:flex;align-items:center;gap:12px;padding:0 44px 0 0}' +
+    '.tile{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(var(--tile1),var(--tile2));color:var(--glyph)}' +
+    '.tile svg{width:24px;height:24px}' +
+    '.kick{display:block;font-size:13px;font-weight:600;color:var(--ink3)}' +
+    '.h{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.15}' +
+    '.x{position:absolute;right:0;top:2px;width:40px;height:40px;border:1px solid var(--line);border-radius:12px;background:var(--surf);cursor:pointer;font-size:20px;line-height:38px;text-align:center;padding:0;color:var(--ink2)}' +
+    '.bar{display:block;height:6px;margin-top:14px;border-radius:3px;background:var(--line);overflow:hidden}' +
+    '.bar i{display:block;height:100%;width:3%;border-radius:3px;background:var(--brand);transition:width .25s}' +
+    '.card{display:block;margin-top:12px;padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--surf)}' +
     '.card b{font-weight:800}' +
     '.mut{display:block;margin-top:6px;font-size:13px;color:var(--ink3)}' +
     '.err{color:var(--err);font-weight:700}' +
     '.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}' +
-    '.st{display:block;padding:12px 14px;border-radius:20px;background:var(--surf2)}' +
-    '.st b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.15}' +
-    '.st span{display:block;font-size:12px;font-weight:700;color:var(--ink3)}' +
+    '.st{display:block;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--field)}' +
+    '.st b{display:block;font-size:22px;font-weight:800;letter-spacing:-.01em;line-height:1.15;font-variant-numeric:tabular-nums}' +
+    '.st span{display:block;font-size:12px;font-weight:600;color:var(--ink3)}' +
     '.row{display:flex;gap:8px;margin-top:12px}' +
-    '.btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:0;border-radius:999px;cursor:pointer;font-weight:800;text-decoration:none;text-align:center}' +
-    '.p{flex:1;background:var(--dark);color:var(--ondark)}' +
-    '.s{background:var(--surf2)}' +
+    '.btn{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 18px;border:1px solid transparent;border-radius:12px;cursor:pointer;font-weight:800;text-decoration:none;text-align:center}' +
+    '.p{flex:1;background:var(--brand);color:#fff}' +
+    '.s{background:var(--surf);border-color:var(--line);color:var(--ink)}' +
     '.full{width:100%;margin-top:12px}' +
-    '.pick{display:flex;gap:12px;align-items:flex-start;margin-top:8px;padding:12px 14px;border-radius:20px;background:var(--surf2);cursor:pointer}' +
-    '.pick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--dark);flex:none}' +
+    '.pick{display:flex;gap:12px;align-items:flex-start;margin-top:8px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surf);cursor:pointer}' +
+    '.pick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--brand);flex:none}' +
     '.pick small{display:block;font-size:13px;color:var(--ink3)}' +
-    '.foot{display:block;padding:10px 6px 2px;text-align:center;font-size:11px;color:var(--ink3)}' +
-    '</style><div class="w"><div class="hero"><span class="kick">Kadastrs export</span><span class="h">Kadastrs → SH</span>' +
-    '<button class="x" id="shk_x" title="Aizvērt" aria-label="Aizvērt">×</button><span class="bar"><i id="shk_p"></i></span></div>' +
-    '<div class="card" id="shk_s">Sāku…</div><span class="foot">© ' + new Date().getFullYear() + ' VAITKEVIX</span></div>';
+    '.foot{display:block;padding:10px 6px 0;text-align:center;font-size:12px;color:var(--ink3)}' +
+    '</style><div class="w"><div class="hero"><span class="tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11.5h14V9"/><path d="M9.5 20.5v-5h5v5"/></svg></span>' +
+    '<span><span class="kick">kadastrs.lv → Mājas lieta</span><span class="h">Kadastrs export</span></span>' +
+    '<button class="x" id="shk_x" title="Aizvērt" aria-label="Aizvērt">×</button></div><span class="bar"><i id="shk_p"></i></span>' +
+    '<div class="card" id="shk_s">Sāku…</div><span class="foot">© VAITKEVIX</span></div>';
   document.body.appendChild(host);
   const box = root;
   const $s = () => box.querySelector('#shk_s');
