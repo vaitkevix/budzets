@@ -1620,7 +1620,7 @@ function setObjList(L, K){ if(!Array.isArray(L)) return; let d=document.getEleme
   d.innerHTML=L.map(a=>`<option value="${esc(a)}"></option>`).join('');
   S.objKad=Array.isArray(K)?K:[]; let k=document.getElementById('objKadList'); if(!k){ k=document.createElement('datalist'); k.id='objKadList'; document.body.appendChild(k); }
   k.innerHTML=S.objKad.map(a=>`<option value="${esc(a)}"></option>`).join(''); }
-/* Budžets no Mājas lietas objekta: tā kadastra dati (dzīvokļi, m², telpas, zeme) → tas pats ceļš kā «SH Kadastrs» */
+/* Budžets no Mājas lietas objekta: tā kadastra dati (dzīvokļi, m², telpas, zeme) → tas pats ceļš kā «Kadastrs export» */
 function mlPick(){
   if(!isMaker()) return toast(L3('Budžetu var gatavot tikai budžeta gatavotājs','Бюджет может готовить только составитель','Only a budget preparer can make budgets'),'err');
   openSheet(`<h3>${L3('No Mājas lietas','Из «Дела дома»','From Building file')}</h3><p class="lead">${L3('Izvēlieties objektu — ieliksim tā kadastra datus (dzīvokļi, m², telpas, zeme).','Выберите объект — подставим его данные кадастра (квартиры, м², помещения, земля).','Choose a property — we will fill in its cadastre data (flats, m², rooms, land).')} ${S.objKad&&S.objKad.length?L3('Objekti ar kadastra datiem: ','Объектов с данными кадастра: ','Properties with cadastre data: ')+S.objKad.length+'.':''}</p>
@@ -1802,8 +1802,8 @@ function addRow2(list){ addRow(list); openRow(list,S.d[list].length-1); }
 /* ---- AI: kadastrs ---- */
 const KAD_BM = "javascript:(function(){var s=document.createElement('script');s.src='https://vaitkevix.github.io/budzets/kadastrs.js?'+Date.now();document.body.appendChild(s)})()";
 function kadHelp(){ return `<div class="ai-prev" style="margin-top:14px"><b>${L3('Precīzāk — telpas no kadastrs.lv (ar Smart-ID)','Точнее — помещения с kadastrs.lv (через Smart-ID)','More precise — rooms from kadastrs.lv (with Smart-ID)')}</b>
-  <div style="display:block;color:var(--ink-2);padding:6px 0">1) ${L3('Ievelciet šo pogu pārlūka grāmatzīmju joslā','Перетащите эту кнопку на панель закладок браузера','Drag this button to the browser bookmarks bar')}: <a class="chip-link" style="min-height:44px;padding:6px 12px" href="${KAD_BM}" onclick="event.preventDefault();toast('${L3('Ievelciet pogu grāmatzīmju joslā','Перетащите кнопку на панель закладок','Drag the button to the bookmarks bar')}','err')">SH Kadastrs</a><br>
-  ${L3('2) kadastrs.lv ar Smart-ID atveriet būvi (Meklēt būves) un spiediet «SH Kadastrs».<br>3) Spiediet «Atvērt Budžetā» — jauns budžets ar dzīvokļiem, telpām pa zonām un teritoriju.','2) На kadastrs.lv через Smart-ID откройте здание (Meklēt būves) и нажмите «SH Kadastrs».<br>3) Нажмите «Atvērt Budžetā» — новый бюджет с квартирами, помещениями по зонам и территорией.','2) On kadastrs.lv, sign in with Smart-ID, open the building (Meklēt būves) and tap “SH Kadastrs”.<br>3) Tap “Atvērt Budžetā” — a new budget with flats, rooms by zone and grounds.')}</div></div>`; }
+  <div style="display:block;color:var(--ink-2);padding:6px 0">1) ${L3('Ievelciet šo pogu pārlūka grāmatzīmju joslā (Chrome: ⌘⇧B / Ctrl+Shift+B parāda joslu; Safari: ⇧⌘B)','Перетащите эту кнопку на панель закладок браузера (Chrome: ⌘⇧B / Ctrl+Shift+B показывает панель; Safari: ⇧⌘B)','Drag this button to the browser bookmarks bar (Chrome: ⌘⇧B / Ctrl+Shift+B shows the bar; Safari: ⇧⌘B)')}: <a class="chip-link" style="min-height:44px;padding:6px 12px" href="${KAD_BM}" onclick="event.preventDefault();toast('${L3('Ievelciet pogu grāmatzīmju joslā','Перетащите кнопку на панель закладок','Drag the button to the bookmarks bar')}','err')">Kadastrs export</a><br>
+  ${L3('2) kadastrs.lv ar Smart-ID atveriet būvi (Meklēt būves) un spiediet «Kadastrs export».<br>3) Spiediet «Atvērt Budžetā» — jauns budžets ar dzīvokļiem, telpām pa zonām un teritoriju.','2) На kadastrs.lv через Smart-ID откройте здание (Meklēt būves) и нажмите «Kadastrs export».<br>3) Нажмите «Atvērt Budžetā» — новый бюджет с квартирами, помещениями по зонам и территорией.','2) On kadastrs.lv, sign in with Smart-ID, open the building (Meklēt būves) and tap “Kadastrs export”.<br>3) Tap “Atvērt Budžetā” — a new budget with flats, rooms by zone and grounds.')}</div></div>`; }
 function aiSheet(){
   openSheet(`<h3>${IC.spark} ${L3('Kadastra dati → forma','Данные кадастра → форма','Cadastre data → form')}</h3>
     <p class="lead">${L3('Atveriet būvi kadastrs.lv, iezīmējiet visu (būves un telpu grupu datus, zemes vienības platību), nokopējiet un ielīmējiet šeit. AI aizpildīs objektu, dzīvokļus, lietderīgo platību, koplietošanas zonas un teritoriju.','Откройте здание на kadastrs.lv, выделите всё (данные здания и групп помещений, площадь участка), скопируйте и вставьте сюда. AI заполнит объект, квартиры, полезную площадь, общие зоны и территорию.','Open the building on kadastrs.lv, select everything (building and room group data, land plot area), copy and paste it here. AI fills in the property, flats, usable area, common zones and grounds.')}</p>
@@ -1813,7 +1813,7 @@ function aiSheet(){
 }
 async function aiRun(){
   const t=$('aiText').value.trim(); if(t.length<20) return toast(L3('Ielīmējiet kadastra datus','Вставьте данные кадастра','Paste the cadastre data'),'err');
-  if(/^SHBUDZETS\s*[\[{]/.test(t)){ try{ const k=JSON.parse(t.replace(/^SHBUDZETS\s*/,'')); closeSheet(); return kadStart(k); }catch(e){ return toast(L3('Neizdevās nolasīt SH Kadastrs datus','Не удалось прочитать данные SH Kadastrs','Could not read SH Kadastrs data'),'err'); } }
+  if(/^SHBUDZETS\s*[\[{]/.test(t)){ try{ const k=JSON.parse(t.replace(/^SHBUDZETS\s*/,'')); closeSheet(); return kadStart(k); }catch(e){ return toast(L3('Neizdevās nolasīt Kadastrs export datus','Не удалось прочитать данные Kadastrs export','Could not read Kadastrs export data'),'err'); } }
   const b=$('aiGo'); busyBtn(b,true);
   try{ const r=await api('aiKadastrs',{text:t}); closeSheet(); aiApply(r.ai||{}); }
   catch(err){ toast(netMsg(err),'err'); } finally{ busyBtn(b,false); }
@@ -1849,7 +1849,7 @@ function aiApply(a){
 function aiUndo(){ if(!S.aiUndo) return; S.d=JSON.parse(S.aiUndo.prev); S.aiUndo=null; renderEditor(); toast(L3('Atsaukts','Отменено','Undone'),'ok'); }
 
 
-/* ---- kadastrs.lv → budžets (grāmatzīme «SH Kadastrs») ---- */
+/* ---- kadastrs.lv → budžets (grāmatzīme «Kadastrs export») ---- */
 function katRegex(n){ n=String(n).toLowerCase();
   if(/ārtelp|balkon|lodž|teras/.test(n)) return 'arpus';
   if(/lifta (mašīn)?telpa|mašīntelp|siltummezgl|elektro|ūdens|sūkņ|ventil|katl|skaitītāj|apsaimn|tehnisk|sadal/.test(n)) return 'tehniskas';
@@ -1947,7 +1947,7 @@ function kadRemove(i){ const l=S.d.kadastri||[]; const k=l[i]; if(!k) return;
 function kadCard(){ const l=S.d.kadastri||[]; if(!l.length) return '';
   return `<div class="u-card"><p class="u-cap">${L3('Kadastra objekti','Объекты кадастра','Cadastre objects')} · ${l.length}</p>
     ${l.map((k,i)=>`<div class="u-row" style="cursor:default"><div class="u-t"><b>${esc(k.adrese||'—')}</b><small>${esc(k.buve)} · ${k.dzivokli||0} ${L3('dz.','кв.','flats')} · ${nfmt(k.dzivoklu_m2)} m² · ${L3('kopl.','общ.','common')} ${nfmt(r1((k.telpas||[]).reduce((s,t)=>s+(+t.m2||0),0)))} m²</small></div>${S.ro?'':`<button type="button" class="bz-link" onclick="kadRemove(${i})">${L3('Noņemt','Убрать','Remove')}</button>`}</div>`).join('')}
-    <p class="bz-hint" style="padding:0 0 14px">${L3('Vēl kādu māju vai sekciju: kadastrs.lv → «SH Kadastrs» → «Pievienot…».','Ещё дом или секцию: kadastrs.lv → «SH Kadastrs» → «Добавить…».','Another building or section: kadastrs.lv → “SH Kadastrs” → “Add…”.')}</p></div>`; }
+    <p class="bz-hint" style="padding:0 0 14px">${L3('Vēl kādu māju vai sekciju: kadastrs.lv → «Kadastrs export» → «Pievienot…».','Ещё дом или секцию: kadastrs.lv → «Kadastrs export» → «Добавить…».','Another building or section: kadastrs.lv → “Kadastrs export” → “Add…”.')}</p></div>`; }
 
 /* ---- E-pasts ---- */
 function mailSheet(){

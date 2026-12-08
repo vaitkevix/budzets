@@ -1,4 +1,4 @@
-/* SH | Budžets — kadastrs.lv nolasītājs (grāmatzīme «SH Kadastrs»). © VAITKEVIX.
+/* SH | Budžets — kadastrs.lv nolasītājs (grāmatzīme «Kadastrs export», Chrome un Safari). © VAITKEVIX.
    Darbojas tikai kadastrs.lv lapā ar lietotāja paša pieslēgšanos (Smart-ID).
    Nolasa būvi (vai vairākas būves uz zemes vienības), zemes vienību un koplietošanas telpu grupas ar telpām,
    un atver SH | Budžets ar šiem datiem (jauns budžets vai pievienot esošam). */
@@ -38,7 +38,7 @@
     '.pick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--dark);flex:none}' +
     '.pick small{display:block;font-size:13px;color:var(--ink3)}' +
     '.foot{display:block;padding:10px 6px 2px;text-align:center;font-size:11px;color:var(--ink3)}' +
-    '</style><div class="w"><div class="hero"><span class="kick">SH | Kadastrs</span><span class="h">Kadastrs → SH</span>' +
+    '</style><div class="w"><div class="hero"><span class="kick">Kadastrs export</span><span class="h">Kadastrs → SH</span>' +
     '<button class="x" id="shk_x" title="Aizvērt" aria-label="Aizvērt">×</button><span class="bar"><i id="shk_p"></i></span></div>' +
     '<div class="card" id="shk_s">Sāku…</div><span class="foot">© ' + new Date().getFullYear() + ' VAITKEVIX</span></div>';
   document.body.appendChild(host);
@@ -194,7 +194,7 @@
         '<div class="st"><b>' + nf(m2) + '</b><span>koplietošanas m²</span></div>' +
         '<div class="st"><b>' + nf(zm) + '</b><span>zeme m²</span></div></div>' +
         (zeme.dalas.length > 1 ? '<span class="mut">Zeme: ' + zeme.dalas.length + ' zemes vienības — ' + zeme.dalas.map(d => esc(d.apz) + ' (' + nf(d.m2) + ' m²)').join(' + ') + '</span>' : '') +
-        '<span class="mut">Budžetā izvēlies: jauns budžets vai pievienot esošam (dalītai mājai — katru daļu pēc kārtas). Mājas lietā — saglabā objekta kadastra datus.</span>' +
+        '<span class="mut">Budžetā izvēlies: jauns budžets vai pievienot esošam (dalītai mājai — katru daļu pēc kārtas). Mājas lietā — saglabā koplietošanas telpu sadalījumu (pamatdati tur atjaunojas paši no VZD atvērtajiem datiem).</span>' +
         '<div class="row"><a class="btn p" href="' + url + '" target="_blank" rel="noopener">Atvērt Budžetā</a>' +
         '<button class="btn s" id="shk_c">Kopēt</button></div>' +
         '<a class="btn p full" href="' + urlMl + '" target="_blank" rel="noopener">Atvērt Mājas lietā</a>', 100);
