@@ -910,8 +910,7 @@
   <header class="u-head bz-head" id="appHead">
     <div class="u-tile" data-app="budz" id="logoBox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11v17l-2.75-1.8L12 20.5l-2.75-1.8L6.5 20.5z"/><path d="M9.5 8.5h5M9.5 12h5M9.5 15.5h3"/></svg></div>
     <div class="bz-ht"><h1 data-i18n="app.budz">Budžets</h1><p id="brandSub">Uzkopšanas tāmes · budžeti</p></div>
-    <button type="button" class="bz-ic" id="helpBtn" title="Palīdzība un profils" aria-label="Palīdzība un profils" data-i18n-aria="bz.help">?</button>
-    <button type="button" class="bz-ic" id="refreshBtn" title="Atjaunot" aria-label="Atjaunot" data-i18n-aria="bz.refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></button>
+    <button type="button" class="bz-ic" id="helpBtn" title="Izvēlne" aria-label="Izvēlne" data-i18n-aria="bz.menu"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
   </header>
   <nav class="u-tabs" id="tabs" role="tablist" hidden></nav>
 
@@ -1001,13 +1000,13 @@ const EG = () => L3('piem.', 'напр.', 'e.g.');
 if (window.SHI) SHI.add({
   lv: { 'bz.backList':'Atpakaļ uz sarakstu', 'bz.help':'Palīdzība un profils', 'bz.theme':'Mainīt tēmu', 'bz.refresh':'Atjaunot', 'bz.login':'Ienākt', 'bz.enterPin':'Ievadiet savu PIN kodu', 'bz.loading':'Lādē…',
     'bz.budgets':'Budžeti', 'bz.listHint':'Uzspiediet uz budžeta, lai to atvērtu.', 'bz.searchPh':'Objekts, adrese vai pasūtītājs', 'bz.overview':'Pārskats', 'bz.ovHint':'Visi budžeti vienuviet (bez arhivētajiem).',
-    'bz.copy':'© VAITKEVIX', 'bz.pbm':'Mēnesī bez PVN', 'bz.apps':'Lietotnes', 'bz.search':'Meklēt', 'bz.filter':'Filtrs', 'bz.how':'No kā sākt?', 'bz.price':'Cena' },
+    'bz.copy':'© VAITKEVIX', 'bz.pbm':'Mēnesī bez PVN', 'bz.apps':'Lietotnes', 'bz.search':'Meklēt', 'bz.filter':'Filtrs', 'bz.how':'No kā sākt?', 'bz.price':'Cena', 'bz.menu':'Izvēlne' },
   ru: { 'bz.backList':'Назад к списку', 'bz.help':'Помощь и профиль', 'bz.theme':'Сменить тему', 'bz.refresh':'Обновить', 'bz.login':'Войти', 'bz.enterPin':'Введите свой PIN-код', 'bz.loading':'Загрузка…',
     'bz.budgets':'Бюджеты', 'bz.listHint':'Нажмите на бюджет, чтобы открыть его.', 'bz.searchPh':'Объект, адрес или заказчик', 'bz.overview':'Обзор', 'bz.ovHint':'Все бюджеты в одном месте (без архивных).',
-    'bz.copy':'© VAITKEVIX', 'bz.pbm':'В месяц без НДС', 'bz.apps':'Приложения', 'bz.search':'Поиск', 'bz.filter':'Фильтр', 'bz.how':'С чего начать?', 'bz.price':'Цена' },
+    'bz.copy':'© VAITKEVIX', 'bz.pbm':'В месяц без НДС', 'bz.apps':'Приложения', 'bz.search':'Поиск', 'bz.filter':'Фильтр', 'bz.how':'С чего начать?', 'bz.price':'Цена', 'bz.menu':'Меню' },
   en: { 'bz.backList':'Back to list', 'bz.help':'Help and profile', 'bz.theme':'Change theme', 'bz.refresh':'Refresh', 'bz.login':'Sign in', 'bz.enterPin':'Enter your PIN code', 'bz.loading':'Loading…',
     'bz.budgets':'Budgets', 'bz.listHint':'Tap a budget to open it.', 'bz.searchPh':'Property, address or client', 'bz.overview':'Overview', 'bz.ovHint':'All budgets in one place (without archived).',
-    'bz.copy':'© VAITKEVIX', 'bz.pbm':'Monthly excl. VAT', 'bz.apps':'Apps', 'bz.search':'Search', 'bz.filter':'Filter', 'bz.how':'Where to start?', 'bz.price':'Price' }
+    'bz.copy':'© VAITKEVIX', 'bz.pbm':'Monthly excl. VAT', 'bz.apps':'Apps', 'bz.search':'Search', 'bz.filter':'Filter', 'bz.how':'Where to start?', 'bz.price':'Price', 'bz.menu':'Menu' }
 });
 const WD = ['svētdiena','pirmdiena','otrdiena','trešdiena','ceturtdiena','piektdiena','sestdiena'];
 const MON = ['janvāris','februāris','marts','aprīlis','maijs','jūnijs','jūlijs','augusts','septembris','oktobris','novembris','decembris'];
@@ -1143,21 +1142,24 @@ function switchView(v, force){
   window.scrollTo({top:0});
 }
 function newFlow(){ switchView('new'); }
-$('refreshBtn').onclick = async () => { if(!S.user) return; const b=$('refreshBtn'); b.classList.add('spin'); try{ if(S.view==='edit'&&S.id&&!S.dirty) await openBudget(S.id,S.histVer); else if(S.view!=='edit') await load(); } finally { b.classList.remove('spin'); } };
+async function doRefresh(){ if(!S.user) return; const b=$('helpBtn'); b.classList.add('spin'); try{ if(S.view==='edit'&&S.id&&!S.dirty) await openBudget(S.id,S.histVer); else if(S.view!=='edit') await load(); } finally { b.classList.remove('spin'); } }
 document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if ($('sheet') && $('sheet').classList.contains('open')) closeSheet(); else if (S.view === 'edit') edBack(); });
 function toggleTheme(){ const t=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'; document.documentElement.setAttribute('data-theme',t); ls.set('sh_theme',t); }
 $('helpBtn').onclick = () => {
   if(!S.user) return openSheet(`<h3>SH | ${L3('Budžets','Бюджет','Budget')}</h3><p class="lead">${L3('Sanitārās apkopes tāmes pēc MK 408 (poz. 1.1.). Ienāciet ar savu PIN kodu — to izsniedz admins.','Сметы санитарного обслуживания по MK 408 (поз. 1.1.). Войдите со своим PIN-кодом — его выдаёт админ.','Sanitary maintenance estimates under MK 408 (item 1.1.). Sign in with your PIN — the admin gives it to you.')}</p><button class="btn btn-glass btn-block" onclick="closeSheet()">${L3('Aizvērt','Закрыть','Close')}</button>`, true);
   openSheet(`<h3>${esc(S.user.name)}</h3><p class="lead">${L3('Profils','Профиль','Profile')}: <b>${roleLabel(S.user.role)}</b></p>
-    <div class="help">
+
+    ${window.SHI?`<div class="u-seg" role="group" aria-label="${L3('Valoda','Язык','Language')}" style="margin:0 0 12px">${[['lv','LV'],['ru','RU'],['en','EN']].map(([k,l])=>`<button type="button" aria-pressed="${LG()===k}" onclick="SHI.set('${k}')">${l}</button>`).join('')}</div>`:''}
+    <div class="menu"><button onclick="closeSheet();doRefresh()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg> ${L3('Atjaunot','Обновить','Refresh')}</button>
+      <button onclick="closeSheet();setTimeout(()=>SHXR.startTour(),300)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5h.01"/></svg> ${L3('Pamācība — soli pa solim','Инструкция — шаг за шагом','Guide — step by step')}</button>
+      <button onclick="toggleTheme()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg> ${L3('Gaišais / tumšais režīms','Светлая / тёмная тема','Light / dark mode')}</button>
+      <button onclick="closeSheet();setTimeout(()=>SHXR.a2hs(),250)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 8v6M9 11h6"/></svg> ${L3('Pievienot sākuma ekrānam','Добавить на главный экран','Add to home screen')}</button>
+      <button class="red" onclick="logout()">${IC.logout} ${L3('Iziet','Выйти','Sign out')}</button></div>
+    <div class="help" style="margin-top:14px">
       ${isMaker()?L3('<p><b>Gatavotājs</b> veido budžetus: aizpilda platības, darbus, inventāru un parametrus, saglabā un iesniedz vadībai. Kadastra datus var ielīmēt — AI aizpildīs formu pats.</p>','<p><b>Составитель</b> делает бюджеты: заполняет площади, работы, инвентарь и параметры, сохраняет и подаёт руководству. Данные кадастра можно вставить — AI заполнит форму сам.</p>','<p>The <b>preparer</b> makes budgets: fills in areas, jobs, equipment and settings, saves and submits to management. You can paste cadastre data — AI fills in the form.</p>'):''}
       ${isMgmt()?L3('<p><b>Vadība</b> redz visus budžetus un katras saglabāšanas versiju, apstiprina vai noraida ar komentāru, eksportē sarakstu Excel failā.</p>','<p><b>Руководство</b> видит все бюджеты и каждую сохранённую версию, утверждает или отклоняет с комментарием, выгружает список в Excel.</p>','<p><b>Management</b> sees all budgets and every saved version, approves or rejects with a comment, exports the list to Excel.</p>'):''}
       ${L3('<p>Katru budžetu var lejupielādēt <b>PDF</b> (tāme + pielikumi) vai <b>Excel</b> failā. Cenas rāda <b>bez PVN</b>.</p>','<p>Каждый бюджет можно скачать в <b>PDF</b> (смета + приложения) или <b>Excel</b>. Цены показаны <b>без НДС</b>.</p>','<p>Every budget can be downloaded as <b>PDF</b> (estimate + annexes) or <b>Excel</b>. Prices are shown <b>excl. VAT</b>.</p>')}
     </div>${isMaker()?kadHelp():''}
-    <div class="menu"><button onclick="closeSheet();setTimeout(()=>SHXR.startTour(),300)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5h.01"/></svg> ${L3('Pamācība — soli pa solim','Инструкция — шаг за шагом','Guide — step by step')}</button>
-      <button onclick="toggleTheme()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg> ${L3('Gaišais / tumšais režīms','Светлая / тёмная тема','Light / dark mode')}</button>
-      <button onclick="closeSheet();setTimeout(()=>SHXR.a2hs(),250)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 8v6M9 11h6"/></svg> ${L3('Pievienot sākuma ekrānam','Добавить на главный экран','Add to home screen')}</button>
-      <button class="red" onclick="logout()">${IC.logout} ${L3('Iziet','Выйти','Sign out')}</button></div>
     <div class="gap"></div><button class="btn btn-glass btn-block" onclick="closeSheet()">${L3('Aizvērt','Закрыть','Close')}</button>
     <div class="copy">© VAITKEVIX</div>`, true);
 };
@@ -2236,14 +2238,13 @@ window.SHX = { app: 'budz', external: true, a2hs: true,
 };
 /* pamācības soļi pašreizējā valodā (pārbūvē, kad valoda mainās) */
 function buildTours() {
-  const menu = { sel: '#helpBtn', title: L3('Izvēlne', 'Меню', 'Menu'), text: L3('Profils, pamācība, pievienošana sākuma ekrānam un iziešana.', 'Профиль, инструкция, добавление на главный экран и выход.', 'Profile, guide, add to home screen and sign out.') };
+  const menu = { sel: '#helpBtn', title: L3('Izvēlne', 'Меню', 'Menu'), text: L3('Profils, valoda, atjaunošana, pamācība, tēma, sākuma ekrāns un iziešana.', 'Профиль, язык, обновление, инструкция, тема, главный экран и выход.', 'Profile, language, refresh, guide, theme, home screen and sign out.') };
   SHX.tours = {
     gatavotajs: [
       { title: L3('Sveiki!', 'Здравствуйте!', 'Hello!'), text: L3('Īsa pamācība par SH | Budžets. Aizņems pusminūti.', 'Короткая инструкция по SH | Бюджет. Займёт полминуты.', 'A short guide to SH | Budget. Takes half a minute.') },
       { sel: '#listSearch', tab: 'list', title: L3('Budžeti', 'Бюджеты', 'Budgets'), text: L3('Visi jūsu budžeti. Meklējiet pēc objekta, adreses vai pasūtītāja un uzspiediet, lai atvērtu.', 'Все ваши бюджеты. Ищите по объекту, адресу или заказчику и нажмите, чтобы открыть.', 'All your budgets. Search by property, address or client and tap to open.') },
       { sel: '#listFilter', tab: 'list', title: L3('Filtrs', 'Фильтр', 'Filter'), text: L3('Atlasiet pēc statusa — melnraksts, iesniegts, apstiprināts.', 'Отберите по статусу — черновик, подан, утверждён.', 'Filter by status — draft, submitted, approved.') },
       { sel: '[data-tab="new"]', title: L3('Jauns budžets', 'Новый бюджет', 'New budget'), text: L3('Izveidojiet jaunu tāmi. Kadastra datus var ielīmēt — AI aizpildīs formu pats.', 'Создайте новую смету. Данные кадастра можно вставить — AI заполнит форму сам.', 'Create a new estimate. You can paste cadastre data — AI fills in the form.') },
-      { sel: '#refreshBtn', title: L3('Atjaunot', 'Обновить', 'Refresh'), text: L3('Ielādē jaunāko sarakstu.', 'Загружает свежий список.', 'Loads the latest list.') },
       menu,
       { title: L3('Viss gatavs!', 'Всё готово!', 'All set!'), text: L3('Katru budžetu var lejupielādēt PDF vai Excel failā. Veiksmīgu darbu!', 'Каждый бюджет можно скачать в PDF или Excel. Удачной работы!', 'Every budget can be downloaded as PDF or Excel. Have a good day at work!') }
     ],
@@ -2271,7 +2272,7 @@ function relang() {
   if (S.view === 'edit') renderEditor();
   else { drawCounts(); if (S.view === 'list') drawList(); else if (S.view === 'stats') drawStats(); else if (S.view === 'new') drawNew(); }
 }
-function setTitles() { [['helpBtn', L3('Palīdzība un profils', 'Помощь и профиль', 'Help and profile')], ['themeBtn', L3('Gaišais / tumšais režīms', 'Светлая / тёмная тема', 'Light / dark mode')], ['refreshBtn', L3('Atjaunot', 'Обновить', 'Refresh')]].forEach(([id, t]) => { const e = $(id); if (e) e.title = t; }); }
+function setTitles() { [['helpBtn', L3('Izvēlne', 'Меню', 'Menu')], ['themeBtn', L3('Gaišais / tumšais režīms', 'Светлая / тёмная тема', 'Light / dark mode')], ['refreshBtn', L3('Atjaunot', 'Обновить', 'Refresh')]].forEach(([id, t]) => { const e = $(id); if (e) e.title = t; }); }
 if (window.SHI) { SHI.on(relang); if (LG() !== 'lv') setTitles(); }
 </script>
 <script src="sh-addon.js?v=4"></script>
