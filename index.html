@@ -27,7 +27,8 @@
     document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light'); })();
 </script>
 <link rel="stylesheet" href="https://vaitkevix.cloud/sh/ui/sh-ui.css?v=2">
-<script src="https://vaitkevix.cloud/sh/ui/sh-i18n.js?v=1"></script>
+<script>try{localStorage.setItem('sh_lang','lv')}catch(e){}/* tikai latviešu (2026-12-08) */</script>
+<script src="https://vaitkevix.cloud/sh/ui/sh-i18n.js?v=2"></script>
 <script src="config.js?v=2"></script>
 <script src="serijas.js"></script>
 <style>
@@ -1149,7 +1150,7 @@ $('helpBtn').onclick = () => {
   if(!S.user) return openSheet(`<h3>SH | ${L3('Budžets','Бюджет','Budget')}</h3><p class="lead">${L3('Sanitārās apkopes tāmes pēc MK 408 (poz. 1.1.). Ienāciet ar savu PIN kodu — to izsniedz admins.','Сметы санитарного обслуживания по MK 408 (поз. 1.1.). Войдите со своим PIN-кодом — его выдаёт админ.','Sanitary maintenance estimates under MK 408 (item 1.1.). Sign in with your PIN — the admin gives it to you.')}</p><button class="btn btn-glass btn-block" onclick="closeSheet()">${L3('Aizvērt','Закрыть','Close')}</button>`, true);
   openSheet(`<h3>${esc(S.user.name)}</h3><p class="lead">${L3('Profils','Профиль','Profile')}: <b>${roleLabel(S.user.role)}</b></p>
 
-    ${window.SHI?`<div class="u-seg" role="group" aria-label="${L3('Valoda','Язык','Language')}" style="margin:0 0 12px">${[['lv','LV'],['ru','RU'],['en','EN']].map(([k,l])=>`<button type="button" aria-pressed="${LG()===k}" onclick="SHI.set('${k}')">${l}</button>`).join('')}</div>`:''}
+    
     <div class="menu"><button onclick="closeSheet();doRefresh()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg> ${L3('Atjaunot','Обновить','Refresh')}</button>
       <button onclick="closeSheet();setTimeout(()=>SHXR.startTour(),300)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5h.01"/></svg> ${L3('Pamācība — soli pa solim','Инструкция — шаг за шагом','Guide — step by step')}</button>
       <button onclick="toggleTheme()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg> ${L3('Gaišais / tumšais režīms','Светлая / тёмная тема','Light / dark mode')}</button>
