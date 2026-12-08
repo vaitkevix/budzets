@@ -1623,7 +1623,7 @@ function setObjList(L, K){ if(!Array.isArray(L)) return; let d=document.getEleme
 /* Budžets no Mājas lietas objekta: tā kadastra dati (dzīvokļi, m², telpas, zeme) → tas pats ceļš kā «Kadastrs export» */
 function mlPick(){
   if(!isMaker()) return toast(L3('Budžetu var gatavot tikai budžeta gatavotājs','Бюджет может готовить только составитель','Only a budget preparer can make budgets'),'err');
-  openSheet(`<h3>${L3('No Mājas lietas','Из «Дела дома»','From Building file')}</h3><p class="lead">${L3('Izvēlieties objektu — ieliksim tā kadastra datus (dzīvokļi, m², telpas, zeme).','Выберите объект — подставим его данные кадастра (квартиры, м², помещения, земля).','Choose a property — we will fill in its cadastre data (flats, m², rooms, land).')} ${S.objKad&&S.objKad.length?L3('Objekti ar kadastra datiem: ','Объектов с данными кадастра: ','Properties with cadastre data: ')+S.objKad.length+'.':''}</p>
+  openSheet(`<h3>${L3('No Mājas lietas','Из «Дела дома»','From Building file')}</h3><p class="lead">${L3('Izvēlieties objektu — ieliksim tā kadastra datus: dzīvokļi, stāvi, kāpņu telpas, pagrabs, bēniņi, ārtelpas, stāvvietas, lifti, zeme.','Выберите объект — подставим его данные кадастра: квартиры, этажи, лестничные клетки, подвал, чердак, наружные, паркинг, лифты, земля.','Choose a property — we will fill in its cadastre data: flats, floors, stairwells, basement, attic, outdoor areas, parking, lifts, land.')} ${S.objKad&&S.objKad.length?L3('Objekti ar kadastra datiem: ','Объектов с данными кадастра: ','Properties with cadastre data: ')+S.objKad.length+'.':''}</p>
     ${fld(L3('Objekts','Объект','Property'),'<input class="input" id="mlAdr" list="objKadList" autocomplete="off" placeholder="'+L3('Sāciet rakstīt adresi…','Начните вводить адрес…','Start typing the address…')+'">')}
     <div class="btn-row"><button class="btn btn-glass" onclick="closeSheet()">${L3('Atcelt','Отмена','Cancel')}</button><button class="btn btn-primary" id="mlGo">${L3('Ielikt datus','Подставить данные','Fill in data')}</button></div>`, true);
   setTimeout(()=>{ const i=$('mlAdr'); if(i) i.focus(); },50);
@@ -1854,7 +1854,7 @@ function katRegex(n){ n=String(n).toLowerCase();
   if(/ārtelp|balkon|lodž|teras/.test(n)) return 'arpus';
   if(/lifta (mašīn)?telpa|mašīntelp|siltummezgl|elektro|ūdens|sūkņ|ventil|katl|skaitītāj|apsaimn|tehnisk|sadal/.test(n)) return 'tehniskas';
   if(/^lift/.test(n)) return 'lifts';
-  if(/kāpņ|gaiten|koridor|vestib|tambūr|priekštelp|hall|ieej/.test(n)) return 'kapnu';
+  if(/kāpņ|kāpn|gaiten|koridor|vestib|tambūr|vējtver|priekštelp|hall|ieej/.test(n)) return 'kapnu';
   if(/ratiņ|velo/.test(n)) return 'ratinu';
   if(/atpūt|sanmezgl|wc|tualet|duš/.test(n)) return 'atputas';
   if(/saimniec|pagrab|noliktav|bēniņ|žāvēt|veļas/.test(n)) return 'saimniecibas';
@@ -1865,9 +1865,9 @@ async function kadImport(k, merge){
   if(!k || !Array.isArray(k.telpas)) return toast(L3('Kadastra dati nav pilnīgi','Данные кадастра неполные','Cadastre data is incomplete'),'err');
   toast(L3('Ielieku kadastra datus…','Подставляю данные кадастра…','Filling in cadastre data…'));
   const before=JSON.stringify(S.d), d=S.d, o=d.objekts, cat={};
-  k.telpas.forEach(t=>cat[t.nosaukums]=t.ar?'arpus':katRegex(t.nosaukums));
-  let viaAI=false;
-  try{ const r=await api('aiTelpas',{nosaukumi:k.telpas.filter(t=>!t.ar).map(t=>t.nosaukums)}); (r.kat||[]).forEach(x=>{ if(x.nosaukums in cat && cat[x.nosaukums]!=='arpus') cat[x.nosaukums]=x.kategorija; }); viaAI=(r.kat||[]).length>0; }catch(e){}
+  k.telpas.forEach(t=>cat[t.nosaukums]=t.ar?'arpus':(t.kat||katRegex(t.nosaukums)));   // kat — Mājas lietas dati jau sašķiroti (pēc nosaukuma un zonas)
+  let viaAI=false; const toAI=k.telpas.filter(t=>!t.ar&&!t.kat);
+  if(toAI.length) try{ const r=await api('aiTelpas',{nosaukumi:toAI.map(t=>t.nosaukums)}); (r.kat||[]).forEach(x=>{ if(x.nosaukums in cat && cat[x.nosaukums]!=='arpus') cat[x.nosaukums]=x.kategorija; }); viaAI=(r.kat||[]).length>0; }catch(e){}
   const short=String(k.adrese||'').split(',')[0].replace(/\s+iela\s+/gi,' ');
   if(k.adrese) o.adrese=k.adrese; if(k.dzivokli) o.dzivokli=k.dzivokli; if(k.dzivoklu_m2) o.lietderiga=k.dzivoklu_m2;
   if(k.gads>1700&&k.gads<2100) o.gads=k.gads; if(k.stavi) o.stavi=k.stavi; serAuto(o);
@@ -1899,23 +1899,28 @@ async function kadImport(k, merge){
     if(!w){ w={id:uid(),on:true,nosaukums:'Saimniecības telpu / pagraba uzkopšana',zona:'iekštelpas',izp:'Apkopēja',src:'',m2:0,reizes:1,raziba:300}; const i=d.darbi.findIndex(x=>x.zona==='teritorija'); d.darbi.splice(i<0?d.darbi.length:i,0,w); }
     w.m2=r1(sai); w.on=true; }
   S.dirty=true;
+  const ml=k.avots==='Mājas lieta'||(S.d.kadastri||[]).some(x=>x.avots==='Mājas lieta'), gar=garZ.reduce((s,z)=>s+(+z.m2||0),0);
+  const mlN=ml?L3(` Mājas lieta: uzkopjamā ${nfmt(r1(k.uzk||0))} m²${k.kapnu?`, ${k.kapnu} kāpņu telpas`:''}${k.stavi?`, ${k.stavi} stāvi`:''}${gar?`, stāvvietas ${nfmt(r1(gar))} m²`:''}${sai?`, pagrabs/bēniņi ${nfmt(r1(sai))} m²`:''}${ar?`, ārtelpas ${nfmt(r1(ar))} m²`:''}.${k.src==='vzd'?' Telpu sadalījuma nav — izmantotas VZD kopsummas (virszemē → kāpņu telpas, pagrabā → saimniecības telpas); precīzāk: kadastrs.lv → «Kadastrs export».':''}${!lifti&&k.lifti_ir?' Lifti ir, skaits nav zināms — ievadiet lifta darbā.':''}`,
+      ` «Дело дома»: убираемая ${nfmt(r1(k.uzk||0))} м²${k.kapnu?`, лестничных клеток ${k.kapnu}`:''}${k.stavi?`, этажей ${k.stavi}`:''}${gar?`, паркинг ${nfmt(r1(gar))} м²`:''}${sai?`, подвал/чердак ${nfmt(r1(sai))} м²`:''}${ar?`, наружные ${nfmt(r1(ar))} м²`:''}.${k.src==='vzd'?' Разбивки помещений нет — взяты итоги VZD (над землёй → лестничные клетки, в подвале → хозяйственные); точнее: kadastrs.lv → «Kadastrs export».':''}${!lifti&&k.lifti_ir?' Лифты есть, число неизвестно — введите в работе по лифту.':''}`,
+      ` Building file: cleaning area ${nfmt(r1(k.uzk||0))} m²${k.kapnu?`, ${k.kapnu} stairwells`:''}${k.stavi?`, ${k.stavi} floors`:''}${gar?`, parking ${nfmt(r1(gar))} m²`:''}${sai?`, basement/attic ${nfmt(r1(sai))} m²`:''}${ar?`, outdoor ${nfmt(r1(ar))} m²`:''}.${k.src==='vzd'?' No room breakdown — VZD totals used (above ground → stairwells, basement → utility rooms); more precise: kadastrs.lv → “Kadastrs export”.':''}${!lifti&&k.lifti_ir?' There are lifts, count unknown — enter it in the lift job.':''}`):'';
   S.aiUndo={prev:before, note:L3(`Kadastrs${k.multi?' ('+k.multi+' būves)':''}: ${k.dzivokli||'?'} dzīvokļi, ${nfmt(k.dzivoklu_m2)} dzīvokļu m², ${iekZones.length} koplietošanas telpu veidi (${nfmt(r1(iek))} m²)${lifti?`, ~${lifti} ${plural(lifti,'lifts','lifti')}`:''}. ${viaAI?'AI sašķiroja telpas zonās.':'Telpas sašķirotas pēc nosaukumiem.'}${note}`,
     `Кадастр${k.multi?' (зданий: '+k.multi+')':''}: квартир ${k.dzivokli||'?'}, ${nfmt(k.dzivoklu_m2)} м² квартир, видов общих помещений: ${iekZones.length} (${nfmt(r1(iek))} м²)${lifti?`, лифтов ~${lifti}`:''}. ${viaAI?'AI распределил помещения по зонам.':'Помещения распределены по названиям.'}${note}`,
-    `Cadastre${k.multi?' ('+k.multi+' buildings)':''}: ${k.dzivokli||'?'} flats, ${nfmt(k.dzivoklu_m2)} flats m², ${iekZones.length} common room types (${nfmt(r1(iek))} m²)${lifti?`, ~${lifti} ${lifti===1?'lift':'lifts'}`:''}. ${viaAI?'AI sorted rooms into zones.':'Rooms sorted by name.'}${note}`)};
+    `Cadastre${k.multi?' ('+k.multi+' buildings)':''}: ${k.dzivokli||'?'} flats, ${nfmt(k.dzivoklu_m2)} flats m², ${iekZones.length} common room types (${nfmt(r1(iek))} m²)${lifti?`, ~${lifti} ${lifti===1?'lift':'lifts'}`:''}. ${viaAI?'AI sorted rooms into zones.':'Rooms sorted by name.'}${note}`)+mlN};
   S.sec='platibas'; renderEditor(); toast(merge?L3('Kadastrs pievienots budžetam — pārbaudiet','Кадастр добавлен в бюджет — проверьте','Cadastre added to the budget — please check'):L3('Kadastra dati ielikti — pārbaudiet','Данные кадастра подставлены — проверьте','Cadastre data filled in — please check'),'ok');
 }
 /* Vairākas būves / dalīta māja */
 const kadList=(x)=>Array.isArray(x)?x:[x];
 const kadApb=(k)=>{ const fl=(k.stavi||0)+(k.pazemes||0); return k.apbuve || (k.kopeja&&fl ? Math.round(k.kopeja/fl) : 0); };
-const kadLifti=(k)=>{ const n=(k.telpas||[]).filter(t=>katRegex(t.nosaukums)==='lifts').reduce((s,t)=>s+(t.skaits||1),0); return n&&k.stavi ? Math.max(1,Math.round(n/((k.stavi||1)+(k.pazemes||0)))) : 0; };
+const kadLifti=(k)=>{ if(k.lifti_est!=null) return +k.lifti_est||0; const n=(k.telpas||[]).filter(t=>katRegex(t.nosaukums)==='lifts').reduce((s,t)=>s+(t.skaits||1),0); return n&&k.stavi ? Math.max(1,Math.round(n/((k.stavi||1)+(k.pazemes||0)))) : 0; };
 function kadCombine(list){
   if(list.length===1) return Object.assign({},list[0]);
-  const telp={}; list.forEach(k=>(k.telpas||[]).forEach(t=>{ const x=telp[t.nosaukums]=telp[t.nosaukums]||{nosaukums:t.nosaukums,m2:0,skaits:0,ar:t.ar}; x.m2+=(+t.m2||0); x.skaits+=(t.skaits||1); }));
+  const telp={}; list.forEach(k=>(k.telpas||[]).forEach(t=>{ const x=telp[t.nosaukums]=telp[t.nosaukums]||{nosaukums:t.nosaukums,m2:0,skaits:0,ar:t.ar,kat:t.kat}; x.m2+=(+t.m2||0); x.skaits+=(t.skaits||1); }));
   const zemes={}; list.forEach(k=>{ if(k.zeme_m2) zemes[k.zeme_apz||k.buve]=k.zeme_m2; });
   const adr=[...new Set(list.map(k=>k.adrese).filter(Boolean))], city=adr.length?adr[0].split(',').slice(1).join(',').trim():'';
   const S_=(f)=>list.reduce((s,k)=>s+(+k[f]||0),0), M_=(f)=>Math.max(0,...list.map(k=>+k[f]||0));
   return { multi:list.length, buve:list.map(k=>k.buve).join(', '), adrese:adr.map(a=>a.split(',')[0]).join(' / ')+(city?', '+city:''),
     kopeja:r1(S_('kopeja')), dzivoklu_m2:r1(S_('dzivoklu_m2')), dzivokli:S_('dzivokli'), stavi:M_('stavi'), pazemes:M_('pazemes'), gads:(()=>{ const g=list.map(k=>+k.gads||0).filter(Boolean); return g.length?Math.min(...g):null; })(),
+    avots:list.some(k=>k.avots==='Mājas lieta')?'Mājas lieta':undefined, src:list.some(k=>k.src==='vzd')?'vzd':(list[0].src||''), uzk:r1(S_('uzk')), kapnu:S_('kapnu'), lifti_ir:list.some(k=>k.lifti_ir),
     zeme_m2:Object.values(zemes).reduce((s,v)=>s+v,0), apbuve:list.reduce((s,k)=>s+kadApb(k),0), lifti_est:list.reduce((s,k)=>s+kadLifti(k),0),
     telpas:Object.values(telp).map(t=>Object.assign(t,{m2:r1(t.m2)})).sort((a,b)=>b.m2-a.m2) };
 }
