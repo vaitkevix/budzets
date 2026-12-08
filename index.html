@@ -26,6 +26,7 @@
   (function () { var t; try { t = localStorage.getItem('sh_theme'); } catch (e) {}
     document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light'); })();
 </script>
+<script src="https://vaitkevix.cloud/sh/ui/sh-i18n.js?v=1"></script>
 <script src="config.js?v=2"></script>
 <script src="serijas.js"></script>
 <style>
@@ -795,19 +796,19 @@
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand-row">
-      <button class="icon-btn bk-btn" id="backBtn" aria-label="Atpakaļ uz sarakstu" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="icon-btn bk-btn" id="backBtn" aria-label="Atpakaļ uz sarakstu" data-i18n-aria="bz.backList" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="logo" id="logoBox"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 2.5h13v19l-3.2-2.1-3.3 2.1-3.3-2.1-3.2 2.1z"/><path d="M9 8h6M9 12h6M9 16h3.5"/></svg></div>
       <div class="brand-text">
-        <h1>Budžets</h1>
+        <h1 data-i18n="app.budz">Budžets</h1>
         <p id="brandSub">Uzkopšanas tāmes · budžeti</p>
       </div>
       <div class="actions">
-        <button class="icon-btn" title="Palīdzība un profils" aria-label="Palīdzība un profils" id="helpBtn">?</button>
-        <button class="icon-btn theme-btn" title="Gaišais / tumšais režīms" aria-label="Mainīt tēmu" id="themeBtn">
+        <button class="icon-btn" title="Palīdzība un profils" aria-label="Palīdzība un profils" data-i18n-aria="bz.help" id="helpBtn">?</button>
+        <button class="icon-btn theme-btn" title="Gaišais / tumšais režīms" aria-label="Mainīt tēmu" data-i18n-aria="bz.theme" id="themeBtn">
           <svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
           <svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         </button>
-        <button class="icon-btn" id="refreshBtn" title="Atjaunot" aria-label="Atjaunot">
+        <button class="icon-btn" id="refreshBtn" title="Atjaunot" aria-label="Atjaunot" data-i18n-aria="bz.refresh">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
         </button>
       </div>
@@ -821,10 +822,10 @@
   <section id="login" class="view active" hidden>
     <form class="card lock" id="loginForm" autocomplete="off">
       <div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
-      <h3>Ienākt</h3>
-      <p>Ievadiet savu PIN kodu</p>
+      <h3 data-i18n="bz.login">Ienākt</h3>
+      <p data-i18n="bz.enterPin">Ievadiet savu PIN kodu</p>
       <input class="input" id="pinInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="••••" aria-label="PIN">
-      <button class="btn btn-primary btn-block" type="submit" id="loginBtn">Ienākt</button>
+      <button class="btn btn-primary btn-block" type="submit" id="loginBtn" data-i18n="bz.login">Ienākt</button>
       <div class="err" id="loginErr"></div>
     </form>
   </section>
@@ -835,30 +836,30 @@
       <div class="hero-text">
         <div class="hello" id="heroDate"></div>
         <h2 id="heroGreeting">Labdien!</h2>
-        <div class="pending-line" id="heroPending"><i></i><span>Lādē…</span></div>
+        <div class="pending-line" id="heroPending"><i></i><span data-i18n="bz.loading">Lādē…</span></div>
       </div>
     </section>
 
     <section id="v-list" class="view">
-      <div class="view-head"><h2>Budžeti</h2><p>Uzspiediet uz budžeta, lai to atvērtu.</p></div>
+      <div class="view-head"><h2 data-i18n="bz.budgets">Budžeti</h2><p data-i18n="bz.listHint">Uzspiediet uz budžeta, lai to atvērtu.</p></div>
       <div class="seg filter-seg" id="listFilter" style="margin-bottom:12px;overflow-x:auto;scrollbar-width:none"></div>
       <div class="filters" id="listSel" hidden></div>
       <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input class="input" id="listSearch" placeholder="Meklēt objektu, adresi, pasūtītāju…" autocomplete="off"></div>
+        <input class="input" id="listSearch" placeholder="Meklēt objektu, adresi, pasūtītāju…" data-i18n-ph="bz.searchPh" autocomplete="off"></div>
       <div id="listBody"></div>
     </section>
 
     <section id="v-stats" class="view">
-      <div class="view-head"><h2>Pārskats</h2><p>Visi budžeti vienuviet (bez arhivētajiem).</p></div>
+      <div class="view-head"><h2 data-i18n="bz.overview">Pārskats</h2><p data-i18n="bz.ovHint">Visi budžeti vienuviet (bez arhivētajiem).</p></div>
       <div id="statsBody"></div>
     </section>
 
     <section id="v-edit" class="view"><div id="editBody"></div></section>
   </section>
-  <footer class="copy">© 2026 VAITKEVIX, SIA. Visas tiesības aizsargātas.</footer>
+  <footer class="copy" data-i18n="bz.copy">© 2026 VAITKEVIX, SIA. Visas tiesības aizsargātas.</footer>
 </main>
 
-<div class="pricebar" id="pricebar" hidden><div class="pv"><small>Mēnesī bez PVN<span id="pbM2"></span></small><b id="pbPrice">€0,00</b></div><div class="btn-row" id="pbActs" style="flex:none;gap:6px"></div></div>
+<div class="pricebar" id="pricebar" hidden><div class="pv"><small><span data-i18n="bz.pbm">Mēnesī bez PVN</span><span id="pbM2"></span></small><b id="pbPrice">€0,00</b></div><div class="btn-row" id="pbActs" style="flex:none;gap:6px"></div></div>
 <div class="backdrop" id="backdrop"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div id="sheetBody"></div></div>
 <div class="toasts" id="toasts"></div>
@@ -870,6 +871,52 @@
    © VAITKEVIX, SIA. Visas tiesības aizsargātas.
    ===================================================================== */
 const CFG = self.APP_CONFIG || {};
+/* ---- valodas LV / RU / EN (sh-i18n.js); LV paliek noklusētā ---- */
+const LG = () => (window.SHI ? SHI.get() : 'lv');
+const L3 = (lv, ru, en) => { const l = LG(); return l === 'ru' ? ru : l === 'en' ? en : lv; };
+const LOC = () => ({ ru: 'ru-RU', en: 'en-GB' })[LG()] || 'lv-LV';
+const PLN = (n, lv, ru, en) => { const l = LG(), a = n % 10, b = n % 100;
+  if (l === 'ru') return n + ' ' + (a === 1 && b !== 11 ? ru[0] : a >= 2 && a <= 4 && (b < 12 || b > 14) ? ru[1] : ru[2]);
+  if (l === 'en') return n + ' ' + (n === 1 ? en[0] : en[1]);
+  return n + ' ' + (a === 1 && b !== 11 ? lv[0] : lv[1]); };
+/* rāda tulkojumu, bet vērtība (salīdzināšanai, serverim) paliek latviski */
+const TR = (m, v) => { const t = m[v], l = LG(); return t && l !== 'lv' ? t[l === 'ru' ? 0 : 1] : v; };
+const ST_T = { 'Melnraksts':['Черновик','Draft'], 'Iesniegts':['Подан','Submitted'], 'Apstiprināts':['Утверждён','Approved'], 'Noraidīts':['Отклонён','Rejected'], 'Arhivēts':['В архиве','Archived'] };
+const stT = v => TR(ST_T, v);
+const IZP_T = { 'Apkopēja':['Уборщица','Cleaner'], 'Sētnieks':['Дворник','Caretaker'], 'iekštelpas':['помещения','indoors'], 'teritorija':['территория','grounds'] };
+const LINE_T = { 'Apkopējas darba alga':['Зарплата уборщицы','Cleaner wages'], 'Sētnieka darba alga':['Зарплата дворника','Caretaker wages'],
+  'Atvaļinājuma rezerve':['Резерв на отпуска','Holiday pay reserve'], 'Darba devēja VSAOI':['Соц. налог работодателя','Employer social tax'],
+  'Materiāli un ķīmija':['Материалы и химия','Materials and chemicals'], 'Inventāra nolietojums':['Износ инвентаря','Equipment depreciation'],
+  'Sezonālie darbi':['Сезонные работы','Seasonal work'], 'Transports un sakari':['Транспорт и связь','Transport and phone'],
+  'Tiešās izmaksas kopā':['Прямые расходы, всего','Direct costs total'], 'Netiešās izmaksas (administrācija)':['Косвенные расходы (администрация)','Indirect costs (admin)'],
+  'Neparedzētie izdevumi':['Непредвиденные расходы','Contingency'], 'Pašizmaksa':['Себестоимость','Cost price'], 'Peļņa':['Прибыль','Profit'],
+  'Cena bez PVN':['Цена без НДС','Price excl. VAT'], 'PVN':['НДС','VAT'], 'CENA AR PVN':['ЦЕНА С НДС','PRICE INCL. VAT'] };
+/* ēku sēriju nosaukumi (serijas.js ir latviski) */
+const SER_T = { pirmskara:['Довоенный дом','Pre-war building','до 1940 · доломит, кирпич','before 1940 · dolomite, brick'], koka:['Деревянный дом','Wooden house','деревянная конструкция, веранда','timber frame, veranda'],
+  stalina:['Сталинка','Stalin-era building','2–6 эт. · кирпич, декоративная штукатурка','2–6 fl. · brick, decorative plaster'], '316':['316-я серия','Series 316','хрущёвка · 5 эт. · силикатный кирпич','Khrushchyovka · 5 fl. · sand-lime brick'],
+  '318':['318-я серия','Series 318','хрущёвка · 5 эт. · кирпич','Khrushchyovka · 5 fl. · brick'], '464':['464-я серия','Series 464','5 эт. · панели, балконы','5 fl. · panels, balconies'],
+  lt_vecais:['Литовский старый проект','Lithuanian old project','5 эт. · панели, балконы','5 fl. · panels, balconies'], lt_jaunais:['Литовский новый проект','Lithuanian new project','5 эт. · панели, лоджии','5 fl. · panels, loggias'],
+  '103':['103-я серия','Series 103','5–9 эт. · панели','5–9 fl. · panels'], '467':['467-я серия','Series 467','9 эт. · крупные панели, лоджии, цветная плитка','9 fl. · large panels, loggias, coloured tiles'],
+  '602':['602-я серия','Series 602','9 эт. · белая плитка, балконы','9 fl. · white tiles, balconies'], '602u':['602-я улучшенная серия','Series 602 improved','9 эт. · ниши лоджий, цветные акценты','9 fl. · loggia niches, colour accents'],
+  '119':['119-я серия','Series 119','9 эт. · панели, вертикальные полосы лоджий','9 fl. · panels, vertical loggia strips'], '104':['104-я серия','Series 104','12–16 эт. · башня, лоджии','12–16 fl. · tower, loggias'],
+  mazgim:['Малосемейка','Small-family project','5–9 эт. · кирпич','5–9 fl. · brick'], cehu:['Чешский проект','Czech project','изолированные комнаты','separate rooms'],
+  franc:['Французский проект','French project','монолитный железобетон','monolithic concrete'], brezn:['Брежневка','Brezhnev-era project','большие окна, высокие потолки','large windows, high ceilings'],
+  spec:['Спецпроект','Special project','разные материалы, просторные комнаты','mixed materials, spacious rooms'], jauns:['Новый проект','New building','после 1991 · стеклянные балконы','after 1991 · glazed balconies'], cits:['Другое','Other','',''] };
+const serN = k => { const t = SER_T[k], l = LG(); return t && l !== 'lv' ? t[l === 'ru' ? 0 : 1] : SER.name(k); };
+const serD = x => { const t = SER_T[x.key], l = LG(); return t && l !== 'lv' ? t[l === 'ru' ? 2 : 3] : x.desc; };
+const OPT = () => L3('nav obligāti', 'не обязательно', 'optional');
+const EG = () => L3('piem.', 'напр.', 'e.g.');
+if (window.SHI) SHI.add({
+  lv: { 'bz.backList':'Atpakaļ uz sarakstu', 'bz.help':'Palīdzība un profils', 'bz.theme':'Mainīt tēmu', 'bz.refresh':'Atjaunot', 'bz.login':'Ienākt', 'bz.enterPin':'Ievadiet savu PIN kodu', 'bz.loading':'Lādē…',
+    'bz.budgets':'Budžeti', 'bz.listHint':'Uzspiediet uz budžeta, lai to atvērtu.', 'bz.searchPh':'Meklēt objektu, adresi, pasūtītāju…', 'bz.overview':'Pārskats', 'bz.ovHint':'Visi budžeti vienuviet (bez arhivētajiem).',
+    'bz.copy':'© 2026 VAITKEVIX, SIA. Visas tiesības aizsargātas.', 'bz.pbm':'Mēnesī bez PVN' },
+  ru: { 'bz.backList':'Назад к списку', 'bz.help':'Помощь и профиль', 'bz.theme':'Сменить тему', 'bz.refresh':'Обновить', 'bz.login':'Войти', 'bz.enterPin':'Введите свой PIN-код', 'bz.loading':'Загрузка…',
+    'bz.budgets':'Бюджеты', 'bz.listHint':'Нажмите на бюджет, чтобы открыть его.', 'bz.searchPh':'Искать объект, адрес, заказчика…', 'bz.overview':'Обзор', 'bz.ovHint':'Все бюджеты в одном месте (без архивных).',
+    'bz.copy':'© 2026 VAITKEVIX, SIA. Все права защищены.', 'bz.pbm':'В месяц без НДС' },
+  en: { 'bz.backList':'Back to list', 'bz.help':'Help and profile', 'bz.theme':'Change theme', 'bz.refresh':'Refresh', 'bz.login':'Sign in', 'bz.enterPin':'Enter your PIN code', 'bz.loading':'Loading…',
+    'bz.budgets':'Budgets', 'bz.listHint':'Tap a budget to open it.', 'bz.searchPh':'Search property, address, client…', 'bz.overview':'Overview', 'bz.ovHint':'All budgets in one place (without archived).',
+    'bz.copy':'© 2026 VAITKEVIX, SIA. All rights reserved.', 'bz.pbm':'Monthly excl. VAT' }
+});
 const WD = ['svētdiena','pirmdiena','otrdiena','trešdiena','ceturtdiena','piektdiena','sestdiena'];
 const MON = ['janvāris','februāris','marts','aprīlis','maijs','jūnijs','jūlijs','augusts','septembris','oktobris','novembris','decembris'];
 const STATUSES = ['Melnraksts','Iesniegts','Apstiprināts','Noraidīts','Arhivēts'];
@@ -891,10 +938,10 @@ function isoToday(add){ const d=new Date(); if(add) d.setMonth(d.getMonth()+add)
 const uid = () => Math.random().toString(36).slice(2,9);
 const isMgmt = () => S.user && (S.user.role==='vadība' || S.user.role==='admin');
 const isMaker = () => S.user && (S.user.role==='gatavotājs' || S.user.role==='admin');
-const roleLabel = r => ({admin:'Administrators', 'gatavotājs':'Izpildītājs', 'vadība':'Pieteicējs'})[r] || r;
+const roleLabel = r => ({admin:L3('Administrators','Администратор','Administrator'), 'gatavotājs':L3('Izpildītājs','Исполнитель','Contractor'), 'vadība':L3('Pieteicējs','Заказчик','Requester')})[r] || r;
 function plural(n, one, many){ return n % 10 === 1 && n % 100 !== 11 ? one : many; }
-function greeting(){ const h=new Date().getHours(); return h<11?'Labrīt!':h<18?'Labdien!':'Labvakar!'; }
-function longDate(){ const d=new Date(); const w=WD[d.getDay()]; return w[0].toUpperCase()+w.slice(1)+', '+d.getDate()+'. '+MON[d.getMonth()]; }
+function greeting(){ const h=new Date().getHours(); return h<11?L3('Labrīt!','Доброе утро!','Good morning!'):h<18?L3('Labdien!','Добрый день!','Good afternoon!'):L3('Labvakar!','Добрый вечер!','Good evening!'); }
+function longDate(){ const d=new Date(); if(LG()!=='lv'){ const x=d.toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long'}); return x[0].toUpperCase()+x.slice(1); } const w=WD[d.getDay()]; return w[0].toUpperCase()+w.slice(1)+', '+d.getDate()+'. '+MON[d.getMonth()]; }
 
 const IC = {
   list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>',
@@ -921,15 +968,15 @@ const IC = {
 /* ---------- API ---------- */
 async function api(action, data = {}) {
   if (self.DEMO_API) return self.DEMO_API(action, Object.assign({ pin: S.pin }, data));
-  if (!CFG.API_URL) throw new Error('config.js nav ievadīts API_URL');
-  const r = await fetch(CFG.API_URL, { signal: self.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(90000) : undefined, method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action, pin: S.pin }, data)) }).catch(() => { throw new Error('Nav savienojuma ar serveri — mēģiniet vēlreiz'); });
-  const j = await r.json().catch(() => ({ ok: false, error: 'Serveris neatbild — mēģiniet vēlreiz' }));
+  if (!CFG.API_URL) throw new Error(L3('config.js nav ievadīts API_URL','В config.js не указан API_URL','API_URL missing in config.js'));
+  const r = await fetch(CFG.API_URL, { signal: self.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(90000) : undefined, method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action, pin: S.pin }, data)) }).catch(() => { throw new Error(L3('Nav savienojuma ar serveri — mēģiniet vēlreiz','Нет связи с сервером — попробуйте ещё раз','No connection to the server — try again')); });
+  const j = await r.json().catch(() => ({ ok: false, error: L3('Serveris neatbild — mēģiniet vēlreiz','Сервер не отвечает — попробуйте ещё раз','Server not responding — try again') }));
   if (j.notices) { let seen = {}; try { seen = JSON.parse(localStorage.getItem('budz_seen') || '{}'); } catch (e) {}
     j.notices.forEach(n => { if (!seen[n.id]) { seen[n.id] = 1; setTimeout(() => toast(n.text, 'err'), 600); } }); try { localStorage.setItem('budz_seen', JSON.stringify(seen)); } catch (e) {} }
-  if (!j.ok) throw new Error(j.error || 'Kļūda');
+  if (!j.ok) throw new Error(j.error || L3('Kļūda','Ошибка','Error'));
   return j;
 }
-function netMsg(err){ return !navigator.onLine || /fetch|network|load failed/i.test(err.message) ? 'Nav interneta — mēģiniet vēlreiz, kad būs sakari' : err.message; }
+function netMsg(err){ return !navigator.onLine || /fetch|network|load failed/i.test(err.message) ? L3('Nav interneta — mēģiniet vēlreiz, kad būs sakari','Нет интернета — попробуйте, когда появится связь','No internet — try again when you are back online') : err.message; }
 
 /* ---------- Paziņojumi ---------- */
 function toast(msg, type){
@@ -958,27 +1005,30 @@ async function tryLogin(pin, silent){
     ls.del('budzets_user');
     ls.del('budzets_pin'); S.pin=''; showLogin();
     if(!silent){ $('loginErr').textContent=netMsg(err); $('loginForm').classList.remove('shake'); void $('loginForm').offsetWidth; $('loginForm').classList.add('shake'); $('pinInput').value=''; }
-  }finally{ busyBtn(b,false,'Ienākt'); }
+  }finally{ busyBtn(b,false,L3('Ienākt','Войти','Sign in')); }
 }
 function showLogin(){
   $('app').classList.add('no-tabs'); $('app').classList.remove('editing'); $('tabs').hidden=true; $('pricebar').hidden=true;
   $('login').hidden=false; $('login').classList.add('active'); $('appViews').hidden=true; $('backBtn').hidden=true; $('logoBox').hidden=false;
-  $('brandSub').textContent='Uzkopšanas tāmes · budžeti';
+  $('brandSub').textContent=L3('Uzkopšanas tāmes · budžeti','Сметы на уборку · бюджеты','Cleaning estimates · budgets');
 }
 function logout(){ ls.del('budzets_pin'); ls.del('budzets_user'); ls.del('budzets_list'); S.pin=''; S.user=null; closeSheet(); showLogin(); }
 
 /* ---------- Lietotne ---------- */
-const ROLE_TABS = {
-  admin: [['list','Budžeti',IC.list],['new','Jauns',IC.plus],['stats','Pārskats',IC.stats]],
-  'gatavotājs': [['list','Budžeti',IC.list],['new','Jauns',IC.plus]],
-  'vadība': [['list','Budžeti',IC.list],['stats','Pārskats',IC.stats]]
-};
+const ROLE_TABS = () => { const B=L3('Budžeti','Бюджеты','Budgets'), N=L3('Jauns','Новый','New'), P=L3('Pārskats','Обзор','Overview'); return {
+  admin: [['list',B,IC.list],['new',N,IC.plus],['stats',P,IC.stats]],
+  'gatavotājs': [['list',B,IC.list],['new',N,IC.plus]],
+  'vadība': [['list',B,IC.list],['stats',P,IC.stats]]
+}; };
+function drawTabs(){
+  const tabs=ROLE_TABS()[S.user.role]||ROLE_TABS()['gatavotājs'];
+  $('tabs').innerHTML='<span class="tab-ind" id="tabInd"></span>'+tabs.map(([id,l,ic])=>`<button class="tab" data-tab="${id}">${ic}<span>${l}</span><span class="count" id="cnt-${id}"></span></button>`).join('');
+  $('tabs').onclick=(e)=>{ const b=e.target.closest('.tab'); if(b) switchView(b.dataset.tab); };
+}
 function startApp(){
   $('login').classList.remove('active'); $('login').hidden=true; $('appViews').hidden=false;
   $('brandSub').textContent=S.user.name+' · '+roleLabel(S.user.role);
-  const tabs=ROLE_TABS[S.user.role]||ROLE_TABS['gatavotājs'];
-  $('tabs').innerHTML='<span class="tab-ind" id="tabInd"></span>'+tabs.map(([id,l,ic])=>`<button class="tab" data-tab="${id}">${ic}<span>${l}</span><span class="count" id="cnt-${id}"></span></button>`).join('');
-  $('tabs').onclick=(e)=>{ const b=e.target.closest('.tab'); if(b) switchView(b.dataset.tab); };
+  drawTabs();
   switchView('list');
   if(S.pendingKad){ const k=S.pendingKad; S.pendingKad=null; kadStart(k); } else setTimeout(draftOffer,400);
   tplLoad();
@@ -986,7 +1036,7 @@ function startApp(){
 }
 function setTabsVisible(on){ $('tabs').hidden=!on; $('app').classList.toggle('no-tabs',!on); if(on) placeTabs(); }
 function switchView(v, force){
-  if(S.view==='edit' && S.dirty && !force){ return confirmSheet('Nesaglabātas izmaiņas','Budžetā ir izmaiņas, kas nav saglabātas. Iziet bez saglabāšanas?','Iziet', ()=>{ S.dirty=false; draft.clear(); switchView(v,true); }, true); }
+  if(S.view==='edit' && S.dirty && !force){ return confirmSheet(L3('Nesaglabātas izmaiņas','Несохранённые изменения','Unsaved changes'),L3('Budžetā ir izmaiņas, kas nav saglabātas. Iziet bez saglabāšanas?','В бюджете есть несохранённые изменения. Выйти без сохранения?','The budget has unsaved changes. Leave without saving?'),L3('Iziet','Выйти','Leave'), ()=>{ S.dirty=false; draft.clear(); switchView(v,true); }, true); }
   if(v==='new'){ return newFlow(); }
   S.view=v; S.dirty=false;
   $('app').classList.remove('editing'); $('pricebar').hidden=true; $('backBtn').hidden=true; $('logoBox').hidden=false;
@@ -1009,21 +1059,21 @@ $('refreshBtn').onclick = async () => { if(!S.user) return; const b=$('refreshBt
 $('backBtn').onclick = () => switchView('list');
 document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if ($('sheet') && $('sheet').classList.contains('open')) closeSheet(); else if (S.view === 'edit') $('backBtn').click(); });
 $('helpBtn').onclick = () => {
-  if(!S.user) return openSheet(`<h3>SH | Budžets</h3><p class="lead">Sanitārās apkopes tāmes pēc MK 408 (poz. 1.1.). Ienāciet ar savu PIN kodu — to izsniedz admins.</p><button class="btn btn-glass btn-block" onclick="closeSheet()">Aizvērt</button>`, true);
-  openSheet(`<h3>${esc(S.user.name)}</h3><p class="lead">Profils: <b>${roleLabel(S.user.role)}</b></p>
+  if(!S.user) return openSheet(`<h3>SH | ${L3('Budžets','Бюджет','Budget')}</h3><p class="lead">${L3('Sanitārās apkopes tāmes pēc MK 408 (poz. 1.1.). Ienāciet ar savu PIN kodu — to izsniedz admins.','Сметы санитарного обслуживания по MK 408 (поз. 1.1.). Войдите со своим PIN-кодом — его выдаёт админ.','Sanitary maintenance estimates under MK 408 (item 1.1.). Sign in with your PIN — the admin gives it to you.')}</p><button class="btn btn-glass btn-block" onclick="closeSheet()">${L3('Aizvērt','Закрыть','Close')}</button>`, true);
+  openSheet(`<h3>${esc(S.user.name)}</h3><p class="lead">${L3('Profils','Профиль','Profile')}: <b>${roleLabel(S.user.role)}</b></p>
     <div class="help">
-      ${isMaker()?'<p><b>Gatavotājs</b> veido budžetus: aizpilda platības, darbus, inventāru un parametrus, saglabā un iesniedz vadībai. Kadastra datus var ielīmēt — AI aizpildīs formu pats.</p>':''}
-      ${isMgmt()?'<p><b>Vadība</b> redz visus budžetus un katras saglabāšanas versiju, apstiprina vai noraida ar komentāru, eksportē sarakstu Excel failā.</p>':''}
-      <p>Katru budžetu var lejupielādēt <b>PDF</b> (tāme + pielikumi) vai <b>Excel</b> failā. Cenas rāda <b>bez PVN</b>.</p>
+      ${isMaker()?L3('<p><b>Gatavotājs</b> veido budžetus: aizpilda platības, darbus, inventāru un parametrus, saglabā un iesniedz vadībai. Kadastra datus var ielīmēt — AI aizpildīs formu pats.</p>','<p><b>Составитель</b> делает бюджеты: заполняет площади, работы, инвентарь и параметры, сохраняет и подаёт руководству. Данные кадастра можно вставить — AI заполнит форму сам.</p>','<p>The <b>preparer</b> makes budgets: fills in areas, jobs, equipment and settings, saves and submits to management. You can paste cadastre data — AI fills in the form.</p>'):''}
+      ${isMgmt()?L3('<p><b>Vadība</b> redz visus budžetus un katras saglabāšanas versiju, apstiprina vai noraida ar komentāru, eksportē sarakstu Excel failā.</p>','<p><b>Руководство</b> видит все бюджеты и каждую сохранённую версию, утверждает или отклоняет с комментарием, выгружает список в Excel.</p>','<p><b>Management</b> sees all budgets and every saved version, approves or rejects with a comment, exports the list to Excel.</p>'):''}
+      ${L3('<p>Katru budžetu var lejupielādēt <b>PDF</b> (tāme + pielikumi) vai <b>Excel</b> failā. Cenas rāda <b>bez PVN</b>.</p>','<p>Каждый бюджет можно скачать в <b>PDF</b> (смета + приложения) или <b>Excel</b>. Цены показаны <b>без НДС</b>.</p>','<p>Every budget can be downloaded as <b>PDF</b> (estimate + annexes) or <b>Excel</b>. Prices are shown <b>excl. VAT</b>.</p>')}
     </div>${isMaker()?kadHelp():''}
-    <div class="menu"><button onclick="closeSheet();setTimeout(()=>SHXR.startTour(),300)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5h.01"/></svg> Pamācība — soli pa solim</button>
-      <button onclick="closeSheet();setTimeout(()=>SHXR.a2hs(),250)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 8v6M9 11h6"/></svg> Pievienot sākuma ekrānam</button>
-      <button class="red" onclick="logout()">${IC.logout} Iziet</button></div>
-    <div class="gap"></div><button class="btn btn-glass btn-block" onclick="closeSheet()">Aizvērt</button>
-    <div class="copy">© 2026 VAITKEVIX, SIA. Visas tiesības aizsargātas.</div>`, true);
+    <div class="menu"><button onclick="closeSheet();setTimeout(()=>SHXR.startTour(),300)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5h.01"/></svg> ${L3('Pamācība — soli pa solim','Инструкция — шаг за шагом','Guide — step by step')}</button>
+      <button onclick="closeSheet();setTimeout(()=>SHXR.a2hs(),250)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 8v6M9 11h6"/></svg> ${L3('Pievienot sākuma ekrānam','Добавить на главный экран','Add to home screen')}</button>
+      <button class="red" onclick="logout()">${IC.logout} ${L3('Iziet','Выйти','Sign out')}</button></div>
+    <div class="gap"></div><button class="btn btn-glass btn-block" onclick="closeSheet()">${L3('Aizvērt','Закрыть','Close')}</button>
+    <div class="copy">© 2026 VAITKEVIX, SIA. ${L3('Visas tiesības aizsargātas.','Все права защищены.','All rights reserved.')}</div>`, true);
 };
 function confirmSheet(title, text, okLabel, onOk, danger){
-  openSheet(`<h3>${esc(title)}</h3><p class="lead">${esc(text)}</p><div class="btn-row"><button class="btn btn-glass" onclick="closeSheet()">Atcelt</button><button class="btn ${danger?'btn-danger':'btn-primary'}" id="cfOk">${esc(okLabel)}</button></div>`, true);
+  openSheet(`<h3>${esc(title)}</h3><p class="lead">${esc(text)}</p><div class="btn-row"><button class="btn btn-glass" onclick="closeSheet()">${L3('Atcelt','Отмена','Cancel')}</button><button class="btn ${danger?'btn-danger':'btn-primary'}" id="cfOk">${esc(okLabel)}</button></div>`, true);
   $('cfOk').onclick=()=>{ closeSheet(); onOk(); };
 }
 
@@ -1048,10 +1098,10 @@ function drawHero(){
   let line='', ok=false;
   if(isMgmt()){
     const w=S.list.filter(b=>b.statuss==='Iesniegts').length;
-    line = w ? `${w} ${plural(w,'budžets gaida','budžeti gaida')} izskatīšanu` : 'Nav budžetu, kas gaida izskatīšanu'; ok=!w;
+    line = w ? L3(`${w} ${plural(w,'budžets gaida','budžeti gaida')} izskatīšanu`, `Ждут рассмотрения: ${w}`, `${PLN(w,[],[],['budget','budgets'])} awaiting review`) : L3('Nav budžetu, kas gaida izskatīšanu','Нет бюджетов на рассмотрении','No budgets awaiting review'); ok=!w;
   } else {
     const mine=S.list.filter(b=>b.autors===S.user.name), dr=mine.filter(b=>b.statuss==='Melnraksts').length, nr=mine.filter(b=>b.statuss==='Noraidīts').length;
-    line = nr ? `${nr} ${plural(nr,'budžets noraidīts','budžeti noraidīti')} — jālabo` : dr ? `${dr} ${plural(dr,'melnraksts','melnraksti')} nav iesniegti` : mine.length ? 'Visi budžeti iesniegti' : 'Vēl nav neviena budžeta'; ok=!nr&&!dr;
+    line = nr ? L3(`${nr} ${plural(nr,'budžets noraidīts','budžeti noraidīti')} — jālabo`, `Отклонено: ${nr} — нужно исправить`, `${PLN(nr,[],[],['budget','budgets'])} rejected — needs fixing`) : dr ? L3(`${dr} ${plural(dr,'melnraksts','melnraksti')} nav iesniegti`, `Не подано черновиков: ${dr}`, `${PLN(dr,[],[],['draft','drafts'])} not submitted`) : mine.length ? L3('Visi budžeti iesniegti','Все бюджеты поданы','All budgets submitted') : L3('Vēl nav neviena budžeta','Бюджетов пока нет','No budgets yet'); ok=!nr&&!dr;
   }
   $('heroPending').className='pending-line'+(ok?' ok':''); $('heroPending').innerHTML='<i></i><span>'+esc(line)+'</span>';
 }
@@ -1069,25 +1119,25 @@ function filtered(){
 }
 function drawList(){
   const L=S.list, f=S.f, cnt=s=>L.filter(b=>b.statuss===s).length;
-  const segs=[['all','Aktīvie',L.filter(b=>b.statuss!=='Arhivēts').length],['Melnraksts','Melnr.',cnt('Melnraksts')],['Iesniegts','Iesniegti',cnt('Iesniegts')],['Apstiprināts','Apstipr.',cnt('Apstiprināts')],['Noraidīts','Noraid.',cnt('Noraidīts')],['Arhivēts','Arhīvs',cnt('Arhivēts')]];
+  const segs=[['all',L3('Aktīvie','Активные','Active'),L.filter(b=>b.statuss!=='Arhivēts').length],['Melnraksts',L3('Melnr.','Черн.','Drafts'),cnt('Melnraksts')],['Iesniegts',L3('Iesniegti','Поданы','Submitted'),cnt('Iesniegts')],['Apstiprināts',L3('Apstipr.','Утв.','Approved'),cnt('Apstiprināts')],['Noraidīts',L3('Noraid.','Откл.','Rejected'),cnt('Noraidīts')],['Arhivēts',L3('Arhīvs','Архив','Archive'),cnt('Arhivēts')]];
   $('listFilter').innerHTML=segs.map(([k,l,n])=>`<button data-k="${k}" class="${f.st===k?'on':''}">${l}<span class="cnt">${n}</span></button>`).join('');
   const sers=[...new Set(L.map(b=>b.serija||''))];
   const authors=[...new Set(L.map(b=>b.autors))].sort(), years=[...new Set(L.map(yearOf).filter(Boolean))].sort().reverse();
   $('listSel').hidden = !((isMgmt() && (authors.length>1 || years.length>1)) || sers.length>1);
-  $('listSel').innerHTML=`<select class="select" id="fAut"><option value="">Visi autori</option>${authors.map(a=>`<option ${a===f.autors?'selected':''}>${esc(a)}</option>`).join('')}</select>
-    <select class="select" id="fYear"><option value="">Visi gadi</option>${years.map(y=>`<option ${y===f.gads?'selected':''}>${y}</option>`).join('')}</select>
-    <select class="select" id="fSer"><option value="">Visas sērijas</option>${SER.list.filter(x=>sers.includes(x.key)).map(x=>`<option value="${x.key}" ${x.key===f.ser?'selected':''}>${esc(x.name)}</option>`).join('')}${sers.includes('')?`<option value="-" ${f.ser==='-'?'selected':''}>Nav norādīta</option>`:''}</select>`;
+  $('listSel').innerHTML=`<select class="select" id="fAut"><option value="">${L3('Visi autori','Все авторы','All authors')}</option>${authors.map(a=>`<option ${a===f.autors?'selected':''}>${esc(a)}</option>`).join('')}</select>
+    <select class="select" id="fYear"><option value="">${L3('Visi gadi','Все годы','All years')}</option>${years.map(y=>`<option ${y===f.gads?'selected':''}>${y}</option>`).join('')}</select>
+    <select class="select" id="fSer"><option value="">${L3('Visas sērijas','Все серии','All series')}</option>${SER.list.filter(x=>sers.includes(x.key)).map(x=>`<option value="${x.key}" ${x.key===f.ser?'selected':''}>${esc(serN(x.key))}</option>`).join('')}${sers.includes('')?`<option value="-" ${f.ser==='-'?'selected':''}>${L3('Nav norādīta','Не указана','Not set')}</option>`:''}</select>`;
   $('fSer').onchange=e=>{ S.f.ser=e.target.value; drawList(); };
   $('fAut').onchange=e=>{ S.f.autors=e.target.value; drawList(); }; $('fYear').onchange=e=>{ S.f.gads=e.target.value; drawList(); };
   const F=filtered();
   $('listBody').innerHTML = F.length ? '<div class="list">'+F.map((b,i)=>`<article class="card task st-${esc(b.statuss)}" style="animation-delay:${Math.min(i,8)*35}ms" data-id="${esc(b.id)}">
-      <div class="task-top"><div><h3 class="addr">${esc(b.nosaukums||b.adrese||'(bez nosaukuma)')}</h3>
+      <div class="task-top"><div><h3 class="addr">${esc(b.nosaukums||b.adrese||L3('(bez nosaukuma)','(без названия)','(untitled)'))}</h3>
         <div class="sub">${esc(b.adrese||'')}${b.pasutitajs?' · <b>'+esc(b.pasutitajs)+'</b>':''}</div></div>
-        <div class="price">${eur(b.bezPVN)}<small>${b.perM2?eur4(b.perM2)+' / m²':'mēn. bez PVN'}</small></div></div>
-      <div class="chips"><span class="pill ${PILL[b.statuss]||'wait'}">${esc(b.statuss)}</span><span class="chip">${esc(b.id)} · v${b.versija}</span>${b.serija?`<span class="chip ser">${serSvg(b.serija)}${esc(SER.name(b.serija))}</span>`:''}<span class="chip">${esc(b.autors)}</span><span class="chip">${lvDate(b.atjaunots)}</span></div>
-      ${b.statuss==='Noraidīts'&&b.komentars?`<div class="note bad"><b>Vadība:</b> ${esc(b.komentars)}</div>`:''}
+        <div class="price">${eur(b.bezPVN)}<small>${b.perM2?eur4(b.perM2)+' / m²':L3('mēn. bez PVN','мес. без НДС','mo. excl. VAT')}</small></div></div>
+      <div class="chips"><span class="pill ${PILL[b.statuss]||'wait'}">${esc(stT(b.statuss))}</span><span class="chip">${esc(b.id)} · v${b.versija}</span>${b.serija?`<span class="chip ser">${serSvg(b.serija)}${esc(serN(b.serija))}</span>`:''}<span class="chip">${esc(b.autors)}</span><span class="chip">${lvDate(b.atjaunots)}</span></div>
+      ${b.statuss==='Noraidīts'&&b.komentars?`<div class="note bad"><b>${L3('Vadība','Руководство','Management')}:</b> ${esc(b.komentars)}</div>`:''}
     </article>`).join('')+'</div>'
-    : `<div class="empty"><div class="ic">${IC.doc}</div><b>${L.length?'Nekas neatbilst filtram':'Vēl nav neviena budžeta'}</b>${isMaker()&&!L.length?'Spiediet «Jauns», lai izveidotu pirmo.':''}</div>`;
+    : `<div class="empty"><div class="ic">${IC.doc}</div><b>${L.length?L3('Nekas neatbilst filtram','Ничего не найдено по фильтру','Nothing matches the filter'):L3('Vēl nav neviena budžeta','Бюджетов пока нет','No budgets yet')}</b>${isMaker()&&!L.length?L3('Spiediet «Jauns», lai izveidotu pirmo.','Нажмите «Новый», чтобы создать первый.','Tap “New” to create the first one.'):''}</div>`;
 }
 $('listFilter').onclick=(e)=>{ const b=e.target.closest('button'); if(b){ S.f.st=b.dataset.k; drawList(); } };
 $('listSearch').oninput=(e)=>{ S.f.q=e.target.value; drawList(); };
@@ -1099,23 +1149,23 @@ function drawStats(){
   const sum=a=>a.reduce((s,b)=>s+b.bezPVN,0);
   const tile=(cls,k,v,ic)=>`<div class="card stat"><div class="badge ${cls}">${ic}</div><div class="k">${k}</div><div class="v">${v}</div></div>`;
   const by=(key)=>{ const m={}; L.forEach(b=>{ const k=b[key]||'—'; m[k]=(m[k]||0)+b.bezPVN; }); return Object.entries(m).sort((a,b)=>b[1]-a[1]); };
-  const bars=(title,rows)=>{ const mx=Math.max(1,...rows.map(r=>r[1])); return `<div class="card bar-card"><h4>${title}</h4>${rows.map(([n,v])=>`<div class="bar-row"><div class="n">${esc(n)}</div><div class="bar"><span style="width:${Math.round(v/mx*100)}%"></span></div><div class="m">${eur(v)}</div></div>`).join('')||'<div class="muted">Nav datu</div>'}</div>`; };
+  const bars=(title,rows)=>{ const mx=Math.max(1,...rows.map(r=>r[1])); return `<div class="card bar-card"><h4>${title}</h4>${rows.map(([n,v])=>`<div class="bar-row"><div class="n">${esc(n)}</div><div class="bar"><span style="width:${Math.round(v/mx*100)}%"></span></div><div class="m">${eur(v)}</div></div>`).join('')||'<div class="muted">'+L3('Nav datu','Нет данных','No data')+'</div>'}</div>`; };
   const ic=(p)=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
   $('statsBody').innerHTML=`<div class="stats">
-      ${tile('b-all','Aktīvie budžeti',L.length,ic('<path d="M8 6h13M8 12h13M8 18h13"/>'))}
-      ${tile('b-pend','Gaida izskatīšanu',w.length,ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'))}
-      ${tile('b-done','Apstipr. mēnesī',eur(sum(ap)),ic('<path d="m5 12.5 4.5 4.5L19 7.5"/>'))}
-      ${tile('b-done','Apstipr. gadā',eur(sum(ap)*12),ic('<path d="M4 20V10M10 20V4M16 20v-7"/>'))}
-      ${(()=>{ const w=L.filter(b=>b.plat>0); const v=w.length? w.reduce((s,b)=>s+b.bezPVN,0)/w.reduce((s,b)=>s+b.plat,0) : null; return tile('b-all','Vid. € / dzīv. m²',v==null?'—':eur4(v),ic('<path d="M4 20 20 4M6 6h.01M18 18h.01"/>')); })()}
+      ${tile('b-all',L3('Aktīvie budžeti','Активные бюджеты','Active budgets'),L.length,ic('<path d="M8 6h13M8 12h13M8 18h13"/>'))}
+      ${tile('b-pend',L3('Gaida izskatīšanu','Ждут рассмотрения','Awaiting review'),w.length,ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'))}
+      ${tile('b-done',L3('Apstipr. mēnesī','Утв. в месяц','Approved / month'),eur(sum(ap)),ic('<path d="m5 12.5 4.5 4.5L19 7.5"/>'))}
+      ${tile('b-done',L3('Apstipr. gadā','Утв. в год','Approved / year'),eur(sum(ap)*12),ic('<path d="M4 20V10M10 20V4M16 20v-7"/>'))}
+      ${(()=>{ const w=L.filter(b=>b.plat>0); const v=w.length? w.reduce((s,b)=>s+b.bezPVN,0)/w.reduce((s,b)=>s+b.plat,0) : null; return tile('b-all',L3('Vid. € / dzīv. m²','Сред. € / м² кв.','Avg € / flat m²'),v==null?'—':eur4(v),ic('<path d="M4 20 20 4M6 6h.01M18 18h.01"/>')); })()}
     </div>
-    ${bars('Mēneša summa bez PVN pa autoriem',by('autors'))}
-    ${bars('Mēneša summa bez PVN pa statusiem',by('statuss'))}
+    ${bars(L3('Mēneša summa bez PVN pa autoriem','Сумма в месяц без НДС по авторам','Monthly total excl. VAT by author'),by('autors'))}
+    ${bars(L3('Mēneša summa bez PVN pa statusiem','Сумма в месяц без НДС по статусам','Monthly total excl. VAT by status'),by('statuss').map(([n,v])=>[stT(n),v]))}
     ${(()=>{ const m={}; L.filter(b=>b.plat>0).forEach(b=>{ const k=b.serija||''; const x=m[k]=m[k]||{s:0,p:0,n:0}; x.s+=b.bezPVN; x.p+=b.plat; x.n++; });
       const rows=Object.entries(m).map(([k,x])=>[k,x.s/x.p,x.n]).sort((a,b)=>b[1]-a[1]); const mx=Math.max(0.0001,...rows.map(r=>r[1]));
-      return `<div class="card bar-card"><h4>Vid. € / dzīv. m² bez PVN pa sērijām</h4>${rows.map(([k,v,n])=>`<div class="bar-row" style="grid-template-columns:minmax(120px,48%) 1fr auto"><div class="n" style="white-space:normal;line-height:1.2">${k?serSvg(k,30):''}<span>${esc(k?SER.name(k):'Nav norādīta')} <span class="muted">· ${n}</span></span></div><div class="bar"><span style="width:${Math.round(v/mx*100)}%"></span></div><div class="m">${eur4(v)}</div></div>`).join('')||'<div class="muted">Nav datu</div>'}</div>`; })()}
-    <button class="btn btn-glass btn-block" id="listXlsBtn">${IC.xls} Visu budžetu saraksts Excel</button>`;
+      return `<div class="card bar-card"><h4>${L3('Vid. € / dzīv. m² bez PVN pa sērijām','Сред. € / м² кв. без НДС по сериям','Avg € / flat m² excl. VAT by series')}</h4>${rows.map(([k,v,n])=>`<div class="bar-row" style="grid-template-columns:minmax(120px,48%) 1fr auto"><div class="n" style="white-space:normal;line-height:1.2">${k?serSvg(k,30):''}<span>${esc(k?serN(k):L3('Nav norādīta','Не указана','Not set'))} <span class="muted">· ${n}</span></span></div><div class="bar"><span style="width:${Math.round(v/mx*100)}%"></span></div><div class="m">${eur4(v)}</div></div>`).join('')||'<div class="muted">'+L3('Nav datu','Нет данных','No data')+'</div>'}</div>`; })()}
+    <button class="btn btn-glass btn-block" id="listXlsBtn">${IC.xls} ${L3('Visu budžetu saraksts Excel','Список всех бюджетов в Excel','All budgets list in Excel')}</button>`;
   $('listXlsBtn').onclick=async()=>{ const b=$('listXlsBtn'); busyBtn(b,true); try{ const d=new Date(), ymd=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-    download({ name:'Budžetu saraksts '+ymd+'.xlsx', mime:XLSX_MIME, b64: await xlsxList(S.list) }); }catch(err){ toast(netMsg(err),'err'); } finally{ busyBtn(b,false); } };
+    download({ name:L3('Budžetu saraksts ','Список бюджетов ','Budget list ')+ymd+'.xlsx', mime:XLSX_MIME, b64: await xlsxList(S.list) }); }catch(err){ toast(netMsg(err),'err'); } finally{ busyBtn(b,false); } };
 }
 
 /* ================== Noklusējuma budžets (no Hipokrāta 24A veidnes) ================== */
@@ -1269,7 +1319,7 @@ function calc(d){
 
 /* ================== Redaktors ================== */
 function newBudget(){
-  if(S.view==='edit' && S.dirty) return confirmSheet('Nesaglabātas izmaiņas','Sākt jaunu budžetu bez saglabāšanas?','Sākt jaunu',()=>{ S.dirty=false; S.view=''; newBudget(); },true);
+  if(S.view==='edit' && S.dirty) return confirmSheet(L3('Nesaglabātas izmaiņas','Несохранённые изменения','Unsaved changes'),L3('Sākt jaunu budžetu bez saglabāšanas?','Начать новый бюджет без сохранения?','Start a new budget without saving?'),L3('Sākt jaunu','Начать новый','Start new'),()=>{ S.dirty=false; S.view=''; newBudget(); },true);
   S.id=null; S.meta={statuss:'Melnraksts',autors:S.user.name,versija:0}; S.d=blankBudget(); S.ro=false; S.sec='objekts'; S.dirty=false; S.histVer=null; S.aiUndo=null;
   openEditor();
 }
@@ -1286,7 +1336,7 @@ async function openBudget(id, versija){
   }catch(err){ toast(netMsg(err),'err'); }
 }
 async function refreshQuiet(id){ try{ const r=await api('get',{id}); bcache.set(id,{meta:r.meta,data:r.data});
-  if(S.id===id && !S.dirty && !S.histVer && (r.meta.atjaunots!==S.meta.atjaunots || r.meta.statuss!==S.meta.statuss)){ showBudget(id,r,null); toast('Atjaunots no servera'); } }catch(e){} }
+  if(S.id===id && !S.dirty && !S.histVer && (r.meta.atjaunots!==S.meta.atjaunots || r.meta.statuss!==S.meta.statuss)){ showBudget(id,r,null); toast(L3('Atjaunots no servera','Обновлено с сервера','Updated from the server')); } }catch(e){} }
 function showBudget(id, r, versija){
   {
     S.id=id; S.meta=r.meta; S.d=migrate(r.data); S.histVer=versija||null; S.dirty=false; S.aiUndo=null;
@@ -1298,8 +1348,8 @@ function showBudget(id, r, versija){
 }
 function migrate(d){ const b=blankBudget(); d=d||{}; ['objekts','param'].forEach(k=>d[k]=Object.assign({},b[k],d[k]||{})); ['telpas','darbi','sezon','invIek','invPag'].forEach(k=>{ if(!Array.isArray(d[k])) d[k]=b[k]; d[k].forEach(x=>{ if(!x.id) x.id=uid(); }); }); return d; }
 function copyBudget(){
-  const d=JSON.parse(JSON.stringify(S.d)); d.objekts.sagatavots=isoToday(); d.objekts.nosaukums=(d.objekts.nosaukums||'')+' (kopija)';
-  S.id=null; S.meta={statuss:'Melnraksts',autors:S.user.name,versija:0}; S.d=d; S.ro=false; S.histVer=null; S.dirty=true; S.sec='objekts'; openEditor(); toast('Izveidota kopija — saglabājiet to','ok');
+  const d=JSON.parse(JSON.stringify(S.d)); d.objekts.sagatavots=isoToday(); d.objekts.nosaukums=(d.objekts.nosaukums||'')+L3(' (kopija)',' (копия)',' (copy)');
+  S.id=null; S.meta={statuss:'Melnraksts',autors:S.user.name,versija:0}; S.d=d; S.ro=false; S.histVer=null; S.dirty=true; S.sec='objekts'; openEditor(); toast(L3('Izveidota kopija — saglabājiet to','Копия создана — сохраните её','Copy created — save it'),'ok');
 }
 function openEditor(){
   S.view='edit';
@@ -1308,21 +1358,21 @@ function openEditor(){
   setTabsVisible(false); $('app').classList.add('editing'); $('pricebar').hidden=false; $('backBtn').hidden=false; $('logoBox').hidden=true; $('hero').hidden=true;
   renderEditor(); window.scrollTo({top:0});
 }
-const SECS=[['objekts','Objekts'],['platibas','Platības'],['darbi','Darbi'],['sezon','Sezonālie'],['inv','Inventārs'],['param','Parametri'],['tame','Tāme']];
+const SECS=()=>[['objekts',L3('Objekts','Объект','Property')],['platibas',L3('Platības','Площади','Areas')],['darbi',L3('Darbi','Работы','Jobs')],['sezon',L3('Sezonālie','Сезонные','Seasonal')],['inv',L3('Inventārs','Инвентарь','Equipment')],['param',L3('Parametri','Параметры','Settings')],['tame',L3('Tāme','Смета','Estimate')]];
 function setSec(s){ S.sec=s; renderEditor(); window.scrollTo({top:0,behavior:'smooth'}); }
 
 function renderEditor(){
   if(S.dirty) draft.save();
   const c=calc(S.d); S.c=c; const m=S.meta||{};
-  let h=`<section class="hero"><div class="hero-text"><div class="hello">${S.id?esc(S.id)+' · v'+(S.histVer||m.versija)+' · '+esc(m.autors||''):'Jauns budžets · '+esc(S.user.name)}</div>
-    <h2>${esc(S.d.objekts.nosaukums||S.d.objekts.adrese||'Jauns budžets')}</h2>
-    <div class="pending-line ${m.statuss==='Apstiprināts'?'ok':''}"><i></i><span>${esc(m.statuss||'Melnraksts')}${m.izskatija?' · '+esc(m.izskatija):''}</span></div>
-    <span class="pending-line" style="margin-left:6px" title="Uzkopšanas izdevumi uz dzīvokļu m² mēnesī ar PVN"><span data-o="m2">${OUT.m2(c)}</span></span></div></section>`;
-  if(S.histVer) h+=`<div class="offline">${IC.hist} Vēsturiskā versija v${S.histVer} (tikai skatīšanai). <button class="link-btn" onclick="openBudget('${esc(S.id)}')">Atvērt aktuālo</button></div>`;
-  if(m.statuss==='Noraidīts' && m.komentars) h+=`<div class="note bad" style="margin:0 0 12px"><b>Vadība noraidīja:</b> ${esc(m.komentars)}</div>`;
-  if(m.statuss==='Apstiprināts' && m.komentars) h+=`<div class="note ok" style="margin:0 0 12px"><b>Vadība:</b> ${esc(m.komentars)}</div>`;
-  if(!c.minOk) h+=`<div class="note bad" style="margin:0 0 12px">${'⚠'} Bruto likme zem minimālās algas (${eur(c.minH)}/h) — pārbaudiet parametrus.</div>`;
-  h+=`<div class="seg secs">${SECS.map(([k,l])=>`<button class="${S.sec===k?'on':''}" onclick="setSec('${k}')">${l}</button>`).join('')}</div>`;
+  let h=`<section class="hero"><div class="hero-text"><div class="hello">${S.id?esc(S.id)+' · v'+(S.histVer||m.versija)+' · '+esc(m.autors||''):L3('Jauns budžets','Новый бюджет','New budget')+' · '+esc(S.user.name)}</div>
+    <h2>${esc(S.d.objekts.nosaukums||S.d.objekts.adrese||L3('Jauns budžets','Новый бюджет','New budget'))}</h2>
+    <div class="pending-line ${m.statuss==='Apstiprināts'?'ok':''}"><i></i><span>${esc(stT(m.statuss||'Melnraksts'))}${m.izskatija?' · '+esc(m.izskatija):''}</span></div>
+    <span class="pending-line" style="margin-left:6px" title="${L3('Uzkopšanas izdevumi uz dzīvokļu m² mēnesī ar PVN','Расходы на уборку на м² квартир в месяц с НДС','Cleaning cost per flat m² per month incl. VAT')}"><span data-o="m2">${OUT.m2(c)}</span></span></div></section>`;
+  if(S.histVer) h+=`<div class="offline">${IC.hist} ${L3('Vēsturiskā versija','Старая версия','Old version')} v${S.histVer} (${L3('tikai skatīšanai','только просмотр','view only')}). <button class="link-btn" onclick="openBudget('${esc(S.id)}')">${L3('Atvērt aktuālo','Открыть текущую','Open current')}</button></div>`;
+  if(m.statuss==='Noraidīts' && m.komentars) h+=`<div class="note bad" style="margin:0 0 12px"><b>${L3('Vadība noraidīja','Руководство отклонило','Rejected by management')}:</b> ${esc(m.komentars)}</div>`;
+  if(m.statuss==='Apstiprināts' && m.komentars) h+=`<div class="note ok" style="margin:0 0 12px"><b>${L3('Vadība','Руководство','Management')}:</b> ${esc(m.komentars)}</div>`;
+  if(!c.minOk) h+=`<div class="note bad" style="margin:0 0 12px">${'⚠'} ${L3('Bruto likme zem minimālās algas','Ставка брутто ниже минимальной зарплаты','Gross rate below minimum wage')} (${eur(c.minH)}/h) — ${L3('pārbaudiet parametrus','проверьте параметры','check the settings')}.</div>`;
+  h+=`<div class="seg secs">${SECS().map(([k,l])=>`<button class="${S.sec===k?'on':''}" onclick="setSec('${k}')">${l}</button>`).join('')}</div>`;
   h+=`<div id="pane" class="${S.ro?'ro':''}">${PANES[S.sec](c)}</div>`;
   $('editBody').innerHTML=h;
   if(S.ro) $('editBody').querySelectorAll('#pane input,#pane select,#pane textarea').forEach(e=>{ e.readOnly=true; if(e.tagName==='SELECT'||e.type==='checkbox'||e.type==='date') e.disabled=true; });
@@ -1332,33 +1382,33 @@ function drawPricebar(c){
   $('pbPrice').textContent=eur(c.bezPVN); $('pbM2').textContent=c.perM2bez==null?'':' · '+eur4(c.perM2bez)+'/m²';
   const m=S.meta||{}, b=[];
   if(!S.ro){
-    if(S.id && (m.statuss==='Melnraksts'||m.statuss==='Noraidīts') && !S.dirty) b.push(`<button class="btn btn-glass" onclick="submitSheet()">Iesniegt</button>`);
-    b.push(`<button class="btn btn-primary" id="saveBtn" onclick="save()">Saglabāt</button>`);
+    if(S.id && (m.statuss==='Melnraksts'||m.statuss==='Noraidīts') && !S.dirty) b.push(`<button class="btn btn-glass" onclick="submitSheet()">${L3('Iesniegt','Подать','Submit')}</button>`);
+    b.push(`<button class="btn btn-primary" id="saveBtn" onclick="save()">${L3('Saglabāt','Сохранить','Save')}</button>`);
   }
   if(S.id && isMgmt() && !S.histVer && m.statuss==='Iesniegts'){
-    b.push(`<button class="btn btn-primary" onclick="decide('Apstiprināts')">Apstiprināt</button>`);
+    b.push(`<button class="btn btn-primary" onclick="decide('Apstiprināts')">${L3('Apstiprināt','Утвердить','Approve')}</button>`);
   }
-  b.push(`<button class="icon-btn" onclick="moreSheet()" aria-label="Vairāk">${IC.more}</button>`);
+  b.push(`<button class="icon-btn" onclick="moreSheet()" aria-label="${L3('Vairāk','Ещё','More')}">${IC.more}</button>`);
   $('pbActs').innerHTML=b.join('');
 }
 function moreSheet(){
   const m=S.meta||{}, own=m.autors===S.user.name;
   const it=[];
-  it.push(`<button onclick="closeSheet();exp('pdf')">${IC.pdf} Lejupielādēt PDF<span>›</span></button>`);
-  it.push(`<button onclick="closeSheet();exp('xlsx')">${IC.xls} Lejupielādēt Excel<span>›</span></button>`);
-  it.push(`<button onclick="mailSheet()">${IC.send} Nosūtīt PDF e-pastā<span>›</span></button>`);
-  if(S.id) it.push(`<button onclick="versions()">${IC.hist} Versiju vēsture<span>›</span></button>`);
-  if(S.id && !S.histVer && m.statuss==='Apstiprināts') it.push(`<button onclick="factSheet()">${IC.check} Tāme pret faktu · klienta akcepts<span>›</span></button>`);
-  if(isMaker()) it.push(`<button onclick="tplSaveSheet()">${IC.tpl} Saglabāt kā veidni<span>›</span></button>`);
-  if(isMaker()) it.push(`<button onclick="closeSheet();copyBudget()">${IC.copy} Izveidot kopiju<span>›</span></button>`);
+  it.push(`<button onclick="closeSheet();exp('pdf')">${IC.pdf} ${L3('Lejupielādēt PDF','Скачать PDF','Download PDF')}<span>›</span></button>`);
+  it.push(`<button onclick="closeSheet();exp('xlsx')">${IC.xls} ${L3('Lejupielādēt Excel','Скачать Excel','Download Excel')}<span>›</span></button>`);
+  it.push(`<button onclick="mailSheet()">${IC.send} ${L3('Nosūtīt PDF e-pastā','Отправить PDF по e-mail','Send PDF by email')}<span>›</span></button>`);
+  if(S.id) it.push(`<button onclick="versions()">${IC.hist} ${L3('Versiju vēsture','История версий','Version history')}<span>›</span></button>`);
+  if(S.id && !S.histVer && m.statuss==='Apstiprināts') it.push(`<button onclick="factSheet()">${IC.check} ${L3('Tāme pret faktu · klienta akcepts','Смета и факт · согласие клиента','Estimate vs actual · client approval')}<span>›</span></button>`);
+  if(isMaker()) it.push(`<button onclick="tplSaveSheet()">${IC.tpl} ${L3('Saglabāt kā veidni','Сохранить как шаблон','Save as template')}<span>›</span></button>`);
+  if(isMaker()) it.push(`<button onclick="closeSheet();copyBudget()">${IC.copy} ${L3('Izveidot kopiju','Создать копию','Make a copy')}<span>›</span></button>`);
   if(S.id && isMgmt() && !S.histVer && m.statuss!=='Melnraksts'){
-    if(m.statuss!=='Apstiprināts') it.push(`<button onclick="decide('Apstiprināts')">${IC.check} Apstiprināt<span>›</span></button>`);
-    if(m.statuss!=='Noraidīts' && m.statuss!=='Arhivēts') it.push(`<button class="red" onclick="decide('Noraidīts')">${IC.x} Noraidīt<span>›</span></button>`);
+    if(m.statuss!=='Apstiprināts') it.push(`<button onclick="decide('Apstiprināts')">${IC.check} ${L3('Apstiprināt','Утвердить','Approve')}<span>›</span></button>`);
+    if(m.statuss!=='Noraidīts' && m.statuss!=='Arhivēts') it.push(`<button class="red" onclick="decide('Noraidīts')">${IC.x} ${L3('Noraidīt','Отклонить','Reject')}<span>›</span></button>`);
   }
-  if(S.id && isMgmt() && !S.histVer && m.statuss!=='Arhivēts') it.push(`<button onclick="decide('Arhivēts')">${IC.arch} Arhivēt<span>›</span></button>`);
-  if(S.id && !S.histVer && ((own&&m.statuss==='Melnraksts')||S.user.role==='admin')) it.push(`<button class="red" onclick="closeSheet();delB()">${IC.trash} Dzēst budžetu<span>›</span></button>`);
-  openSheet(`<h3>${esc(S.d.objekts.nosaukums||'Budžets')}</h3><p class="lead">${S.id?esc(S.id)+' · v'+(S.histVer||m.versija)+' · '+esc(m.statuss):'Vēl nav saglabāts'}</p><div class="menu">${it.join('')}</div>
-    <div class="gap"></div><button class="btn btn-glass btn-block" onclick="closeSheet()">Aizvērt</button>`);
+  if(S.id && isMgmt() && !S.histVer && m.statuss!=='Arhivēts') it.push(`<button onclick="decide('Arhivēts')">${IC.arch} ${L3('Arhivēt','В архив','Archive')}<span>›</span></button>`);
+  if(S.id && !S.histVer && ((own&&m.statuss==='Melnraksts')||S.user.role==='admin')) it.push(`<button class="red" onclick="closeSheet();delB()">${IC.trash} ${L3('Dzēst budžetu','Удалить бюджет','Delete budget')}<span>›</span></button>`);
+  openSheet(`<h3>${esc(S.d.objekts.nosaukums||L3('Budžets','Бюджет','Budget'))}</h3><p class="lead">${S.id?esc(S.id)+' · v'+(S.histVer||m.versija)+' · '+esc(stT(m.statuss)):L3('Vēl nav saglabāts','Ещё не сохранён','Not saved yet')}</p><div class="menu">${it.join('')}</div>
+    <div class="gap"></div><button class="btn btn-glass btn-block" onclick="closeSheet()">${L3('Aizvērt','Закрыть','Close')}</button>`);
 }
 
 /* ---- ievade ---- */
@@ -1367,9 +1417,9 @@ function setP(path,v){ const ks=path.split('.'); const last=ks.pop(); const o=ks
 const draft={ t:null, save(){ clearTimeout(this.t); this.t=setTimeout(()=>{ if(S.dirty&&S.d&&!S.ro) ls.set('budzets_draft',JSON.stringify({id:S.id,meta:S.meta,d:S.d,at:Date.now(),u:S.user&&S.user.name})); },700); },
   clear(){ clearTimeout(this.t); ls.del('budzets_draft'); }, get(){ try{ return JSON.parse(ls.get('budzets_draft')||'null'); }catch(e){ return null; } } };
 function draftOffer(){ const x=draft.get(); if(!x||!x.d||x.u!==S.user.name||Date.now()-x.at>7*864e5) return;
-  openSheet(`<h3>Nesaglabāts budžets</h3><p class="lead">${esc(x.d.objekts.nosaukums||x.d.objekts.adrese||'Budžets')} — izmaiņas no ${new Date(x.at).toLocaleString('lv-LV')} nav saglabātas.</p>
-    <div class="btn-row"><button class="btn btn-glass" onclick="draft.clear();closeSheet()">Atmest</button><button class="btn btn-primary" onclick="draftRestore()">Atjaunot</button></div>`,true); }
-function draftRestore(){ const x=draft.get(); closeSheet(); if(!x) return; S.id=x.id||null; S.meta=x.meta||{statuss:'Melnraksts',autors:S.user.name,versija:0}; S.d=migrate(x.d); S.ro=false; S.histVer=null; S.dirty=true; S.sec='objekts'; openEditor(); toast('Atjaunots — neaizmirstiet saglabāt','ok'); }
+  openSheet(`<h3>${L3('Nesaglabāts budžets','Несохранённый бюджет','Unsaved budget')}</h3><p class="lead">${esc(x.d.objekts.nosaukums||x.d.objekts.adrese||L3('Budžets','Бюджет','Budget'))} — ${L3('izmaiņas no','изменения от','changes from')} ${new Date(x.at).toLocaleString(LOC())} ${L3('nav saglabātas','не сохранены','are not saved')}.</p>
+    <div class="btn-row"><button class="btn btn-glass" onclick="draft.clear();closeSheet()">${L3('Atmest','Отбросить','Discard')}</button><button class="btn btn-primary" onclick="draftRestore()">${L3('Atjaunot','Восстановить','Restore')}</button></div>`,true); }
+function draftRestore(){ const x=draft.get(); closeSheet(); if(!x) return; S.id=x.id||null; S.meta=x.meta||{statuss:'Melnraksts',autors:S.user.name,versija:0}; S.d=migrate(x.d); S.ro=false; S.histVer=null; S.dirty=true; S.sec='objekts'; openEditor(); toast(L3('Atjaunots — neaizmirstiet saglabāt','Восстановлено — не забудьте сохранить','Restored — remember to save'),'ok'); }
 function onIn(el, rerender){
   const p=el.dataset.p; let v;
   if(el.type==='checkbox') v=el.checked; else if(el.dataset.t==='n') v=pnum(el.value); else if(el.dataset.t==='pct') v=pnum(el.value)/100; else v=el.value;
@@ -1381,11 +1431,11 @@ function updOut(c){ document.querySelectorAll('[data-o]').forEach(el=>{ const f=
 const OUT={
   h:(c,k)=>nfmt(c.rowCalc[k]?.h,1)+' h', cost:(c,k)=>eur(c.rowCalc[k]?.cost), area:(c,k)=>nfmt(c.rowCalc[k]?.area),
   gada:(c,k)=>eur(c.rowCalc[k]?.gada), men:(c,k)=>eur(c.rowCalc[k]?.men),
-  iek:c=>nfmt(c.areas.iek)+' m²', ter:c=>nfmt(c.areas.ter)+' m²', cieti:c=>nfmt(c.areas.cieti)+' m²', zale:c=>nfmt(c.areas.zale)+' m²', logi:c=>nfmt(c.areas.logi)+' m²', gar:c=>nfmt(c.areas.gar)+' m²', m2:c=>c.perM2bez==null?'€ / m² —':eur4(c.perM2bez)+' / m² bez PVN',
-  darbiSum:c=>`${nfmt(r1(c.hA+c.hS),1)} h · ${eur(c.darbiCost)}`, sezSum:c=>`${eur(c.sezonGada)} gadā · ${eur(c.sezonMen)} mēn.`,
-  invI:c=>eur(c.invIekT), invP:c=>eur(c.invPagT), inv:c=>`${eur(c.invTotal)} ÷ ${S.d.param.invMen} mēn. = ${eur(c.inv)} mēnesī`,
+  iek:c=>nfmt(c.areas.iek)+' m²', ter:c=>nfmt(c.areas.ter)+' m²', cieti:c=>nfmt(c.areas.cieti)+' m²', zale:c=>nfmt(c.areas.zale)+' m²', logi:c=>nfmt(c.areas.logi)+' m²', gar:c=>nfmt(c.areas.gar)+' m²', m2:c=>c.perM2bez==null?'€ / m² —':eur4(c.perM2bez)+' / m² '+L3('bez PVN','без НДС','excl. VAT'),
+  darbiSum:c=>`${nfmt(r1(c.hA+c.hS),1)} h · ${eur(c.darbiCost)}`, sezSum:c=>`${eur(c.sezonGada)} ${L3('gadā','в год','/ year')} · ${eur(c.sezonMen)} ${L3('mēn.','мес.','/ mo.')}`,
+  invI:c=>eur(c.invIekT), invP:c=>eur(c.invPagT), inv:c=>`${eur(c.invTotal)} ÷ ${S.d.param.invMen} ${L3('mēn.','мес.','mo.')} = ${eur(c.inv)} ${L3('mēnesī','в месяц','/ month')}`,
   fullA:c=>eur(c.fullA)+' / h', fullS:c=>eur(c.fullS)+' / h',
-  minC:c=>c.minOk?'<span style="color:var(--green)">✓ atbilst</span>':'<span style="color:var(--red)">⚠ zem min. algas</span>'
+  minC:c=>c.minOk?'<span style="color:var(--green)">✓ '+L3('atbilst','соответствует','OK')+'</span>':'<span style="color:var(--red)">⚠ '+L3('zem min. algas','ниже мин. зарплаты','below min. wage')+'</span>'
 };
 const inp=(p,o={})=>{ const v=getP(p); const t=o.t||'';
   const val = t==='n'? nfmt(v) : t==='pct'? nfmt(r2((+v||0)*10000)/100) : (v==null?'':v);
@@ -1397,24 +1447,24 @@ function setObjList(L, K){ if(!Array.isArray(L)) return; let d=document.getEleme
   k.innerHTML=S.objKad.map(a=>`<option value="${esc(a)}"></option>`).join(''); }
 /* Budžets no Mājas lietas objekta: tā kadastra dati (dzīvokļi, m², telpas, zeme) → tas pats ceļš kā «SH Kadastrs» */
 function mlPick(){
-  if(!isMaker()) return toast('Budžetu var gatavot tikai budžeta gatavotājs','err');
-  openSheet(`<h3>No Mājas lietas</h3><p class="lead">Izvēlieties objektu — ieliksim tā kadastra datus (dzīvokļi, m², telpas, zeme). ${S.objKad&&S.objKad.length?'Objekti ar kadastra datiem: '+S.objKad.length+'.':''}</p>
-    ${fld('Objekts','<input class="input" id="mlAdr" list="objKadList" autocomplete="off" placeholder="Sāciet rakstīt adresi…">')}
-    <div class="btn-row"><button class="btn btn-glass" onclick="closeSheet()">Atcelt</button><button class="btn btn-primary" id="mlGo">Ielikt datus</button></div>`, true);
+  if(!isMaker()) return toast(L3('Budžetu var gatavot tikai budžeta gatavotājs','Бюджет может готовить только составитель','Only a budget preparer can make budgets'),'err');
+  openSheet(`<h3>${L3('No Mājas lietas','Из «Дела дома»','From Building file')}</h3><p class="lead">${L3('Izvēlieties objektu — ieliksim tā kadastra datus (dzīvokļi, m², telpas, zeme).','Выберите объект — подставим его данные кадастра (квартиры, м², помещения, земля).','Choose a property — we will fill in its cadastre data (flats, m², rooms, land).')} ${S.objKad&&S.objKad.length?L3('Objekti ar kadastra datiem: ','Объектов с данными кадастра: ','Properties with cadastre data: ')+S.objKad.length+'.':''}</p>
+    ${fld(L3('Objekts','Объект','Property'),'<input class="input" id="mlAdr" list="objKadList" autocomplete="off" placeholder="'+L3('Sāciet rakstīt adresi…','Начните вводить адрес…','Start typing the address…')+'">')}
+    <div class="btn-row"><button class="btn btn-glass" onclick="closeSheet()">${L3('Atcelt','Отмена','Cancel')}</button><button class="btn btn-primary" id="mlGo">${L3('Ielikt datus','Подставить данные','Fill in data')}</button></div>`, true);
   setTimeout(()=>{ const i=$('mlAdr'); if(i) i.focus(); },50);
-  $('mlGo').onclick=()=>{ const a=$('mlAdr').value.trim(); if(!a) return toast('Izvēlieties objektu','err'); closeSheet(); mlLoad(a); };
+  $('mlGo').onclick=()=>{ const a=$('mlAdr').value.trim(); if(!a) return toast(L3('Izvēlieties objektu','Выберите объект','Choose a property'),'err'); closeSheet(); mlLoad(a); };
 }
 async function mlLoad(adrese){
-  adrese=String(adrese||'').trim(); if(!adrese) return toast('Vispirms ierakstiet adresi','err');
-  toast('Ielādēju Mājas lietas datus…');
+  adrese=String(adrese||'').trim(); if(!adrese) return toast(L3('Vispirms ierakstiet adresi','Сначала введите адрес','Enter the address first'),'err');
+  toast(L3('Ielādēju Mājas lietas datus…','Загружаю данные «Дела дома»…','Loading Building file data…'));
   try{ const r=await api('mlKad',{adrese}); kadStart(r.kad); }catch(err){ toast(netMsg(err),'err'); }
 }
 const ci=(p,o)=>inp(p,o).replace('class="input','class="input ci');
 const fld=(label,html,hint)=>`<div class="field"><span class="label">${label}</span>${html}${hint?`<div class="hint">${hint}</div>`:''}</div>`;
 const sw=(p,on)=>`<label class="sw"><input type="checkbox" data-p="${p}" ${on?'checked':''} onchange="onIn(this,true)"><i></i></label>`;
 function srcOptions(sel, manualLabel){
-  const o=[['',manualLabel||'Ievadīt manuāli'],['iek','Koplietošanas iekštelpas kopā'],['cieti','Cietie segumi kopā'],['zale','Zālāji kopā'],['ter','Teritorija kopā'],['logi','Logi (aprēķins)'],['atkr','Atkritumu laukums'],['gar','Garāža / pazemes stāvvieta kopā']];
-  S.d.telpas.forEach(z=>o.push(['z:'+z.id,'Zona: '+(z.nosaukums||'—')]));
+  const o=[['',manualLabel||L3('Ievadīt manuāli','Ввести вручную','Enter manually')],['iek',L3('Koplietošanas iekštelpas kopā','Общие помещения, всего','Common indoor areas total')],['cieti',L3('Cietie segumi kopā','Твёрдые покрытия, всего','Hard surfaces total')],['zale',L3('Zālāji kopā','Газоны, всего','Lawns total')],['ter',L3('Teritorija kopā','Территория, всего','Grounds total')],['logi',L3('Logi (aprēķins)','Окна (расчёт)','Windows (calculated)')],['atkr',L3('Atkritumu laukums','Мусорная площадка','Bin area')],['gar',L3('Garāža / pazemes stāvvieta kopā','Гараж / подземный паркинг, всего','Garage / underground parking total')]];
+  S.d.telpas.forEach(z=>o.push(['z:'+z.id,L3('Zona','Зона','Zone')+': '+(z.nosaukums||'—')]));
   return o.map(a=>`<option value="${a[0]}" ${a[0]===(sel||'')?'selected':''}>${esc(a[1])}</option>`).join('');
 }
 function addRow(list){
@@ -1427,161 +1477,163 @@ function addRow(list){
 function delRow(list,i){ S.d[list].splice(i,1); S.dirty=true; renderEditor(); }
 function setTips(i,v){ S.d.telpas[i].tips=v; S.dirty=true; renderEditor(); }
 const vh=(t,p)=>`<div class="view-head"><h2>${t}</h2>${p?`<p>${p}</p>`:''}</div>`;
-const aiBtn=()=>`<button type="button" class="ai-btn" onclick="aiSheet()"><span class="ai-spark">${IC.spark}</span><span><b>Aizpildīt no kadastra ar AI</b><small>Ielīmējiet būves datus no kadastrs.lv — objekts un platības aizpildīsies paši</small></span></button>
-  ${S.aiUndo?`<div class="ai-note ok">${esc(S.aiUndo.note)}<div class="ai-bar"><button class="ai-mini undo" onclick="aiUndo()">${IC.undo} Atsaukt</button></div></div>`:''}`;
+const aiBtn=()=>`<button type="button" class="ai-btn" onclick="aiSheet()"><span class="ai-spark">${IC.spark}</span><span><b>${L3('Aizpildīt no kadastra ar AI','Заполнить из кадастра с AI','Fill in from cadastre with AI')}</b><small>${L3('Ielīmējiet būves datus no kadastrs.lv — objekts un platības aizpildīsies paši','Вставьте данные здания с kadastrs.lv — объект и площади заполнятся сами','Paste building data from kadastrs.lv — property and areas fill in automatically')}</small></span></button>
+  ${S.aiUndo?`<div class="ai-note ok">${esc(S.aiUndo.note)}<div class="ai-bar"><button class="ai-mini undo" onclick="aiUndo()">${IC.undo} ${L3('Atsaukt','Отменить','Undo')}</button></div></div>`:''}`;
 
 /* ---------- Ēkas sērija ---------- */
 const SER=self.SERIJAS;
 const serSvg=(k,sz)=>SER?SER.svg(k||'cits',sz):'';
 function serField(){ const o=S.d.objekts, k=o.serija, it=k&&SER.list.find(x=>x.key===k);
   const sug=SER.suggest(o.gads,o.stavi).filter(x=>x!==k).slice(0,4);
-  return `<div class="field"><span class="label">Ēkas sērija</span>
-    <button type="button" class="ser-pick" ${S.ro?'disabled':''} onclick="serSheet()">${serSvg(k)}<span><b>${it?esc(it.name):'Izvēlēties sēriju'}</b><small>${it?esc(it.desc):'Pirmskara, Staļina, 103.–602. sērija, specprojekti, jaunie…'}</small></span><span class="chev">›</span></button>
-    <div class="g2" style="margin-top:10px">${fld('Būvniecības gads',inp('objekts.gads',{t:'n',ph:'piem. 1978',ch:1}))}${fld('Virszemes stāvi',inp('objekts.stavi',{t:'n',ph:'piem. 9',ch:1}))}</div>
-    ${!S.ro&&sug.length?`<div class="ser-sug"><span class="hint" style="margin:0;align-self:center">Varētu būt:</span>${sug.map(x=>`<button type="button" class="chip" onclick="serSet('${x}')">${esc(SER.name(x))}</button>`).join('')}</div>`:''}</div>`; }
+  return `<div class="field"><span class="label">${L3('Ēkas sērija','Серия здания','Building series')}</span>
+    <button type="button" class="ser-pick" ${S.ro?'disabled':''} onclick="serSheet()">${serSvg(k)}<span><b>${it?esc(serN(it.key)):L3('Izvēlēties sēriju','Выбрать серию','Choose series')}</b><small>${it?esc(serD(it)):L3('Pirmskara, Staļina, 103.–602. sērija, specprojekti, jaunie…','Довоенные, сталинки, серии 103–602, спецпроекты, новые…','Pre-war, Stalin-era, series 103–602, special projects, new…')}</small></span><span class="chev">›</span></button>
+    <div class="g2" style="margin-top:10px">${fld(L3('Būvniecības gads','Год постройки','Year built'),inp('objekts.gads',{t:'n',ph:EG()+' 1978',ch:1}))}${fld(L3('Virszemes stāvi','Наземные этажи','Floors above ground'),inp('objekts.stavi',{t:'n',ph:EG()+' 9',ch:1}))}</div>
+    ${!S.ro&&sug.length?`<div class="ser-sug"><span class="hint" style="margin:0;align-self:center">${L3('Varētu būt:','Возможно:','Could be:')}</span>${sug.map(x=>`<button type="button" class="chip" onclick="serSet('${x}')">${esc(serN(x))}</button>`).join('')}</div>`:''}</div>`; }
 function serSheet(){ const o=S.d.objekts, sug=SER.suggest(o.gads,o.stavi);
-  openSheet(`<h3 style="margin:0 0 4px">Ēkas sērija</h3><p class="muted" style="margin:0 0 12px">Izvēlieties tipveida projektu vai sēriju${sug.length?' — ieteiktie pēc gada un stāviem atzīmēti':''}.</p>
-    <div class="ser-grid">${SER.list.map(x=>`<button type="button" class="ser-tile ${x.key===o.serija?'on':''} ${sug.includes(x.key)&&x.key!==o.serija?'sug':''}" onclick="serSet('${x.key}');closeSheet()">${serSvg(x.key)}<b>${esc(x.name)}</b>${x.desc?`<small>${esc(x.desc)}</small>`:''}</button>`).join('')}</div>
-    ${o.serija?`<button class="btn btn-glass btn-block" style="margin-top:12px" onclick="serSet('');closeSheet()">Notīrīt sēriju</button>`:''}`); }
+  openSheet(`<h3 style="margin:0 0 4px">${L3('Ēkas sērija','Серия здания','Building series')}</h3><p class="muted" style="margin:0 0 12px">${L3('Izvēlieties tipveida projektu vai sēriju','Выберите типовой проект или серию','Choose a standard project or series')}${sug.length?L3(' — ieteiktie pēc gada un stāviem atzīmēti',' — подходящие по году и этажам отмечены',' — matches by year and floors are marked'):''}.</p>
+    <div class="ser-grid">${SER.list.map(x=>`<button type="button" class="ser-tile ${x.key===o.serija?'on':''} ${sug.includes(x.key)&&x.key!==o.serija?'sug':''}" onclick="serSet('${x.key}');closeSheet()">${serSvg(x.key)}<b>${esc(serN(x.key))}</b>${x.desc?`<small>${esc(serD(x))}</small>`:''}</button>`).join('')}</div>
+    ${o.serija?`<button class="btn btn-glass btn-block" style="margin-top:12px" onclick="serSet('');closeSheet()">${L3('Notīrīt sēriju','Сбросить серию','Clear series')}</button>`:''}`); }
 function serSet(k){ S.d.objekts.serija=k; S.dirty=true; renderEditor(); }
 function serAuto(o){ if(o.serija) return; const g=+o.gads||0; if(g && g<1940) o.serija='pirmskara'; else if(g>=1992) o.serija='jauns'; }
 
 const PANES={
   objekts(){ const o='objekts.';
-    return vh('Objekts','Pamatdati tāmes galvenei.')+`<div class="card panel">${S.ro?'':aiBtn()}
-      ${fld('Nosaukums',inp(o+'nosaukums',{ph:'piem. Hipokrāta 24A (53 dzīvokļi)'}))}
-      ${fld('Adrese',inp(o+'adrese',{ph:'Hipokrāta iela 24A, Rīga',list:'objList'}),'Izvēlieties no objektiem vai ierakstiet jaunu adresi · <a href="#" onclick="mlLoad(S.d.objekts.adrese);return false">Ielikt datus no Mājas lietas</a>')}
-      <div class="g2">${fld('Pasūtītājs',inp(o+'pasutitajs',{ph:'piem. Merko mājas'}))}${fld('Izpildītājs',inp(o+'izpilditajs'))}</div><div class="gap"></div>
-      <div class="g2">${fld('Derīgs līdz <span class="opt">· atgādinās 14 un 3 d. pirms</span>',inp(o+'derigs',{type:'date'}))}<div></div></div><div class="gap"></div>
-      <div class="g3">${fld('Sagatavots',inp(o+'sagatavots',{type:'date'}))}${fld('Dzīvokļu skaits',inp(o+'dzivokli',{t:'n'}))}${fld('Dzīvokļu m²',inp(o+'lietderiga',{t:'n'}),'bez balkoniem; no tās rēķina € / m²')}</div><div class="gap"></div>
+    return vh(L3('Objekts','Объект','Property'),L3('Pamatdati tāmes galvenei.','Основные данные для шапки сметы.','Basic data for the estimate header.'))+`<div class="card panel">${S.ro?'':aiBtn()}
+      ${fld(L3('Nosaukums','Название','Name'),inp(o+'nosaukums',{ph:L3('piem. Hipokrāta 24A (53 dzīvokļi)','напр. Hipokrāta 24A (53 квартиры)','e.g. Hipokrāta 24A (53 flats)')}))}
+      ${fld(L3('Adrese','Адрес','Address'),inp(o+'adrese',{ph:'Hipokrāta iela 24A, Rīga',list:'objList'}),L3('Izvēlieties no objektiem vai ierakstiet jaunu adresi','Выберите из объектов или введите новый адрес','Choose from properties or type a new address')+' · <a href="#" onclick="mlLoad(S.d.objekts.adrese);return false">'+L3('Ielikt datus no Mājas lietas','Подставить данные из «Дела дома»','Fill in from Building file')+'</a>')}
+      <div class="g2">${fld(L3('Pasūtītājs','Заказчик','Client'),inp(o+'pasutitajs',{ph:EG()+' Merko mājas'}))}${fld(L3('Izpildītājs','Исполнитель','Contractor'),inp(o+'izpilditajs'))}</div><div class="gap"></div>
+      <div class="g2">${fld(L3('Derīgs līdz','Действует до','Valid until')+' <span class="opt">· '+L3('atgādinās 14 un 3 d. pirms','напомнит за 14 и 3 дня','reminder 14 and 3 days before')+'</span>',inp(o+'derigs',{type:'date'}))}<div></div></div><div class="gap"></div>
+      <div class="g3">${fld(L3('Sagatavots','Подготовлено','Prepared'),inp(o+'sagatavots',{type:'date'}))}${fld(L3('Dzīvokļu skaits','Кол-во квартир','Number of flats'),inp(o+'dzivokli',{t:'n'}))}${fld(L3('Dzīvokļu m²','М² квартир','Flats m²'),inp(o+'lietderiga',{t:'n'}),L3('bez balkoniem; no tās rēķina € / m²','без балконов; от неё считается € / м²','without balconies; used for € / m²'))}</div><div class="gap"></div>
       ${serField()}<div class="gap"></div>
-      ${fld('Piezīmes <span class="opt">· nav obligāti</span>',`<textarea class="textarea" data-p="objekts.piezimes" oninput="onIn(this)">${esc(S.d.objekts.piezimes||'')}</textarea>`)}
-      ${S.ro?'':`<button class="btn btn-primary btn-block" onclick="setSec('platibas')">Tālāk: platības</button>`}</div>`;
+      ${fld(L3('Piezīmes','Примечания','Notes')+' <span class="opt">· '+OPT()+'</span>',`<textarea class="textarea" data-p="objekts.piezimes" oninput="onIn(this)">${esc(S.d.objekts.piezimes||'')}</textarea>`)}
+      ${S.ro?'':`<button class="btn btn-primary btn-block" onclick="setSec('platibas')">${L3('Tālāk: platības','Дальше: площади','Next: areas')}</button>`}</div>`;
   },
   platibas(c){
     const COLS='minmax(200px,1fr) 260px 120px 32px';
     const row=(z,i)=>`<div class="ct-row" style="--cols:${COLS}">
-      <div class="cell c-s5" data-l="Zona">${ci(`telpas.${i}.nosaukums`,{ph:'piem. Kāpņu telpas',ch:1})}</div>
-      <div class="cell c-del c-mob"><button class="ct-x" onclick="delRow('telpas',${i})" aria-label="Dzēst">${IC.x}</button></div>
-      <div class="cell c-s4" data-l="Tips"><select class="select ci" onchange="setTips(${i},this.value)">
-        <option value="iek" ${z.tips==='iek'?'selected':''}>Koplietošanas iekštelpa</option>
-        <option value="cieti" ${z.tips==='cieti'?'selected':''}>Teritorija — cietie segumi</option>
-        <option value="zale" ${z.tips==='zale'?'selected':''}>Teritorija — zālāji</option>
-        <option value="gar" ${z.tips==='gar'?'selected':''}>Garāža / pazemes stāvvieta</option></select></div>
+      <div class="cell c-s5" data-l="${L3('Zona','Зона','Zone')}">${ci(`telpas.${i}.nosaukums`,{ph:L3('piem. Kāpņu telpas','напр. Лестничные клетки','e.g. Stairwells'),ch:1})}</div>
+      <div class="cell c-del c-mob"><button class="ct-x" onclick="delRow('telpas',${i})" aria-label="${L3('Dzēst','Удалить','Delete')}">${IC.x}</button></div>
+      <div class="cell c-s4" data-l="${L3('Tips','Тип','Type')}"><select class="select ci" onchange="setTips(${i},this.value)">
+        <option value="iek" ${z.tips==='iek'?'selected':''}>${L3('Koplietošanas iekštelpa','Общее помещение','Common indoor area')}</option>
+        <option value="cieti" ${z.tips==='cieti'?'selected':''}>${L3('Teritorija — cietie segumi','Территория — твёрдые покрытия','Grounds — hard surfaces')}</option>
+        <option value="zale" ${z.tips==='zale'?'selected':''}>${L3('Teritorija — zālāji','Территория — газоны','Grounds — lawns')}</option>
+        <option value="gar" ${z.tips==='gar'?'selected':''}>${L3('Garāža / pazemes stāvvieta','Гараж / подземный паркинг','Garage / underground parking')}</option></select></div>
       <div class="cell" data-l="m²">${ci(`telpas.${i}.m2`,{t:'n'})}</div>
-      <div class="cell c-del c-desk"><button class="ct-x" onclick="delRow('telpas',${i})" aria-label="Dzēst">${IC.x}</button></div></div>`;
-    const head=`<div class="ct-row ct-head" style="--cols:${COLS}"><span>Zona</span><span>Tips</span><span class="r">m²</span><span></span></div>`;
+      <div class="cell c-del c-desk"><button class="ct-x" onclick="delRow('telpas',${i})" aria-label="${L3('Dzēst','Удалить','Delete')}">${IC.x}</button></div></div>`;
+    const head=`<div class="ct-row ct-head" style="--cols:${COLS}"><span>${L3('Zona','Зона','Zone')}</span><span>${L3('Tips','Тип','Type')}</span><span class="r">m²</span><span></span></div>`;
     const grp=t=>{ const r=S.d.telpas.map((z,i)=>(t==='ter'?(z.tips==='cieti'||z.tips==='zale'):z.tips===t)?row(z,i):'').join(''); return r?`<div class="ct">${head}${r}</div>`:''; };
-    return vh('Platības','Koplietošanas telpas un teritorija — no tām rēķinās darbi.')+kadCard()+(S.ro?'':`<div class="card panel" style="margin-bottom:12px">${aiBtn()}</div>`)+
-      `<div class="section-t">Koplietošanas iekštelpas <span data-o="iek">${OUT.iek(c)}</span></div>${grp('iek')}
-      <div class="section-t">Teritorija <span data-o="ter">${OUT.ter(c)}</span></div>${grp('ter')}
-      <div class="section-t">Garāža / pazemes stāvvieta <span data-o="gar">${OUT.gar(c)}</span></div>${grp('gar')}
-      <button class="more-btn" onclick="addRow('telpas')">${IC.plus.replace('<svg','<svg width="18" height="18"')}Vēl viena zona</button>
+    return vh(L3('Platības','Площади','Areas'),L3('Koplietošanas telpas un teritorija — no tām rēķinās darbi.','Общие помещения и территория — от них считаются работы.','Common areas and grounds — jobs are calculated from them.'))+kadCard()+(S.ro?'':`<div class="card panel" style="margin-bottom:12px">${aiBtn()}</div>`)+
+      `<div class="section-t">${L3('Koplietošanas iekštelpas','Общие помещения','Common indoor areas')} <span data-o="iek">${OUT.iek(c)}</span></div>${grp('iek')}
+      <div class="section-t">${L3('Teritorija','Территория','Grounds')} <span data-o="ter">${OUT.ter(c)}</span></div>${grp('ter')}
+      <div class="section-t">${L3('Garāža / pazemes stāvvieta','Гараж / подземный паркинг','Garage / underground parking')} <span data-o="gar">${OUT.gar(c)}</span></div>${grp('gar')}
+      <button class="more-btn" onclick="addRow('telpas')">${IC.plus.replace('<svg','<svg width="18" height="18"')}${L3('Vēl viena zona','Ещё одна зона','Add zone')}</button>
       <div class="card panel"><div class="g3">
-        ${fld('Logu daļa, %',inp('param.logiDala',{t:'pct'}),'Logi = <b data-o="logi">'+OUT.logi(c)+'</b>')}
-        ${fld('Atkritumu laukums, m²',inp('param.atkritumi',{t:'n'}))}
-        ${fld('Dzīvokļu m²',inp('objekts.lietderiga',{t:'n'}),'€ / m² rādītājam')}</div></div>`;
+        ${fld(L3('Logu daļa, %','Доля окон, %','Window share, %'),inp('param.logiDala',{t:'pct'}),L3('Logi','Окна','Windows')+' = <b data-o="logi">'+OUT.logi(c)+'</b>')}
+        ${fld(L3('Atkritumu laukums, m²','Мусорная площадка, м²','Bin area, m²'),inp('param.atkritumi',{t:'n'}))}
+        ${fld(L3('Dzīvokļu m²','М² квартир','Flats m²'),inp('objekts.lietderiga',{t:'n'}),L3('€ / m² rādītājam','для показателя € / м²','for the € / m² figure'))}</div></div>`;
   },
   darbi(c){
     const COLS='44px minmax(220px,1fr) 116px 116px 170px 76px 66px 72px 64px 92px 32px';
-    const sel=(p,v,opts)=>`<select class="select ci" data-p="${p}" onchange="onIn(this,true)">${opts.map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('')}</select>`;
+    const sel=(p,v,opts)=>`<select class="select ci" data-p="${p}" onchange="onIn(this,true)">${opts.map(o=>`<option value="${o}" ${o===v?'selected':''}>${esc(TR(IZP_T,o))}</option>`).join('')}</select>`;
     const it=(w,i)=>`<div class="ct-row ${w.on?'':'off'}" style="--cols:${COLS}">
       <div class="cell c-on">${sw(`darbi.${i}.on`,w.on)}</div>
-      <div class="cell c-nm" data-l="Darbs">${ci(`darbi.${i}.nosaukums`,{ph:'Darba nosaukums'})}</div>
-      <div class="cell c-del c-mob"><button class="ct-x" onclick="delRow('darbi',${i})" aria-label="Dzēst">${IC.x}</button></div>
-      <div class="cell c-s3" data-l="Izpildītājs">${sel(`darbi.${i}.izp`,w.izp,['Apkopēja','Sētnieks'])}</div>
-      <div class="cell c-s3" data-l="Zona">${sel(`darbi.${i}.zona`,w.zona,['iekštelpas','teritorija'])}</div>
-      <div class="cell c-s6" data-l="Platība no"><select class="select ci" data-p="darbi.${i}.src" onchange="onIn(this,true)">${srcOptions(w.src,'Ievadīt m²')}</select></div>
+      <div class="cell c-nm" data-l="${L3('Darbs','Работа','Job')}">${ci(`darbi.${i}.nosaukums`,{ph:L3('Darba nosaukums','Название работы','Job name')})}</div>
+      <div class="cell c-del c-mob"><button class="ct-x" onclick="delRow('darbi',${i})" aria-label="${L3('Dzēst','Удалить','Delete')}">${IC.x}</button></div>
+      <div class="cell c-s3" data-l="${L3('Izpildītājs','Исполнитель','Worker')}">${sel(`darbi.${i}.izp`,w.izp,['Apkopēja','Sētnieks'])}</div>
+      <div class="cell c-s3" data-l="${L3('Zona','Зона','Zone')}">${sel(`darbi.${i}.zona`,w.zona,['iekštelpas','teritorija'])}</div>
+      <div class="cell c-s6" data-l="${L3('Platība no','Площадь из','Area from')}"><select class="select ci" data-p="darbi.${i}.src" onchange="onIn(this,true)">${srcOptions(w.src,L3('Ievadīt m²','Ввести м²','Enter m²'))}</select></div>
       <div class="cell" data-l="m²">${w.src?`<div class="ro-v mut" data-o="area" data-k="${w.id}">${OUT.area(c,w.id)}</div>`:ci(`darbi.${i}.m2`,{t:'n'})}</div>
-      <div class="cell" data-l="Reizes / mēn.">${ci(`darbi.${i}.reizes`,{t:'n'})}</div>
+      <div class="cell" data-l="${L3('Reizes / mēn.','Раз / мес.','Times / mo.')}">${ci(`darbi.${i}.reizes`,{t:'n'})}</div>
       <div class="cell" data-l="m²/h">${ci(`darbi.${i}.raziba`,{t:'n'})}</div>
       <div class="cell c-s3"><div class="ro-v mut" data-o="h" data-k="${w.id}">${OUT.h(c,w.id)}</div></div>
       <div class="cell c-s3"><div class="ro-v" data-o="cost" data-k="${w.id}">${OUT.cost(c,w.id)}</div></div>
-      <div class="cell c-del c-desk"><button class="ct-x" onclick="delRow('darbi',${i})" aria-label="Dzēst">${IC.x}</button></div></div>`;
-    const head=`<div class="ct-row ct-head" style="--cols:${COLS}"><span></span><span>Darbs</span><span>Izpildītājs</span><span>Zona</span><span>Platība no</span><span class="r">m²</span><span class="r">Reizes</span><span class="r">m²/h</span><span class="r">h</span><span class="r">€ mēn.</span><span></span></div>`;
+      <div class="cell c-del c-desk"><button class="ct-x" onclick="delRow('darbi',${i})" aria-label="${L3('Dzēst','Удалить','Delete')}">${IC.x}</button></div></div>`;
+    const head=`<div class="ct-row ct-head" style="--cols:${COLS}"><span></span><span>${L3('Darbs','Работа','Job')}</span><span>${L3('Izpildītājs','Исполнитель','Worker')}</span><span>${L3('Zona','Зона','Zone')}</span><span>${L3('Platība no','Площадь из','Area from')}</span><span class="r">m²</span><span class="r">${L3('Reizes','Раз','Times')}</span><span class="r">m²/h</span><span class="r">h</span><span class="r">${L3('€ mēn.','€ мес.','€ / mo.')}</span><span></span></div>`;
     const g=z=>{ const r=S.d.darbi.map((w,i)=>w.zona===z?it(w,i):'').join(''); return r?`<div class="ct">${head}${r}</div>`:''; };
-    return vh('Regulārie darbi',`Stundas = m² × reizes ÷ ražība × (1 + ${pct(S.d.param.neprod,0)} neproduktīvais laiks). Pilnā stundas cena: apkopēja <b data-o="fullA">${OUT.fullA(c)}</b>, sētnieks <b data-o="fullS">${OUT.fullS(c)}</b>.`)+
-      `<div class="section-t">Iekštelpas</div>${g('iekštelpas')}<div class="section-t">Teritorija</div>${g('teritorija')}
-      <button class="more-btn" onclick="addRow('darbi')">${IC.plus.replace('<svg','<svg width="18" height="18"')}Pievienot darbu</button>
-      <div class="card panel"><div class="sumline"><span>Kopā (ieslēgtie)</span><b data-o="darbiSum">${OUT.darbiSum(c)}</b></div></div>`;
+    return vh(L3('Regulārie darbi','Регулярные работы','Regular jobs'),L3(`Stundas = m² × reizes ÷ ražība × (1 + ${pct(S.d.param.neprod,0)} neproduktīvais laiks). Pilnā stundas cena: apkopēja <b data-o="fullA">${OUT.fullA(c)}</b>, sētnieks <b data-o="fullS">${OUT.fullS(c)}</b>.`,
+        `Часы = м² × раз ÷ выработка × (1 + ${pct(S.d.param.neprod,0)} непроизводительное время). Полная цена часа: уборщица <b data-o="fullA">${OUT.fullA(c)}</b>, дворник <b data-o="fullS">${OUT.fullS(c)}</b>.`,
+        `Hours = m² × times ÷ output × (1 + ${pct(S.d.param.neprod,0)} non-productive time). Full hourly cost: cleaner <b data-o="fullA">${OUT.fullA(c)}</b>, caretaker <b data-o="fullS">${OUT.fullS(c)}</b>.`))+
+      `<div class="section-t">${L3('Iekštelpas','Помещения','Indoors')}</div>${g('iekštelpas')}<div class="section-t">${L3('Teritorija','Территория','Grounds')}</div>${g('teritorija')}
+      <button class="more-btn" onclick="addRow('darbi')">${IC.plus.replace('<svg','<svg width="18" height="18"')}${L3('Pievienot darbu','Добавить работу','Add job')}</button>
+      <div class="card panel"><div class="sumline"><span>${L3('Kopā (ieslēgtie)','Итого (включённые)','Total (enabled)')}</span><b data-o="darbiSum">${OUT.darbiSum(c)}</b></div></div>`;
   },
   sezon(c){
     const COLS='44px minmax(160px,1fr) 170px 84px 90px 74px 96px 88px 36px';
     const it=(x,i)=>`<div class="ct-row ${x.on?'':'off'}" style="--cols:${COLS}">
       <div class="cell c-on">${sw(`sezon.${i}.on`,x.on)}</div>
-      <div class="cell c-nm" data-l="Darbs">${ci(`sezon.${i}.nosaukums`,{ph:'Sezonālais darbs'})}</div>
-      <div class="cell c-del c-mob"><button class="ct-x" onclick="delRow('sezon',${i})" aria-label="Dzēst">${IC.x}</button></div>
-      <div class="cell c-s6" data-l="Daudzums no"><select class="select ci" data-p="sezon.${i}.src" onchange="onIn(this,true)">${srcOptions(x.src,'Ievadīt (m² vai gab.)')}</select></div>
-      <div class="cell" data-l="m² / gab.">${x.src?`<div class="ro-v mut" data-o="area" data-k="${x.id}">${OUT.area(c,x.id)}</div>`:ci(`sezon.${i}.m2`,{t:'n'})}</div>
-      <div class="cell" data-l="Cena reizē, €">${ci(`sezon.${i}.cena`,{t:'n'})}</div>
-      <div class="cell" data-l="Reizes gadā">${ci(`sezon.${i}.reizes`,{t:'n'})}</div>
+      <div class="cell c-nm" data-l="${L3('Darbs','Работа','Job')}">${ci(`sezon.${i}.nosaukums`,{ph:L3('Sezonālais darbs','Сезонная работа','Seasonal job')})}</div>
+      <div class="cell c-del c-mob"><button class="ct-x" onclick="delRow('sezon',${i})" aria-label="${L3('Dzēst','Удалить','Delete')}">${IC.x}</button></div>
+      <div class="cell c-s6" data-l="${L3('Daudzums no','Количество из','Quantity from')}"><select class="select ci" data-p="sezon.${i}.src" onchange="onIn(this,true)">${srcOptions(x.src,L3('Ievadīt (m² vai gab.)','Ввести (м² или шт.)','Enter (m² or pcs)'))}</select></div>
+      <div class="cell" data-l="${L3('m² / gab.','м² / шт.','m² / pcs')}">${x.src?`<div class="ro-v mut" data-o="area" data-k="${x.id}">${OUT.area(c,x.id)}</div>`:ci(`sezon.${i}.m2`,{t:'n'})}</div>
+      <div class="cell" data-l="${L3('Cena reizē, €','Цена за раз, €','Price per time, €')}">${ci(`sezon.${i}.cena`,{t:'n'})}</div>
+      <div class="cell" data-l="${L3('Reizes gadā','Раз в год','Times / year')}">${ci(`sezon.${i}.reizes`,{t:'n'})}</div>
       <div class="cell c-s3"><div class="ro-v mut" data-o="gada" data-k="${x.id}">${OUT.gada(c,x.id)}</div></div>
       <div class="cell c-s3"><div class="ro-v" data-o="men" data-k="${x.id}">${OUT.men(c,x.id)}</div></div>
-      <div class="cell c-del c-desk"><button class="ct-x" onclick="delRow('sezon',${i})" aria-label="Dzēst">${IC.x}</button></div></div>`;
-    const head=`<div class="ct-row ct-head" style="--cols:${COLS}"><span></span><span>Darbs</span><span>Daudzums no</span><span class="r">m² / gab.</span><span class="r">€ reizē</span><span class="r">Reizes</span><span class="r">Gadā</span><span class="r">€ mēn.</span><span></span></div>`;
-    return vh('Sezonālie darbi','Summa gadā sadalīta pa 12 mēnešiem.')+(S.d.sezon.length?`<div class="ct">${head}${S.d.sezon.map(it).join('')}</div>`:'')+
-      `<button class="more-btn" onclick="addRow('sezon')">${IC.plus.replace('<svg','<svg width="18" height="18"')}Pievienot darbu</button>
-      <div class="card panel"><div class="sumline"><span>Kopā</span><b data-o="sezSum">${OUT.sezSum(c)}</b></div></div>`;
+      <div class="cell c-del c-desk"><button class="ct-x" onclick="delRow('sezon',${i})" aria-label="${L3('Dzēst','Удалить','Delete')}">${IC.x}</button></div></div>`;
+    const head=`<div class="ct-row ct-head" style="--cols:${COLS}"><span></span><span>${L3('Darbs','Работа','Job')}</span><span>${L3('Daudzums no','Количество из','Quantity from')}</span><span class="r">${L3('m² / gab.','м² / шт.','m² / pcs')}</span><span class="r">${L3('€ reizē','€ за раз','€ / time')}</span><span class="r">${L3('Reizes','Раз','Times')}</span><span class="r">${L3('Gadā','В год','Year')}</span><span class="r">${L3('€ mēn.','€ мес.','€ / mo.')}</span><span></span></div>`;
+    return vh(L3('Sezonālie darbi','Сезонные работы','Seasonal jobs'),L3('Summa gadā sadalīta pa 12 mēnešiem.','Годовая сумма разделена на 12 месяцев.','The yearly total is split over 12 months.'))+(S.d.sezon.length?`<div class="ct">${head}${S.d.sezon.map(it).join('')}</div>`:'')+
+      `<button class="more-btn" onclick="addRow('sezon')">${IC.plus.replace('<svg','<svg width="18" height="18"')}${L3('Pievienot darbu','Добавить работу','Add job')}</button>
+      <div class="card panel"><div class="sumline"><span>${L3('Kopā','Итого','Total')}</span><b data-o="sezSum">${OUT.sezSum(c)}</b></div></div>`;
   },
   inv(c){
     const COLS='44px minmax(160px,1fr) minmax(140px,1fr) 100px 36px';
-    const head=`<div class="ct-row ct-head" style="--cols:${COLS}"><span></span><span>Pozīcija</span><span>Apraksts</span><span class="r">Cena, €</span><span></span></div>`;
+    const head=`<div class="ct-row ct-head" style="--cols:${COLS}"><span></span><span>${L3('Pozīcija','Позиция','Item')}</span><span>${L3('Apraksts','Описание','Description')}</span><span class="r">${L3('Cena, €','Цена, €','Price, €')}</span><span></span></div>`;
     const lst=(k,title,o)=>`<div class="section-t">${title} <span data-o="${o}">${OUT[o](c)}</span></div>
       ${S.d[k].length?`<div class="ct">${head}${S.d[k].map((x,i)=>`<div class="ct-row ${x.on?'':'off'}" style="--cols:${COLS}">
         <div class="cell c-on">${sw(`${k}.${i}.on`,x.on)}</div>
-        <div class="cell c-nm" data-l="Pozīcija">${ci(`${k}.${i}.nosaukums`,{ph:'Pozīcija',ch:1})}</div>
-        <div class="cell c-del c-mob"><button class="ct-x" onclick="delRow('${k}',${i})" aria-label="Dzēst">${IC.x}</button></div>
-        <div class="cell c-s4" data-l="Apraksts">${ci(`${k}.${i}.apraksts`,{ph:'nav obligāti'})}</div>
-        <div class="cell" data-l="Cena, €">${ci(`${k}.${i}.cena`,{t:'n'})}</div>
-        <div class="cell c-del c-desk"><button class="ct-x" onclick="delRow('${k}',${i})" aria-label="Dzēst">${IC.x}</button></div></div>`).join('')}</div>`:''}
-      <button class="more-btn" onclick="addRow('${k}')">${IC.plus.replace('<svg','<svg width="18" height="18"')}Pievienot</button>`;
-    return vh('Inventārs','Ieslēgtās pozīcijas sadala nolietojumā pa mēnešiem.')+lst('invIek','Iekštelpu uzkopšanai','invI')+lst('invPag','Pagalma uzkopšanai','invP')+
-      `<div class="card panel"><div class="g2">${fld('Nolietojums, mēn.',inp('param.invMen',{t:'n'}))}<div class="field"><span class="label">Tāmē</span><div class="input" data-o="inv">${OUT.inv(c)}</div></div></div></div>`;
+        <div class="cell c-nm" data-l="${L3('Pozīcija','Позиция','Item')}">${ci(`${k}.${i}.nosaukums`,{ph:L3('Pozīcija','Позиция','Item'),ch:1})}</div>
+        <div class="cell c-del c-mob"><button class="ct-x" onclick="delRow('${k}',${i})" aria-label="${L3('Dzēst','Удалить','Delete')}">${IC.x}</button></div>
+        <div class="cell c-s4" data-l="${L3('Apraksts','Описание','Description')}">${ci(`${k}.${i}.apraksts`,{ph:OPT()})}</div>
+        <div class="cell" data-l="${L3('Cena, €','Цена, €','Price, €')}">${ci(`${k}.${i}.cena`,{t:'n'})}</div>
+        <div class="cell c-del c-desk"><button class="ct-x" onclick="delRow('${k}',${i})" aria-label="${L3('Dzēst','Удалить','Delete')}">${IC.x}</button></div></div>`).join('')}</div>`:''}
+      <button class="more-btn" onclick="addRow('${k}')">${IC.plus.replace('<svg','<svg width="18" height="18"')}${L3('Pievienot','Добавить','Add')}</button>`;
+    return vh(L3('Inventārs','Инвентарь','Equipment'),L3('Ieslēgtās pozīcijas sadala nolietojumā pa mēnešiem.','Включённые позиции распределяются на износ по месяцам.','Enabled items are depreciated over months.'))+lst('invIek',L3('Iekštelpu uzkopšanai','Для уборки помещений','For indoor cleaning'),'invI')+lst('invPag',L3('Pagalma uzkopšanai','Для уборки двора','For yard cleaning'),'invP')+
+      `<div class="card panel"><div class="g2">${fld(L3('Nolietojums, mēn.','Износ, мес.','Depreciation, months'),inp('param.invMen',{t:'n'}))}<div class="field"><span class="label">${L3('Tāmē','В смете','In estimate')}</span><div class="input" data-o="inv">${OUT.inv(c)}</div></div></div></div>`;
   },
   param(c){ const p='param.';
-    return vh('Parametri','2026. gada noklusējumi — mainiet tikai, ja vajag.')+`<div class="card panel"><div class="section-t" style="margin-top:0">Darba samaksa</div><div class="g3">
-      ${fld('Apkopēja, €/h',inp(p+'likmeA',{t:'n'}))}${fld('Sētnieks, €/h',inp(p+'likmeS',{t:'n'}))}${fld('Min. alga, €/mēn.',inp(p+'minAlga',{t:'n'}))}
-      ${fld('Stundas mēnesī',inp(p+'stundas',{t:'n'}))}${fld('Atvaļinājums, %',inp(p+'atv',{t:'pct'}))}${fld('VSAOI, %',inp(p+'vsaoi',{t:'pct'}))}</div><div class="gap"></div>
-      <div class="kv"><span>Pilnā stundas cena — apkopēja</span><b data-o="fullA">${OUT.fullA(c)}</b></div>
-      <div class="kv"><span>Pilnā stundas cena — sētnieks</span><b data-o="fullS">${OUT.fullS(c)}</b></div>
-      <div class="kv"><span>Minimālās algas pārbaude</span><b data-o="minC">${OUT.minC(c)}</b></div></div><div class="gap"></div>
-      <div class="card panel"><div class="section-t" style="margin-top:0">Darba laiks un izmaksas</div><div class="g3">
-      ${fld('Neproduktīvais laiks, %',inp(p+'neprod',{t:'pct',ch:1}))}${fld('Materiāli iekšā, €/m²',inp(p+'matIek',{t:'n'}))}${fld('Materiāli ārā, €/m²',inp(p+'matTer',{t:'n'}))}
-      ${fld('Transports, €/mēn.',inp(p+'transports',{t:'n'}))}</div></div><div class="gap"></div>
-      <div class="card panel"><div class="section-t" style="margin-top:0">Uzcenojumi</div><div class="g3">
-      ${fld('Netiešās, %',inp(p+'netiesas',{t:'pct'}))}${fld('Neparedzētie, %',inp(p+'nepar',{t:'pct'}))}${fld('Peļņa, %',inp(p+'pelna',{t:'pct'}))}${fld('PVN, %',inp(p+'pvn',{t:'pct'}))}</div></div>`;
+    return vh(L3('Parametri','Параметры','Settings'),L3('2026. gada noklusējumi — mainiet tikai, ja vajag.','Значения 2026 года — меняйте только при необходимости.','2026 defaults — change only if needed.'))+`<div class="card panel"><div class="section-t" style="margin-top:0">${L3('Darba samaksa','Оплата труда','Pay')}</div><div class="g3">
+      ${fld(L3('Apkopēja, €/h','Уборщица, €/ч','Cleaner, €/h'),inp(p+'likmeA',{t:'n'}))}${fld(L3('Sētnieks, €/h','Дворник, €/ч','Caretaker, €/h'),inp(p+'likmeS',{t:'n'}))}${fld(L3('Min. alga, €/mēn.','Мин. зарплата, €/мес.','Min. wage, €/mo.'),inp(p+'minAlga',{t:'n'}))}
+      ${fld(L3('Stundas mēnesī','Часов в месяц','Hours per month'),inp(p+'stundas',{t:'n'}))}${fld(L3('Atvaļinājums, %','Отпуск, %','Holiday, %'),inp(p+'atv',{t:'pct'}))}${fld(L3('VSAOI, %','Соц. налог, %','Social tax, %'),inp(p+'vsaoi',{t:'pct'}))}</div><div class="gap"></div>
+      <div class="kv"><span>${L3('Pilnā stundas cena — apkopēja','Полная цена часа — уборщица','Full hourly cost — cleaner')}</span><b data-o="fullA">${OUT.fullA(c)}</b></div>
+      <div class="kv"><span>${L3('Pilnā stundas cena — sētnieks','Полная цена часа — дворник','Full hourly cost — caretaker')}</span><b data-o="fullS">${OUT.fullS(c)}</b></div>
+      <div class="kv"><span>${L3('Minimālās algas pārbaude','Проверка мин. зарплаты','Minimum wage check')}</span><b data-o="minC">${OUT.minC(c)}</b></div></div><div class="gap"></div>
+      <div class="card panel"><div class="section-t" style="margin-top:0">${L3('Darba laiks un izmaksas','Рабочее время и расходы','Working time and costs')}</div><div class="g3">
+      ${fld(L3('Neproduktīvais laiks, %','Непроизв. время, %','Non-productive time, %'),inp(p+'neprod',{t:'pct',ch:1}))}${fld(L3('Materiāli iekšā, €/m²','Материалы внутри, €/м²','Materials indoors, €/m²'),inp(p+'matIek',{t:'n'}))}${fld(L3('Materiāli ārā, €/m²','Материалы снаружи, €/м²','Materials outdoors, €/m²'),inp(p+'matTer',{t:'n'}))}
+      ${fld(L3('Transports, €/mēn.','Транспорт, €/мес.','Transport, €/mo.'),inp(p+'transports',{t:'n'}))}</div></div><div class="gap"></div>
+      <div class="card panel"><div class="section-t" style="margin-top:0">${L3('Uzcenojumi','Наценки','Mark-ups')}</div><div class="g3">
+      ${fld(L3('Netiešās, %','Косвенные, %','Indirect, %'),inp(p+'netiesas',{t:'pct'}))}${fld(L3('Neparedzētie, %','Непредвиденные, %','Contingency, %'),inp(p+'nepar',{t:'pct'}))}${fld(L3('Peļņa, %','Прибыль, %','Profit, %'),inp(p+'pelna',{t:'pct'}))}${fld(L3('PVN, %','НДС, %','VAT, %'),inp(p+'pvn',{t:'pct'}))}</div></div>`;
   },
   tame(c){ const o=S.d.objekts;
-    return vh('Tāme','MK 408 — 1.1. Dzīvojamās mājas sanitārā apkope.')+`<div class="card panel">
-        <div class="label">Cena mēnesī bez PVN</div><div class="bigprice">${eur(c.bezPVN)}</div><div class="gap"></div>
-        <div class="kv"><span>Cena gadā bez PVN</span><b>${eur(c.bezPVN*12)}</b></div>
-        <div class="kv"><span>Stundas mēnesī (apkopēja / sētnieks)</span><b>${nfmt(c.hA,1)} / ${nfmt(c.hS,1)} h</b></div>
-        <div class="kv"><span>Uzk. izd. = € / dzīvokļu m² bez PVN</span><b>${c.perM2bez==null?'— (ievadiet dzīvokļu m²)':eur4(c.perM2bez)}</b></div>
-        <div class="kv"><span>Ar PVN ${pct(S.d.param.pvn,0)} (uzziņai)</span><b>${eur(c.arPVN)} / mēn.</b></div>
+    return vh(L3('Tāme','Смета','Estimate'),L3('MK 408 — 1.1. Dzīvojamās mājas sanitārā apkope.','MK 408 — 1.1. Санитарное обслуживание жилого дома.','MK 408 — 1.1. Sanitary maintenance of a residential building.'))+`<div class="card panel">
+        <div class="label">${L3('Cena mēnesī bez PVN','Цена в месяц без НДС','Monthly price excl. VAT')}</div><div class="bigprice">${eur(c.bezPVN)}</div><div class="gap"></div>
+        <div class="kv"><span>${L3('Cena gadā bez PVN','Цена в год без НДС','Yearly price excl. VAT')}</span><b>${eur(c.bezPVN*12)}</b></div>
+        <div class="kv"><span>${L3('Stundas mēnesī (apkopēja / sētnieks)','Часов в месяц (уборщица / дворник)','Hours per month (cleaner / caretaker)')}</span><b>${nfmt(c.hA,1)} / ${nfmt(c.hS,1)} h</b></div>
+        <div class="kv"><span>${L3('Uzk. izd. = € / dzīvokļu m² bez PVN','Уборка = € / м² квартир без НДС','Cleaning = € / flat m² excl. VAT')}</span><b>${c.perM2bez==null?L3('— (ievadiet dzīvokļu m²)','— (введите м² квартир)','— (enter flats m²)'):eur4(c.perM2bez)}</b></div>
+        <div class="kv"><span>${L3('Ar PVN','С НДС','Incl. VAT')} ${pct(S.d.param.pvn,0)} (${L3('uzziņai','для справки','for reference')})</span><b>${eur(c.arPVN)} / ${L3('mēn.','мес.','mo.')}</b></div>
       </div><div class="gap"></div>
-      <div class="card panel"><div class="rwrap"><table class="rtable"><tr><th></th><th>Pozīcija</th><th>Mēnesī</th><th>Gadā</th><th>Daļa</th></tr>
-        ${c.lines.map(l=>`<tr class="${l.total?'grand':(l.bold?'tot':'')}"><td class="nr">${l.nr}</td><td>${esc(l.name)}</td><td>${eur(l.men)}</td><td>${eur(l.gada)}</td><td>${l.dala==null?'':pct(l.dala)}</td></tr>`).join('')}
+      <div class="card panel"><div class="rwrap"><table class="rtable"><tr><th></th><th>${L3('Pozīcija','Позиция','Item')}</th><th>${L3('Mēnesī','В месяц','Monthly')}</th><th>${L3('Gadā','В год','Yearly')}</th><th>${L3('Daļa','Доля','Share')}</th></tr>
+        ${c.lines.map(l=>`<tr class="${l.total?'grand':(l.bold?'tot':'')}"><td class="nr">${l.nr}</td><td>${esc(TR(LINE_T,l.name))}</td><td>${eur(l.men)}</td><td>${eur(l.gada)}</td><td>${l.dala==null?'':pct(l.dala)}</td></tr>`).join('')}
       </table></div></div><div class="gap"></div>
-      <div class="card panel">${[['Nosaukums',o.nosaukums],['Adrese',o.adrese],['Pasūtītājs',o.pasutitajs],['Izpildītājs',o.izpilditajs],['Sagatavots',lvDate(o.sagatavots)],['Dzīvokļi',o.dzivokli],['Dzīvokļu m²',o.lietderiga?nfmt(o.lietderiga):'']].map(a=>`<div class="kv"><span>${a[0]}</span><b>${esc(a[1]||'—')}</b></div>`).join('')}</div>
+      <div class="card panel">${[[L3('Nosaukums','Название','Name'),o.nosaukums],[L3('Adrese','Адрес','Address'),o.adrese],[L3('Pasūtītājs','Заказчик','Client'),o.pasutitajs],[L3('Izpildītājs','Исполнитель','Contractor'),o.izpilditajs],[L3('Sagatavots','Подготовлено','Prepared'),lvDate(o.sagatavots)],[L3('Dzīvokļi','Квартиры','Flats'),o.dzivokli],[L3('Dzīvokļu m²','М² квартир','Flats m²'),o.lietderiga?nfmt(o.lietderiga):'']].map(a=>`<div class="kv"><span>${a[0]}</span><b>${esc(a[1]||'—')}</b></div>`).join('')}</div>
       <div class="gap"></div><div class="btn-row"><button class="btn btn-glass" onclick="exp('pdf')">${IC.pdf} PDF</button><button class="btn btn-glass" onclick="exp('xlsx')">${IC.xls} Excel</button></div>`;
   }
 };
 
 /* ---- AI: kadastrs ---- */
 const KAD_BM = "javascript:(function(){var s=document.createElement('script');s.src='https://vaitkevix.github.io/budzets/kadastrs.js?'+Date.now();document.body.appendChild(s)})()";
-function kadHelp(){ return `<div class="ai-prev" style="margin-top:14px"><b>Precīzāk — telpas no kadastrs.lv (ar Smart-ID)</b>
-  <div style="display:block;color:var(--ink-2);padding:6px 0">1) Ievelciet šo pogu pārlūka grāmatzīmju joslā: <a class="chip-link" style="min-height:44px;padding:6px 12px" href="${KAD_BM}" onclick="event.preventDefault();toast('Ievelciet pogu grāmatzīmju joslā','err')">SH Kadastrs</a><br>
-  2) kadastrs.lv ar Smart-ID atveriet būvi (Meklēt būves) un spiediet «SH Kadastrs».<br>3) Spiediet «Atvērt Budžetā» — jauns budžets ar dzīvokļiem, telpām pa zonām un teritoriju.</div></div>`; }
+function kadHelp(){ return `<div class="ai-prev" style="margin-top:14px"><b>${L3('Precīzāk — telpas no kadastrs.lv (ar Smart-ID)','Точнее — помещения с kadastrs.lv (через Smart-ID)','More precise — rooms from kadastrs.lv (with Smart-ID)')}</b>
+  <div style="display:block;color:var(--ink-2);padding:6px 0">1) ${L3('Ievelciet šo pogu pārlūka grāmatzīmju joslā','Перетащите эту кнопку на панель закладок браузера','Drag this button to the browser bookmarks bar')}: <a class="chip-link" style="min-height:44px;padding:6px 12px" href="${KAD_BM}" onclick="event.preventDefault();toast('${L3('Ievelciet pogu grāmatzīmju joslā','Перетащите кнопку на панель закладок','Drag the button to the bookmarks bar')}','err')">SH Kadastrs</a><br>
+  ${L3('2) kadastrs.lv ar Smart-ID atveriet būvi (Meklēt būves) un spiediet «SH Kadastrs».<br>3) Spiediet «Atvērt Budžetā» — jauns budžets ar dzīvokļiem, telpām pa zonām un teritoriju.','2) На kadastrs.lv через Smart-ID откройте здание (Meklēt būves) и нажмите «SH Kadastrs».<br>3) Нажмите «Atvērt Budžetā» — новый бюджет с квартирами, помещениями по зонам и территорией.','2) On kadastrs.lv, sign in with Smart-ID, open the building (Meklēt būves) and tap “SH Kadastrs”.<br>3) Tap “Atvērt Budžetā” — a new budget with flats, rooms by zone and grounds.')}</div></div>`; }
 function aiSheet(){
-  openSheet(`<h3>${IC.spark} Kadastra dati → forma</h3>
-    <p class="lead">Atveriet būvi kadastrs.lv, iezīmējiet visu (būves un telpu grupu datus, zemes vienības platību), nokopējiet un ielīmējiet šeit. AI aizpildīs objektu, dzīvokļus, lietderīgo platību, koplietošanas zonas un teritoriju.</p>
-    <textarea class="textarea" id="aiText" style="min-height:200px" placeholder="Ielīmējiet kadastra tekstu…"></textarea>
-    <div class="gap"></div><div class="btn-row"><button class="btn btn-glass" onclick="closeSheet()">Atcelt</button><button class="btn btn-primary" id="aiGo">${IC.spark} Aizpildīt</button></div>${kadHelp()}`);
+  openSheet(`<h3>${IC.spark} ${L3('Kadastra dati → forma','Данные кадастра → форма','Cadastre data → form')}</h3>
+    <p class="lead">${L3('Atveriet būvi kadastrs.lv, iezīmējiet visu (būves un telpu grupu datus, zemes vienības platību), nokopējiet un ielīmējiet šeit. AI aizpildīs objektu, dzīvokļus, lietderīgo platību, koplietošanas zonas un teritoriju.','Откройте здание на kadastrs.lv, выделите всё (данные здания и групп помещений, площадь участка), скопируйте и вставьте сюда. AI заполнит объект, квартиры, полезную площадь, общие зоны и территорию.','Open the building on kadastrs.lv, select everything (building and room group data, land plot area), copy and paste it here. AI fills in the property, flats, usable area, common zones and grounds.')}</p>
+    <textarea class="textarea" id="aiText" style="min-height:200px" placeholder="${L3('Ielīmējiet kadastra tekstu…','Вставьте текст кадастра…','Paste the cadastre text…')}"></textarea>
+    <div class="gap"></div><div class="btn-row"><button class="btn btn-glass" onclick="closeSheet()">${L3('Atcelt','Отмена','Cancel')}</button><button class="btn btn-primary" id="aiGo">${IC.spark} ${L3('Aizpildīt','Заполнить','Fill in')}</button></div>${kadHelp()}`);
   $('aiGo').onclick=aiRun;
 }
 async function aiRun(){
-  const t=$('aiText').value.trim(); if(t.length<20) return toast('Ielīmējiet kadastra datus','err');
-  if(/^SHBUDZETS\s*[\[{]/.test(t)){ try{ const k=JSON.parse(t.replace(/^SHBUDZETS\s*/,'')); closeSheet(); return kadStart(k); }catch(e){ return toast('Neizdevās nolasīt SH Kadastrs datus','err'); } }
+  const t=$('aiText').value.trim(); if(t.length<20) return toast(L3('Ielīmējiet kadastra datus','Вставьте данные кадастра','Paste the cadastre data'),'err');
+  if(/^SHBUDZETS\s*[\[{]/.test(t)){ try{ const k=JSON.parse(t.replace(/^SHBUDZETS\s*/,'')); closeSheet(); return kadStart(k); }catch(e){ return toast(L3('Neizdevās nolasīt SH Kadastrs datus','Не удалось прочитать данные SH Kadastrs','Could not read SH Kadastrs data'),'err'); } }
   const b=$('aiGo'); busyBtn(b,true);
   try{ const r=await api('aiKadastrs',{text:t}); closeSheet(); aiApply(r.ai||{}); }
   catch(err){ toast(netMsg(err),'err'); } finally{ busyBtn(b,false); }
@@ -1590,7 +1642,7 @@ function aiApply(a){
   const before=JSON.stringify(S.d), d=S.d, o=d.objekts, done=[];
   const num=v=>v==null||v===''?null:(isFinite(+v)?+v:null);
   const setO=(k,v,l)=>{ if(v!=null && v!==''){ o[k]=v; done.push(l); } };
-  setO('nosaukums',a.nosaukums,'nosaukums'); setO('adrese',a.adrese,'adrese'); setO('dzivokli',num(a.dzivokli),'dzīvokļi'); setO('lietderiga',num(a.lietderiga),'lietderīgā platība');
+  setO('nosaukums',a.nosaukums,L3('nosaukums','название','name')); setO('adrese',a.adrese,L3('adrese','адрес','address')); setO('dzivokli',num(a.dzivokli),L3('dzīvokļi','квартиры','flats')); setO('lietderiga',num(a.lietderiga),L3('lietderīgā platība','полезная площадь','usable area'));
   const Z=a.zonas||{}, keys=[['kapnu',/kāpņ|gaiten|vestib/i],['ratinu',/ratiņ|velo/i],['tehniskas',/tehnisk|apsaimn/i],['atputas',/atpūt|sanmezgl/i],['terase',/teras/i]];
   let zn=0;
   keys.forEach(([k,re])=>{ const v=num(Z[k]); if(v==null) return; let z=d.telpas.find(t=>t.tips==='iek'&&re.test(t.nosaukums));
@@ -1600,7 +1652,7 @@ function aiApply(a){
   const T=a.teritorija||{};
   [['cieti',num(T.cieti)],['zale',num(T.zale)]].forEach(([tp,v])=>{ if(v==null) return; let z=d.telpas.find(t=>t.tips===tp); if(!z){ z={id:uid(),nosaukums:tp==='cieti'?'Cietie segumi':'Zālāji, apstādījumi',tips:tp,m2:0}; d.telpas.push(z); } z.m2=v; zn++; });
   { const g=num(a.garaza); if(g){ let z=d.telpas.find(t=>t.tips==='gar'); if(!z){ z={id:uid(),nosaukums:'Garāža / pazemes stāvvieta',tips:'gar',m2:0}; d.telpas.push(z); } z.m2=g; zn++; } }
-  if(zn) done.push(zn+' '+plural(zn,'platības zona','platības zonas'));
+  if(zn) done.push(PLN(zn,['platības zona','platības zonas'],['зона площади','зоны площади','зон площади'],['area zone','area zones']));
   // darbi ar manuālu platību
   const zv=re=>d.telpas.filter(t=>t.tips==='iek'&&re.test(t.nosaukums)).reduce((s,t)=>s+pnum(t.m2),0);
   const iek=d.telpas.filter(t=>t.tips==='iek').reduce((s,t)=>s+pnum(t.m2),0);
@@ -1611,10 +1663,10 @@ function aiApply(a){
     if(/^Ģenerālā/i.test(w.nosaukums) && iek) w.m2=Math.max(0,iek-zv(/tehnisk|apsaimn/i)-zv(/teras/i));
   });
   S.dirty=true;
-  S.aiUndo={ prev:before, note:'AI aizpildīja: '+(done.join(', ')||'neko')+'.'+(a.piezimes?' '+a.piezimes:'') };
-  renderEditor(); toast(done.length?'Forma aizpildīta — pārbaudiet skaitļus':'AI neatrada datus', done.length?'ok':'err');
+  S.aiUndo={ prev:before, note:L3('AI aizpildīja: ','AI заполнил: ','AI filled in: ')+(done.join(', ')||L3('neko','ничего','nothing'))+'.'+(a.piezimes?' '+a.piezimes:'') };
+  renderEditor(); toast(done.length?L3('Forma aizpildīta — pārbaudiet skaitļus','Форма заполнена — проверьте цифры','Form filled in — check the numbers'):L3('AI neatrada datus','AI не нашёл данных','AI found no data'), done.length?'ok':'err');
 }
-function aiUndo(){ if(!S.aiUndo) return; S.d=JSON.parse(S.aiUndo.prev); S.aiUndo=null; renderEditor(); toast('Atsaukts','ok'); }
+function aiUndo(){ if(!S.aiUndo) return; S.d=JSON.parse(S.aiUndo.prev); S.aiUndo=null; renderEditor(); toast(L3('Atsaukts','Отменено','Undone'),'ok'); }
 
 
 /* ---- kadastrs.lv → budžets (grāmatzīme «SH Kadastrs») ---- */
@@ -1630,8 +1682,8 @@ function katRegex(n){ n=String(n).toLowerCase();
   if(/atkritum/.test(n)) return 'atkritumi';
   return 'cits'; }
 async function kadImport(k, merge){
-  if(!k || !Array.isArray(k.telpas)) return toast('Kadastra dati nav pilnīgi','err');
-  toast('Ielieku kadastra datus…');
+  if(!k || !Array.isArray(k.telpas)) return toast(L3('Kadastra dati nav pilnīgi','Данные кадастра неполные','Cadastre data is incomplete'),'err');
+  toast(L3('Ielieku kadastra datus…','Подставляю данные кадастра…','Filling in cadastre data…'));
   const before=JSON.stringify(S.d), d=S.d, o=d.objekts, cat={};
   k.telpas.forEach(t=>cat[t.nosaukums]=t.ar?'arpus':katRegex(t.nosaukums));
   let viaAI=false;
@@ -1653,7 +1705,7 @@ async function kadImport(k, merge){
     let ci=ter.find(z=>z.tips==='cieti'), za=ter.find(z=>z.tips==='zale');
     if(!ci) ter.push(ci={id:uid(),nosaukums:'Cietie segumi',tips:'cieti',m2:0}); if(!za) ter.push(za={id:uid(),nosaukums:'Zālāji, apstādījumi',tips:'zale',m2:0});
     ter.forEach(z=>z.m2=0); ci.m2=Math.round(t*0.4); za.m2=t-ci.m2;
-    note=` Teritorija ${nfmt(t)} m² = zeme ${nfmt(k.zeme_m2)} − apbūve ~${nfmt(apb)} m²; cietie/zāle 40/60 ir aplēse — precizējiet.`;
+    note=L3(` Teritorija ${nfmt(t)} m² = zeme ${nfmt(k.zeme_m2)} − apbūve ~${nfmt(apb)} m²; cietie/zāle 40/60 ir aplēse — precizējiet.`, ` Территория ${nfmt(t)} м² = земля ${nfmt(k.zeme_m2)} − застройка ~${nfmt(apb)} м²; покрытия/газон 40/60 — оценка, уточните.`, ` Grounds ${nfmt(t)} m² = land ${nfmt(k.zeme_m2)} − footprint ~${nfmt(apb)} m²; hard/lawn 40/60 is an estimate — please check.`);
   }
   d.telpas=[...iekZones,...ter,...garZ];
   const kap=sum('kapnu')+sum('ratinu'), teh=sum('tehniskas'), atp=sum('atputas'), ar=sum('arpus'), sai=sum('saimniecibas');
@@ -1667,8 +1719,10 @@ async function kadImport(k, merge){
     if(!w){ w={id:uid(),on:true,nosaukums:'Saimniecības telpu / pagraba uzkopšana',zona:'iekštelpas',izp:'Apkopēja',src:'',m2:0,reizes:1,raziba:300}; const i=d.darbi.findIndex(x=>x.zona==='teritorija'); d.darbi.splice(i<0?d.darbi.length:i,0,w); }
     w.m2=r1(sai); w.on=true; }
   S.dirty=true;
-  S.aiUndo={prev:before, note:`Kadastrs${k.multi?' ('+k.multi+' būves)':''}: ${k.dzivokli||'?'} dzīvokļi, ${nfmt(k.dzivoklu_m2)} dzīvokļu m², ${iekZones.length} koplietošanas telpu veidi (${nfmt(r1(iek))} m²)${lifti?`, ~${lifti} ${plural(lifti,'lifts','lifti')}`:''}. ${viaAI?'AI sašķiroja telpas zonās.':'Telpas sašķirotas pēc nosaukumiem.'}${note}`};
-  S.sec='platibas'; renderEditor(); toast(merge?'Kadastrs pievienots budžetam — pārbaudiet':'Kadastra dati ielikti — pārbaudiet','ok');
+  S.aiUndo={prev:before, note:L3(`Kadastrs${k.multi?' ('+k.multi+' būves)':''}: ${k.dzivokli||'?'} dzīvokļi, ${nfmt(k.dzivoklu_m2)} dzīvokļu m², ${iekZones.length} koplietošanas telpu veidi (${nfmt(r1(iek))} m²)${lifti?`, ~${lifti} ${plural(lifti,'lifts','lifti')}`:''}. ${viaAI?'AI sašķiroja telpas zonās.':'Telpas sašķirotas pēc nosaukumiem.'}${note}`,
+    `Кадастр${k.multi?' (зданий: '+k.multi+')':''}: квартир ${k.dzivokli||'?'}, ${nfmt(k.dzivoklu_m2)} м² квартир, видов общих помещений: ${iekZones.length} (${nfmt(r1(iek))} м²)${lifti?`, лифтов ~${lifti}`:''}. ${viaAI?'AI распределил помещения по зонам.':'Помещения распределены по названиям.'}${note}`,
+    `Cadastre${k.multi?' ('+k.multi+' buildings)':''}: ${k.dzivokli||'?'} flats, ${nfmt(k.dzivoklu_m2)} flats m², ${iekZones.length} common room types (${nfmt(r1(iek))} m²)${lifti?`, ~${lifti} ${lifti===1?'lift':'lifts'}`:''}. ${viaAI?'AI sorted rooms into zones.':'Rooms sorted by name.'}${note}`)};
+  S.sec='platibas'; renderEditor(); toast(merge?L3('Kadastrs pievienots budžetam — pārbaudiet','Кадастр добавлен в бюджет — проверьте','Cadastre added to the budget — please check'):L3('Kadastra dati ielikti — pārbaudiet','Данные кадастра подставлены — проверьте','Cadastre data filled in — please check'),'ok');
 }
 /* Vairākas būves / dalīta māja */
 const kadList=(x)=>Array.isArray(x)?x:[x];
@@ -1687,90 +1741,90 @@ function kadCombine(list){
 }
 async function kadStart(payload){
   const list=kadList(payload).filter(k=>k&&Array.isArray(k.telpas));
-  if(!list.length) return toast('Kadastra dati nav pilnīgi','err');
-  if(!isMaker()) return toast('Kadastra datus var ielikt tikai budžeta gatavotājs','err');
+  if(!list.length) return toast(L3('Kadastra dati nav pilnīgi','Данные кадастра неполные','Cadastre data is incomplete'),'err');
+  if(!isMaker()) return toast(L3('Kadastra datus var ielikt tikai budžeta gatavotājs','Данные кадастра может подставлять только составитель','Only a budget preparer can add cadastre data'),'err');
   S.kadPending=list;
   let items=[]; try{ const r=await api('list'); items=(r.items||[]).filter(b=>(b.autors===S.user.name||S.user.role==='admin') && ['Melnraksts','Noraidīts','Iesniegts'].includes(b.statuss)); }catch(e){}
   const open=S.view==='edit' && S.d && !S.ro;
   const dz=list.reduce((s,k)=>s+(k.dzivokli||0),0);
-  openSheet(`<h3>Kadastra dati</h3><p class="lead">${list.length>1?list.length+' būves':'1 būve'} · ${esc(list.map(k=>k.adrese||k.buve).join('; '))} · ${dz} dzīvokļi</p>
-    <div class="menu"><button onclick="kadNew()">${IC.plus.replace('<svg','<svg class="i"')} Jauns budžets<span>›</span></button>
-    ${open?`<button onclick="kadAdd(null)">${IC.copy} Pievienot atvērtajam: ${esc(S.d.objekts.nosaukums||'budžets')}<span>›</span></button>`:''}
-    ${items.filter(b=>!(open&&b.id===S.id)).slice(0,8).map(b=>`<button onclick="kadAdd('${esc(b.id)}')">${IC.copy} Pievienot: ${esc(b.nosaukums||b.adrese||b.id)}<span>${esc(b.id)}</span></button>`).join('')}</div>
-    <p class="lead" style="margin-top:12px">Dalītai mājai: pirmo daļu ielieciet jaunā budžetā, nākamās daļas (cits kadastra apzīmējums) — «Pievienot…». Dzīvokļi, m², telpas un zeme saskaitīsies.</p>
-    <button class="btn btn-glass btn-block" onclick="closeSheet()">Atcelt</button>`);
+  openSheet(`<h3>${L3('Kadastra dati','Данные кадастра','Cadastre data')}</h3><p class="lead">${list.length>1?L3(list.length+' būves','зданий: '+list.length,list.length+' buildings'):L3('1 būve','1 здание','1 building')} · ${esc(list.map(k=>k.adrese||k.buve).join('; '))} · ${L3(dz+' dzīvokļi','квартир: '+dz,dz+' flats')}</p>
+    <div class="menu"><button onclick="kadNew()">${IC.plus.replace('<svg','<svg class="i"')} ${L3('Jauns budžets','Новый бюджет','New budget')}<span>›</span></button>
+    ${open?`<button onclick="kadAdd(null)">${IC.copy} ${L3('Pievienot atvērtajam','Добавить в открытый','Add to the open one')}: ${esc(S.d.objekts.nosaukums||L3('budžets','бюджет','budget'))}<span>›</span></button>`:''}
+    ${items.filter(b=>!(open&&b.id===S.id)).slice(0,8).map(b=>`<button onclick="kadAdd('${esc(b.id)}')">${IC.copy} ${L3('Pievienot','Добавить','Add')}: ${esc(b.nosaukums||b.adrese||b.id)}<span>${esc(b.id)}</span></button>`).join('')}</div>
+    <p class="lead" style="margin-top:12px">${L3('Dalītai mājai: pirmo daļu ielieciet jaunā budžetā, nākamās daļas (cits kadastra apzīmējums) — «Pievienot…». Dzīvokļi, m², telpas un zeme saskaitīsies.','Для разделённого дома: первую часть — в новый бюджет, следующие (другое обозначение кадастра) — «Добавить…». Квартиры, м², помещения и земля сложатся.','For a split building: put the first part in a new budget, the next parts (another cadastre number) — “Add…”. Flats, m², rooms and land add up.')}</p>
+    <button class="btn btn-glass btn-block" onclick="closeSheet()">${L3('Atcelt','Отмена','Cancel')}</button>`);
 }
 function kadNew(){ const list=S.kadPending; S.kadPending=null; closeSheet(); if(!list) return; S.dirty=false; S.view='list'; newBudget(); S.d.kadastri=list; kadImport(kadCombine(list)); }
 async function kadAdd(id){
   const list=S.kadPending; S.kadPending=null; closeSheet(); if(!list) return;
-  if(id){ S.dirty=false; await openBudget(id); if(S.id!==id) return; if(S.ro) return toast('Šo budžetu labot nevar — izveidojiet kopiju','err'); }
+  if(id){ S.dirty=false; await openBudget(id); if(S.id!==id) return; if(S.ro) return toast(L3('Šo budžetu labot nevar — izveidojiet kopiju','Этот бюджет нельзя менять — создайте копию','This budget cannot be edited — make a copy'),'err'); }
   const by={}; [...(S.d.kadastri||[]),...list].forEach(k=>by[k.buve]=k); S.d.kadastri=Object.values(by);
   if(S.d.kadastri.length===list.length && !id && false) {}
   kadImport(kadCombine(S.d.kadastri), true);
 }
 function kadRemove(i){ const l=S.d.kadastri||[]; const k=l[i]; if(!k) return;
-  confirmSheet('Noņemt kadastra objektu?', (k.adrese||k.buve)+' — tā telpas un dzīvokļi tiks atņemti no budžeta.', 'Noņemt', ()=>{ l.splice(i,1); if(l.length) kadImport(kadCombine(l), true); else { S.dirty=true; renderEditor(); } }, true); }
+  confirmSheet(L3('Noņemt kadastra objektu?','Убрать объект кадастра?','Remove cadastre object?'), (k.adrese||k.buve)+L3(' — tā telpas un dzīvokļi tiks atņemti no budžeta.',' — его помещения и квартиры будут вычтены из бюджета.',' — its rooms and flats will be removed from the budget.'), L3('Noņemt','Убрать','Remove'), ()=>{ l.splice(i,1); if(l.length) kadImport(kadCombine(l), true); else { S.dirty=true; renderEditor(); } }, true); }
 function kadCard(){ const l=S.d.kadastri||[]; if(!l.length) return '';
-  return `<div class="card panel" style="margin-bottom:12px"><div class="section-t" style="margin-top:0">Kadastra objekti <span>${l.length}</span></div>
-    ${l.map((k,i)=>`<div class="kv"><span><b style="color:var(--ink)">${esc(k.adrese||'—')}</b><br><small>${esc(k.buve)} · ${k.dzivokli||0} dz. · ${nfmt(k.dzivoklu_m2)} m² · kopl. ${nfmt(r1((k.telpas||[]).reduce((s,t)=>s+(+t.m2||0),0)))} m²</small></span>${S.ro?'':`<button class="jdel" onclick="kadRemove(${i})">Noņemt</button>`}</div>`).join('')}
-    <div class="hint">Vēl kādu māju vai sekciju: kadastrs.lv → «SH Kadastrs» → «Pievienot…».</div></div>`; }
+  return `<div class="card panel" style="margin-bottom:12px"><div class="section-t" style="margin-top:0">${L3('Kadastra objekti','Объекты кадастра','Cadastre objects')} <span>${l.length}</span></div>
+    ${l.map((k,i)=>`<div class="kv"><span><b style="color:var(--ink)">${esc(k.adrese||'—')}</b><br><small>${esc(k.buve)} · ${k.dzivokli||0} ${L3('dz.','кв.','flats')} · ${nfmt(k.dzivoklu_m2)} m² · ${L3('kopl.','общ.','common')} ${nfmt(r1((k.telpas||[]).reduce((s,t)=>s+(+t.m2||0),0)))} m²</small></span>${S.ro?'':`<button class="jdel" onclick="kadRemove(${i})">${L3('Noņemt','Убрать','Remove')}</button>`}</div>`).join('')}
+    <div class="hint">${L3('Vēl kādu māju vai sekciju: kadastrs.lv → «SH Kadastrs» → «Pievienot…».','Ещё дом или секцию: kadastrs.lv → «SH Kadastrs» → «Добавить…».','Another building or section: kadastrs.lv → “SH Kadastrs” → “Add…”.')}</div></div>`; }
 
 
 /* ---- E-pasts ---- */
 function mailSheet(){
   const def=((S.settings&&S.settings.vadibasEpasti)||[]).join(', ');
-  openSheet(`<h3>Nosūtīt PDF e-pastā</h3><p class="lead">${esc(S.d.objekts.nosaukums||'Budžets')} · ${eur(S.c.bezPVN)} mēnesī bez PVN</p>
-    ${fld('Kam <span class="opt">· vairākus atdalīt ar komatu</span>',`<input class="input" id="mailTo" type="email" multiple value="${esc(def)}" placeholder="vards@selectumhome.lv">`)}
-    ${fld('Piezīme <span class="opt">· nav obligāti</span>','<textarea class="textarea" id="mailNote"></textarea>')}
-    <div class="btn-row"><button class="btn btn-glass" onclick="closeSheet()">Atcelt</button><button class="btn btn-primary" id="mailGo">${IC.send} Nosūtīt</button></div>`, true);
-  $('mailGo').onclick=async()=>{ const to=$('mailTo').value.trim(); if(!/@/.test(to)) return toast('Ievadiet e-pasta adresi','err');
+  openSheet(`<h3>${L3('Nosūtīt PDF e-pastā','Отправить PDF по e-mail','Send PDF by email')}</h3><p class="lead">${esc(S.d.objekts.nosaukums||L3('Budžets','Бюджет','Budget'))} · ${eur(S.c.bezPVN)} ${L3('mēnesī bez PVN','в месяц без НДС','per month excl. VAT')}</p>
+    ${fld(L3('Kam','Кому','To')+' <span class="opt">· '+L3('vairākus atdalīt ar komatu','несколько — через запятую','separate several with commas')+'</span>',`<input class="input" id="mailTo" type="email" multiple value="${esc(def)}" placeholder="vards@selectumhome.lv">`)}
+    ${fld(L3('Piezīme','Примечание','Note')+' <span class="opt">· '+OPT()+'</span>','<textarea class="textarea" id="mailNote"></textarea>')}
+    <div class="btn-row"><button class="btn btn-glass" onclick="closeSheet()">${L3('Atcelt','Отмена','Cancel')}</button><button class="btn btn-primary" id="mailGo">${IC.send} ${L3('Nosūtīt','Отправить','Send')}</button></div>`, true);
+  $('mailGo').onclick=async()=>{ const to=$('mailTo').value.trim(); if(!/@/.test(to)) return toast(L3('Ievadiet e-pasta adresi','Введите адрес e-mail','Enter an email address'),'err');
     const b=$('mailGo'); busyBtn(b,true); const c=calc(S.d), co=Object.assign({},c); delete co.rowCalc;
     const meta={id:S.id||'',versija:S.histVer||(S.meta&&S.meta.versija)||'',autors:(S.meta&&S.meta.autors)||S.user.name,statuss:(S.meta&&S.meta.statuss)||'Melnraksts'};
-    try{ const pf=await pdfFile(co, meta); const r=await api('sendPdf',{id:S.id, data:S.d, calc:co, meta, to, piezime:$('mailNote').value, pdfB64:pf&&pf.b64}); closeSheet(); toast('Nosūtīts: '+(r.sent||[]).join(', '),'ok'); }
+    try{ const pf=await pdfFile(co, meta); const r=await api('sendPdf',{id:S.id, data:S.d, calc:co, meta, to, piezime:$('mailNote').value, pdfB64:pf&&pf.b64}); closeSheet(); toast(L3('Nosūtīts: ','Отправлено: ','Sent: ')+(r.sent||[]).join(', '),'ok'); }
     catch(err){ toast(netMsg(err),'err'); busyBtn(b,false); } };
 }
 
 /* ---- Veidnes ---- */
 async function tplLoad(){ try{ const r=await api('tplList'); S.tpl=r.items||[]; ls.set('budzets_tpl',JSON.stringify(S.tpl)); }catch(e){ try{ S.tpl=JSON.parse(ls.get('budzets_tpl')||'[]'); }catch(_){ S.tpl=[]; } } }
 function newFlow(){
-  if(S.view==='edit' && S.dirty) return confirmSheet('Nesaglabātas izmaiņas','Sākt jaunu budžetu bez saglabāšanas?','Sākt jaunu',()=>{ S.dirty=false; draft.clear(); S.view=''; newFlow(); },true);
+  if(S.view==='edit' && S.dirty) return confirmSheet(L3('Nesaglabātas izmaiņas','Несохранённые изменения','Unsaved changes'),L3('Sākt jaunu budžetu bez saglabāšanas?','Начать новый бюджет без сохранения?','Start a new budget without saving?'),L3('Sākt jaunu','Начать новый','Start new'),()=>{ S.dirty=false; draft.clear(); S.view=''; newFlow(); },true);
   const T=S.tpl||[], ML=(S.objKad||[]).length; if(!T.length && !ML) return newBudget();
-  openSheet(`<h3>Jauns budžets</h3><p class="lead">Sāciet no tukša budžeta, no Mājas lietas objekta vai no veidnes (mājas tips).</p>
-    <div class="menu"><button onclick="closeSheet();newBudget()">${IC.plus.replace('<svg','<svg class="i"')} Tukšs budžets<span>›</span></button>
-    ${ML?`<button onclick="closeSheet();mlPick()">${IC.copy} No Mājas lietas objekta<span>›</span></button>`:''}
+  openSheet(`<h3>${L3('Jauns budžets','Новый бюджет','New budget')}</h3><p class="lead">${L3('Sāciet no tukša budžeta, no Mājas lietas objekta vai no veidnes (mājas tips).','Начните с пустого бюджета, с объекта из «Дела дома» или с шаблона (тип дома).','Start from an empty budget, a Building file property or a template (building type).')}</p>
+    <div class="menu"><button onclick="closeSheet();newBudget()">${IC.plus.replace('<svg','<svg class="i"')} ${L3('Tukšs budžets','Пустой бюджет','Empty budget')}<span>›</span></button>
+    ${ML?`<button onclick="closeSheet();mlPick()">${IC.copy} ${L3('No Mājas lietas objekta','Из объекта «Дела дома»','From a Building file property')}<span>›</span></button>`:''}
     ${T.map(t=>`<button onclick="tplUse('${esc(t.id)}')">${IC.tpl} <span style="margin:0;color:var(--ink);flex:1;text-align:left">${esc(t.nosaukums)}${t.apraksts?`<small style="display:block;color:var(--ink-3);font-weight:600">${esc(t.apraksts)}</small>`:''}</span><span>${esc(t.autors||'')}</span></button>`).join('')}</div>
-    <div class="gap"></div><button class="btn btn-glass btn-block" onclick="tplManage()">Pārvaldīt veidnes</button>`);
+    <div class="gap"></div><button class="btn btn-glass btn-block" onclick="tplManage()">${L3('Pārvaldīt veidnes','Управлять шаблонами','Manage templates')}</button>`);
 }
 async function tplUse(id){
-  closeSheet(); toast('Atveru veidni…');
+  closeSheet(); toast(L3('Atveru veidni…','Открываю шаблон…','Opening template…'));
   try{ const r=await api('tplGet',{id}); newBudget(); const d=migrate(r.tpl.data||{}); const b=blankBudget();
     d.objekts=Object.assign({},b.objekts,{izpilditajs:(r.tpl.data.objekts||{}).izpilditajs||b.objekts.izpilditajs}); delete d.kadastri;
-    S.d=d; S.dirty=true; S.sec='objekts'; renderEditor(); toast('Veidne: '+r.tpl.nosaukums,'ok'); }
+    S.d=d; S.dirty=true; S.sec='objekts'; renderEditor(); toast(L3('Veidne: ','Шаблон: ','Template: ')+r.tpl.nosaukums,'ok'); }
   catch(err){ toast(netMsg(err),'err'); }
 }
 function tplSaveSheet(){
-  openSheet(`<h3>Saglabāt kā veidni</h3><p class="lead">Saglabā darbus, biežumus, ražības, inventāru un parametrus. Objekta dati un konkrētās platības netiek saglabātas.</p>
-    ${fld('Veidnes nosaukums',`<input class="input" id="tplName" placeholder="piem. Jaunais projekts 5 stāvi" value="${esc(S.d.objekts.serija?SER.name(S.d.objekts.serija)+(S.d.objekts.stavi?' · '+S.d.objekts.stavi+' stāvi':''):'')}">`)}
-    ${fld('Apraksts <span class="opt">· nav obligāti</span>',`<input class="input" id="tplDesc" placeholder="piem. ar liftu, pazemes stāvvieta, maz zāles">`)}
-    <div class="btn-row"><button class="btn btn-glass" onclick="closeSheet()">Atcelt</button><button class="btn btn-primary" id="tplGo">Saglabāt veidni</button></div>`, true);
-  $('tplGo').onclick=async()=>{ const n=$('tplName').value.trim(); if(!n) return toast('Ievadiet nosaukumu','err');
+  openSheet(`<h3>${L3('Saglabāt kā veidni','Сохранить как шаблон','Save as template')}</h3><p class="lead">${L3('Saglabā darbus, biežumus, ražības, inventāru un parametrus. Objekta dati un konkrētās platības netiek saglabātas.','Сохраняются работы, частота, выработка, инвентарь и параметры. Данные объекта и конкретные площади не сохраняются.','Saves jobs, frequencies, output rates, equipment and settings. Property data and exact areas are not saved.')}</p>
+    ${fld(L3('Veidnes nosaukums','Название шаблона','Template name'),`<input class="input" id="tplName" placeholder="${L3('piem. Jaunais projekts 5 stāvi','напр. Новый проект 5 этажей','e.g. New building 5 floors')}" value="${esc(S.d.objekts.serija?serN(S.d.objekts.serija)+(S.d.objekts.stavi?' · '+S.d.objekts.stavi+' '+L3('stāvi','эт.','floors'):''):'')}">`)}
+    ${fld(L3('Apraksts','Описание','Description')+' <span class="opt">· '+OPT()+'</span>',`<input class="input" id="tplDesc" placeholder="${L3('piem. ar liftu, pazemes stāvvieta, maz zāles','напр. с лифтом, подземный паркинг, мало газона','e.g. with lift, underground parking, little lawn')}">`)}
+    <div class="btn-row"><button class="btn btn-glass" onclick="closeSheet()">${L3('Atcelt','Отмена','Cancel')}</button><button class="btn btn-primary" id="tplGo">${L3('Saglabāt veidni','Сохранить шаблон','Save template')}</button></div>`, true);
+  $('tplGo').onclick=async()=>{ const n=$('tplName').value.trim(); if(!n) return toast(L3('Ievadiet nosaukumu','Введите название','Enter a name'),'err');
     const d=JSON.parse(JSON.stringify(S.d)); const b=blankBudget();
     d.objekts=Object.assign({},b.objekts,{izpilditajs:d.objekts.izpilditajs}); delete d.kadastri;
     d.telpas.forEach(z=>z.m2=0); d.darbi.forEach(w=>{ if(!w.src && pnum(w.m2)>10) w.m2=0; }); d.sezon.forEach(x=>{ if(!x.src && pnum(x.m2)>10) x.m2=0; });
     const bt=$('tplGo'); busyBtn(bt,true);
-    try{ await api('tplSave',{nosaukums:n, apraksts:$('tplDesc').value.trim(), data:d}); closeSheet(); toast('Veidne saglabāta: '+n,'ok'); tplLoad(); }
+    try{ await api('tplSave',{nosaukums:n, apraksts:$('tplDesc').value.trim(), data:d}); closeSheet(); toast(L3('Veidne saglabāta: ','Шаблон сохранён: ','Template saved: ')+n,'ok'); tplLoad(); }
     catch(err){ toast(netMsg(err),'err'); busyBtn(bt,false); } };
 }
 function tplManage(){
   const T=S.tpl||[];
-  openSheet(`<h3>Veidnes</h3><p class="lead">Dzēst var savas veidnes (admins — visas). Jaunu veidni: atveriet budžetu → ⋯ → «Saglabāt kā veidni».</p>
-    ${T.map(t=>`<div class="kv"><span><b style="color:var(--ink)">${esc(t.nosaukums)}</b><br><small>${esc(t.apraksts||'')} · ${esc(t.autors||'')}</small></span>${(t.autors===S.user.name||S.user.role==='admin')?`<button class="jdel" onclick="tplDel('${esc(t.id)}')">Dzēst</button>`:''}</div>`).join('')||'<p class="lead">Nav veidņu.</p>'}
-    <div class="gap"></div><button class="btn btn-glass btn-block" onclick="closeSheet()">Aizvērt</button>`);
+  openSheet(`<h3>${L3('Veidnes','Шаблоны','Templates')}</h3><p class="lead">${L3('Dzēst var savas veidnes (admins — visas). Jaunu veidni: atveriet budžetu → ⋯ → «Saglabāt kā veidni».','Удалять можно свои шаблоны (админ — все). Новый шаблон: откройте бюджет → ⋯ → «Сохранить как шаблон».','You can delete your own templates (admin — all). New template: open a budget → ⋯ → “Save as template”.')}</p>
+    ${T.map(t=>`<div class="kv"><span><b style="color:var(--ink)">${esc(t.nosaukums)}</b><br><small>${esc(t.apraksts||'')} · ${esc(t.autors||'')}</small></span>${(t.autors===S.user.name||S.user.role==='admin')?`<button class="jdel" onclick="tplDel('${esc(t.id)}')">${L3('Dzēst','Удалить','Delete')}</button>`:''}</div>`).join('')||'<p class="lead">'+L3('Nav veidņu.','Шаблонов нет.','No templates.')+'</p>'}
+    <div class="gap"></div><button class="btn btn-glass btn-block" onclick="closeSheet()">${L3('Aizvērt','Закрыть','Close')}</button>`);
 }
-async function tplDel(id){ try{ await api('tplDel',{id}); S.tpl=(S.tpl||[]).filter(t=>t.id!==id); ls.set('budzets_tpl',JSON.stringify(S.tpl)); tplManage(); toast('Veidne dzēsta','ok'); }catch(err){ toast(netMsg(err),'err'); } }
+async function tplDel(id){ try{ await api('tplDel',{id}); S.tpl=(S.tpl||[]).filter(t=>t.id!==id); ls.set('budzets_tpl',JSON.stringify(S.tpl)); tplManage(); toast(L3('Veidne dzēsta','Шаблон удалён','Template deleted'),'ok'); }catch(err){ toast(netMsg(err),'err'); } }
 
 /* ---- darbības ---- */
-function validate(){ const o=S.d.objekts; if(!(o.nosaukums||'').trim() && !(o.adrese||'').trim()){ setSec('objekts'); toast('Ievadiet objekta nosaukumu vai adresi','err'); return false; } return true; }
+function validate(){ const o=S.d.objekts; if(!(o.nosaukums||'').trim() && !(o.adrese||'').trim()){ setSec('objekts'); toast(L3('Ievadiet objekta nosaukumu vai adresi','Введите название объекта или адрес','Enter the property name or address'),'err'); return false; } return true; }
 async function save(statuss, piezime, sutit){
   if(!validate()) return;
   const c=calc(S.d), co=Object.assign({},c); delete co.rowCalc;
@@ -1784,64 +1838,65 @@ async function save(statuss, piezime, sutit){
     const cc=calc(S.d), o=S.d.objekts, item=Object.assign({},S.list.find(b=>b.id===r.id)||{},{id:r.id,nosaukums:o.nosaukums,adrese:o.adrese,pasutitajs:o.pasutitajs,autors:S.meta.autors,statuss:r.statuss,
       bezPVN:cc.bezPVN,arPVN:cc.arPVN,versija:r.versija,atjaunots:r.atjaunots,sagatavots:o.sagatavots,plat:pnum(o.lietderiga),perM2:cc.perM2bez});
     S.list=[item,...S.list.filter(b=>b.id!==r.id)]; ls.set('budzets_list',JSON.stringify({u:S.user.name,items:S.list}));
-    const sent=(r.sent||[]); toast(statuss==='Iesniegts'?('Iesniegts vadībai'+(sent.length&&!/KĻŪDA/.test(sent[0])?' · PDF nosūtīts: '+sent.join(', '):'')):'Saglabāts · v'+r.versija,'ok');
-    if(sent.length&&/KĻŪDA/.test(sent[0])) toast('E-pastu neizdevās nosūtīt: '+sent[0].replace('KĻŪDA: ',''),'err');
+    const sent=(r.sent||[]); toast(statuss==='Iesniegts'?(L3('Iesniegts vadībai','Подано руководству','Submitted to management')+(sent.length&&!/KĻŪDA/.test(sent[0])?L3(' · PDF nosūtīts: ',' · PDF отправлен: ',' · PDF sent: ')+sent.join(', '):'')):L3('Saglabāts','Сохранено','Saved')+' · v'+r.versija,'ok');
+    if(sent.length&&/KĻŪDA/.test(sent[0])) toast(L3('E-pastu neizdevās nosūtīt: ','Не удалось отправить e-mail: ','Email could not be sent: ')+sent[0].replace('KĻŪDA: ',''),'err');
     renderEditor();
   }catch(err){ toast(netMsg(err),'err'); busyBtn(b,false); }
 }
 function submitSheet(){
   const to=(S.settings&&S.settings.vadibasEpasti)||[];
-  openSheet(`<h3>Iesniegt vadībai</h3><p class="lead">Budžets tiks nodots vadībai izskatīšanai.</p>
-    ${fld('Piezīme vadībai <span class="opt">· nav obligāti</span>','<textarea class="textarea" id="subNote"></textarea>')}
-    ${to.length?`<label class="switch-row" style="margin-bottom:14px"><span><b>Nosūtīt PDF vadībai</b><small>${esc(to.join(', '))}</small></span><span class="sw"><input type="checkbox" id="subMail" checked><i></i></span></label>`:''}
-    <div class="btn-row"><button class="btn btn-glass" onclick="closeSheet()">Atcelt</button><button class="btn btn-primary" onclick="const n=$('subNote').value, m=!!($('subMail')&&$('subMail').checked);closeSheet();save('Iesniegts',n,m)">Iesniegt</button></div>`, true);
+  openSheet(`<h3>${L3('Iesniegt vadībai','Подать руководству','Submit to management')}</h3><p class="lead">${L3('Budžets tiks nodots vadībai izskatīšanai.','Бюджет будет передан руководству на рассмотрение.','The budget will be sent to management for review.')}</p>
+    ${fld(L3('Piezīme vadībai','Примечание для руководства','Note for management')+' <span class="opt">· '+OPT()+'</span>','<textarea class="textarea" id="subNote"></textarea>')}
+    ${to.length?`<label class="switch-row" style="margin-bottom:14px"><span><b>${L3('Nosūtīt PDF vadībai','Отправить PDF руководству','Send PDF to management')}</b><small>${esc(to.join(', '))}</small></span><span class="sw"><input type="checkbox" id="subMail" checked><i></i></span></label>`:''}
+    <div class="btn-row"><button class="btn btn-glass" onclick="closeSheet()">${L3('Atcelt','Отмена','Cancel')}</button><button class="btn btn-primary" onclick="const n=$('subNote').value, m=!!($('subMail')&&$('subMail').checked);closeSheet();save('Iesniegts',n,m)">${L3('Iesniegt','Подать','Submit')}</button></div>`, true);
 }
 function decide(st){
-  const label={'Apstiprināts':'Apstiprināt','Noraidīts':'Noraidīt','Arhivēts':'Arhivēt'}[st];
-  openSheet(`<h3>${label} budžetu</h3><p class="lead">${esc(S.d.objekts.nosaukums||'')} · ${eur(S.c.bezPVN)} mēnesī bez PVN</p>
-    ${fld('Komentārs '+(st==='Noraidīts'?'<span class="opt">· ko labot</span>':'<span class="opt">· nav obligāti</span>'),'<textarea class="textarea" id="decNote"></textarea>')}
-    <div class="btn-row"><button class="btn btn-glass" onclick="closeSheet()">Atcelt</button><button class="btn ${st==='Noraidīts'?'btn-danger':'btn-primary'}" id="decGo">${label}</button></div>`, true);
+  const label={'Apstiprināts':L3('Apstiprināt','Утвердить','Approve'),'Noraidīts':L3('Noraidīt','Отклонить','Reject'),'Arhivēts':L3('Arhivēt','В архив','Archive')}[st];
+  const head={'Apstiprināts':L3('Apstiprināt budžetu','Утвердить бюджет','Approve budget'),'Noraidīts':L3('Noraidīt budžetu','Отклонить бюджет','Reject budget'),'Arhivēts':L3('Arhivēt budžetu','Отправить бюджет в архив','Archive budget')}[st];
+  openSheet(`<h3>${head}</h3><p class="lead">${esc(S.d.objekts.nosaukums||'')} · ${eur(S.c.bezPVN)} ${L3('mēnesī bez PVN','в месяц без НДС','per month excl. VAT')}</p>
+    ${fld(L3('Komentārs','Комментарий','Comment')+' '+(st==='Noraidīts'?'<span class="opt">· '+L3('ko labot','что исправить','what to fix')+'</span>':'<span class="opt">· '+OPT()+'</span>'),'<textarea class="textarea" id="decNote"></textarea>')}
+    <div class="btn-row"><button class="btn btn-glass" onclick="closeSheet()">${L3('Atcelt','Отмена','Cancel')}</button><button class="btn ${st==='Noraidīts'?'btn-danger':'btn-primary'}" id="decGo">${label}</button></div>`, true);
   $('decGo').onclick=async()=>{ const n=$('decNote').value, b=$('decGo'); busyBtn(b,true);
-    try{ await api('status',{id:S.id, statuss:st, komentars:n}); ls.del('budzets_b_'+S.id); S.list=S.list.map(b=>b.id===S.id?Object.assign({},b,{statuss:st,komentars:n,atjaunots:''}):b); closeSheet(); toast('Statuss: '+st,'ok'); await openBudget(S.id); }
+    try{ await api('status',{id:S.id, statuss:st, komentars:n}); ls.del('budzets_b_'+S.id); S.list=S.list.map(b=>b.id===S.id?Object.assign({},b,{statuss:st,komentars:n,atjaunots:''}):b); closeSheet(); toast(L3('Statuss: ','Статус: ','Status: ')+stT(st),'ok'); await openBudget(S.id); }
     catch(err){ toast(netMsg(err),'err'); busyBtn(b,false); } };
 }
 function delB(){
-  confirmSheet('Dzēst budžetu?','Budžets pazudīs no saraksta. Versiju vēsture paliks tabulā «Versijas».','Dzēst', async()=>{
-    try{ await api('del',{id:S.id}); ls.del('budzets_b_'+S.id); S.list=S.list.filter(b=>b.id!==S.id); ls.set('budzets_list',JSON.stringify({u:S.user.name,items:S.list})); S.dirty=false; draft.clear(); toast('Dzēsts','ok'); switchView('list',true); }catch(err){ toast(netMsg(err),'err'); } }, true);
+  confirmSheet(L3('Dzēst budžetu?','Удалить бюджет?','Delete the budget?'),L3('Budžets pazudīs no saraksta. Versiju vēsture paliks tabulā «Versijas».','Бюджет исчезнет из списка. История версий останется в таблице «Versijas».','The budget disappears from the list. Version history stays in the “Versijas” table.'),L3('Dzēst','Удалить','Delete'), async()=>{
+    try{ await api('del',{id:S.id}); ls.del('budzets_b_'+S.id); S.list=S.list.filter(b=>b.id!==S.id); ls.set('budzets_list',JSON.stringify({u:S.user.name,items:S.list})); S.dirty=false; draft.clear(); toast(L3('Dzēsts','Удалено','Deleted'),'ok'); switchView('list',true); }catch(err){ toast(netMsg(err),'err'); } }, true);
 }
 async function versions(){
   try{
     const r=await api('versions',{id:S.id}); const v=r.items||[];
-    openSheet(`<h3>Versiju vēsture</h3><p class="lead">${esc(S.id)} · katra saglabāšana un statusa maiņa</p>
-      ${v.map(x=>`<div class="hist"><div class="d">v${x.versija}</div><div class="b"><span class="pill ${PILL[x.statuss]||'wait'}">${esc(x.statuss)}</span> <b>${eur(x.bezPVN!=null?x.bezPVN:x.arPVN)}</b>
+    openSheet(`<h3>${L3('Versiju vēsture','История версий','Version history')}</h3><p class="lead">${esc(S.id)} · ${L3('katra saglabāšana un statusa maiņa','каждое сохранение и смена статуса','every save and status change')}</p>
+      ${v.map(x=>`<div class="hist"><div class="d">v${x.versija}</div><div class="b"><span class="pill ${PILL[x.statuss]||'wait'}">${esc(stT(x.statuss))}</span> <b>${eur(x.bezPVN!=null?x.bezPVN:x.arPVN)}</b>
         <small>${esc(String(x.laiks).replace('T',' ').slice(0,16))} · ${esc(x.lietotajs)}${x.piezime?' · '+esc(x.piezime):''}</small>
-        ${x.irDati?`<button class="link-btn" onclick="closeSheet();openBudget('${esc(S.id)}',${x.versija})">Atvērt v${x.versija}</button>`:''}</div></div>`).join('')||'<p class="lead">Nav ierakstu.</p>'}
-      <div class="gap"></div><button class="btn btn-glass btn-block" onclick="closeSheet()">Aizvērt</button>`);
+        ${x.irDati?`<button class="link-btn" onclick="closeSheet();openBudget('${esc(S.id)}',${x.versija})">${L3('Atvērt','Открыть','Open')} v${x.versija}</button>`:''}</div></div>`).join('')||'<p class="lead">'+L3('Nav ierakstu.','Записей нет.','No records.')+'</p>'}
+      <div class="gap"></div><button class="btn btn-glass btn-block" onclick="closeSheet()">${L3('Aizvērt','Закрыть','Close')}</button>`);
   }catch(err){ toast(netMsg(err),'err'); }
 }
 /* Tāme pret faktu (rēķini klientam) un klienta akcepts caur saiti */
 async function factSheet(){
-  openSheet(`<h3>Tāme pret faktu</h3><div class="skel"></div>`);
+  openSheet(`<h3>${L3('Tāme pret faktu','Смета и факт','Estimate vs actual')}</h3><div class="skel"></div>`);
   let r; try{ r=await api('fact',{id:S.id}); }catch(err){ closeSheet(); return toast(netMsg(err),'err'); }
   const M=r.months||[], ym=(x)=>x.slice(5)+'.'+x.slice(0,4);
   const rows=M.map(x=>`<tr><td>${ym(x.ym)}</td><td>${eur(r.plans)}</td><td>${eur(x.fakts)}</td><td>${x.pct==null?'—':nfmt(x.pct,1)+'%'}</td></tr>`).join('');
   const ak=r.akc;
-  openSheet(`<h3>Tāme pret faktu</h3><p class="lead">${r.client?`Klients: <b>${esc(r.client.name)}</b> (${esc(r.client.how)}). Fakts = izrakstītie rēķini (bez PVN) par visu klientu.`:'Klients nav atrasts — pasūtītāja nosaukumam jāsakrīt ar klientu administrēšanā, vai objektam jābūt piesaistītam klientam.'}</p>
-    ${M.length?`<div class="rwrap"><table class="rtable"><tr><th>Mēnesis</th><th>Plāns</th><th>Fakts</th><th>%</th></tr>${rows}</table></div>`:(r.client?'<p class="hint">Rēķinu vēl nav.</p>':'')}
-    <div class="gap"></div><h3 style="font-size:17px">Klienta akcepts</h3>
-    <p class="lead">${ak&&ak.vards?`✓ Apstiprināja <b>${esc(ak.vards)}</b> · ${esc(String(ak.laiks).replace('T',' ').slice(0,16))} (v${ak.versija})`:ak?'Saite izveidota, klients vēl nav apstiprinājis.':'Izveidojiet saiti un nosūtiet klientam — viņš redzēs tāmi un varēs nospiest «Apstiprinu».'}</p>
-    ${isMaker()||isMgmt()?`<div class="btn-row"><button class="btn btn-primary" id="akGo">${ak?'Kopēt saiti':'Izveidot saiti'}</button>${ak?'<button class="btn btn-glass" id="akNew">Jauna saite</button>':''}</div><input class="input" id="akL" readonly style="margin-top:10px" hidden>`:''}
-    <div class="gap"></div><button class="btn btn-glass btn-block" onclick="closeSheet()">Aizvērt</button>`);
+  openSheet(`<h3>${L3('Tāme pret faktu','Смета и факт','Estimate vs actual')}</h3><p class="lead">${r.client?`${L3('Klients','Клиент','Client')}: <b>${esc(r.client.name)}</b> (${esc(r.client.how)}). ${L3('Fakts = izrakstītie rēķini (bez PVN) par visu klientu.','Факт = выставленные счета (без НДС) по всему клиенту.','Actual = issued invoices (excl. VAT) for the whole client.')}`:L3('Klients nav atrasts — pasūtītāja nosaukumam jāsakrīt ar klientu administrēšanā, vai objektam jābūt piesaistītam klientam.','Клиент не найден — название заказчика должно совпадать с клиентом в администрировании, или объект должен быть привязан к клиенту.','Client not found — the client name must match a client in administration, or the property must be linked to a client.')}</p>
+    ${M.length?`<div class="rwrap"><table class="rtable"><tr><th>${L3('Mēnesis','Месяц','Month')}</th><th>${L3('Plāns','План','Plan')}</th><th>${L3('Fakts','Факт','Actual')}</th><th>%</th></tr>${rows}</table></div>`:(r.client?'<p class="hint">'+L3('Rēķinu vēl nav.','Счетов пока нет.','No invoices yet.')+'</p>':'')}
+    <div class="gap"></div><h3 style="font-size:17px">${L3('Klienta akcepts','Согласие клиента','Client approval')}</h3>
+    <p class="lead">${ak&&ak.vards?`✓ ${L3('Apstiprināja','Утвердил(а)','Approved by')} <b>${esc(ak.vards)}</b> · ${esc(String(ak.laiks).replace('T',' ').slice(0,16))} (v${ak.versija})`:ak?L3('Saite izveidota, klients vēl nav apstiprinājis.','Ссылка создана, клиент ещё не утвердил.','Link created, the client has not approved yet.'):L3('Izveidojiet saiti un nosūtiet klientam — viņš redzēs tāmi un varēs nospiest «Apstiprinu».','Создайте ссылку и отправьте клиенту — он увидит смету и сможет нажать «Apstiprinu».','Create a link and send it to the client — they will see the estimate and can press “Apstiprinu”.')}</p>
+    ${isMaker()||isMgmt()?`<div class="btn-row"><button class="btn btn-primary" id="akGo">${ak?L3('Kopēt saiti','Копировать ссылку','Copy link'):L3('Izveidot saiti','Создать ссылку','Create link')}</button>${ak?'<button class="btn btn-glass" id="akNew">'+L3('Jauna saite','Новая ссылка','New link')+'</button>':''}</div><input class="input" id="akL" readonly style="margin-top:10px" hidden>`:''}
+    <div class="gap"></div><button class="btn btn-glass btn-block" onclick="closeSheet()">${L3('Aizvērt','Закрыть','Close')}</button>`);
   const mk=async(jauna)=>{ const c=calc(S.d), co=Object.assign({},c); delete co.rowCalc;
     try{ const x=await api('acceptLink',{id:S.id,jauna:!!jauna,calc:co,meta:{versija:S.meta.versija,autors:S.meta.autors,statuss:S.meta.statuss}}); $('akL').hidden=false; $('akL').value=x.link; $('akL').select();
-      try{ await navigator.clipboard.writeText(x.link); toast('Saite nokopēta','ok'); }catch(e){ toast('Saite gatava — nokopējiet','ok'); } }catch(err){ toast(netMsg(err),'err'); } };
+      try{ await navigator.clipboard.writeText(x.link); toast(L3('Saite nokopēta','Ссылка скопирована','Link copied'),'ok'); }catch(e){ toast(L3('Saite gatava — nokopējiet','Ссылка готова — скопируйте','Link ready — copy it'),'ok'); } }catch(err){ toast(netMsg(err),'err'); } };
   if($('akGo')) $('akGo').onclick=()=>mk(false);
-  if($('akNew')) $('akNew').onclick=()=>{ if(confirm('Izveidot jaunu saiti? Vecā vairs nestrādās.')) mk(true); };
+  if($('akNew')) $('akNew').onclick=()=>{ if(confirm(L3('Izveidot jaunu saiti? Vecā vairs nestrādās.','Создать новую ссылку? Старая перестанет работать.','Create a new link? The old one will stop working.'))) mk(true); };
 }
 async function exp(kind){
   const c=calc(S.d), co=Object.assign({},c); delete co.rowCalc;
   const meta={id:S.id||'',versija:S.histVer||(S.meta&&S.meta.versija)||'',autors:(S.meta&&S.meta.autors)||S.user.name,statuss:(S.meta&&S.meta.statuss)||'Melnraksts'};
-  toast(kind==='pdf'?'Gatavo PDF…':'Gatavo Excel…');
+  toast(kind==='pdf'?L3('Gatavo PDF…','Готовлю PDF…','Preparing PDF…'):L3('Gatavo Excel…','Готовлю Excel…','Preparing Excel…'));
   try{
     if(kind==='xlsx'){ download({ name:fileBase(S.d,meta)+'.xlsx', mime:XLSX_MIME, b64: await xlsxTame(S.d, co, meta) }); return; }
     download(await pdfFile(co, meta));
@@ -1850,10 +1905,10 @@ async function exp(kind){
 /* ---- PDF un Excel pārlūkā (Cloudflare versija; agrāk veidoja Google). © VAITKEVIX, SIA ---- */
 const XLSX_MIME='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 const libP={};
-function loadLib(url, ok){ if(ok()) return Promise.resolve(); return libP[url]||(libP[url]=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src=url; s.onload=res; s.onerror=()=>{ delete libP[url]; rej(new Error('Neizdevās ielādēt bibliotēku')); }; document.head.appendChild(s); })); }
+function loadLib(url, ok){ if(ok()) return Promise.resolve(); return libP[url]||(libP[url]=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src=url; s.onload=res; s.onerror=()=>{ delete libP[url]; rej(new Error(L3('Neizdevās ielādēt bibliotēku','Не удалось загрузить библиотеку','Could not load the library'))); }; document.head.appendChild(s); })); }
 const loadExcel=()=>loadLib('https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js',()=>!!self.ExcelJS);
 const loadPdf=()=>loadLib('https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js',()=>!!self.html2pdf);
-function fileBase(d,meta){ const o=(d&&d.objekts)||{}; return ('Tāme '+(o.nosaukums||o.adrese||(meta&&meta.id)||'budžets')).replace(/[\\/:*?"<>|]+/g,' ').trim().slice(0,90); }
+function fileBase(d,meta){ const o=(d&&d.objekts)||{}; return (L3('Tāme ','Смета ','Estimate ')+(o.nosaukums||o.adrese||(meta&&meta.id)||L3('budžets','бюджет','budget'))).replace(/[\\/:*?"<>|]+/g,' ').trim().slice(0,90); }
 const bufB64=(buf)=>{ const b=new Uint8Array(buf); let s=''; for(let i=0;i<b.length;i+=0x8000) s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000)); return btoa(s); };
 /** Servera HTML → PDF (base64) pārlūkā; vecais serveris atdod gatavu PDF */
 async function pdfFile(co, meta){
@@ -1890,7 +1945,7 @@ async function htmlPdf(html){
     const st=doc.createElement('style'); st.textContent='html{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}html,body{width:718px!important;max-width:718px!important;margin:0!important;overflow:hidden}*{letter-spacing:0!important;word-spacing:normal!important}';
     doc.head.appendChild(st); await (doc.fonts&&doc.fonts.ready);
     // bibliotēku ielādē pašā tāmes lapā, lai zīmējums paturētu tās stilu
-    await new Promise((res,rej)=>{ const sc=doc.createElement('script'); sc.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js'; sc.onload=res; sc.onerror=()=>rej(new Error('Neizdevās ielādēt PDF bibliotēku')); doc.head.appendChild(sc); });
+    await new Promise((res,rej)=>{ const sc=doc.createElement('script'); sc.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js'; sc.onload=res; sc.onerror=()=>rej(new Error(L3('Neizdevās ielādēt PDF bibliotēku','Не удалось загрузить библиотеку PDF','Could not load the PDF library'))); doc.head.appendChild(sc); });
     const opt=win.JSON.parse(JSON.stringify({ margin:[10,10,12,10], image:{type:'jpeg',quality:0.92}, html2canvas:{scale:2,useCORS:true,windowWidth:718,width:718}, jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}, pagebreak:{mode:[]} }));   // iframe masīvi
     // lapas dala pdfPaginate html2canvas kopijā (tā izkārtojums atšķiras no oriģināla)
     opt.html2canvas.onclone=cd=>{ const root=cd.querySelector('.html2pdf__container')||cd.body; pdfPaginate(cd, root.firstElementChild||root); };
@@ -1906,7 +1961,7 @@ async function xlsxTame(d, c, meta){
   const wb=new ExcelJS.Workbook(); wb.creator='VAITKEVIX, SIA'; wb.company='SELECTUM HOME';
   const fill=a=>({type:'pattern',pattern:'solid',fgColor:{argb:a}}), line={bottom:{style:'thin',color:{argb:LINE}}};
   const subT=[o.nosaukums||o.adrese||'', o.adrese&&o.nosaukums?o.adrese:'', o.pasutitajs||'', lvDate(o.sagatavots)].filter(Boolean).join(' · ');
-  const copy='SELECTUM HOME · vaitkevix.cloud/sh · © '+new Date().getFullYear()+' VAITKEVIX, SIA. Visas tiesības aizsargātas.';
+  const copy='SELECTUM HOME · vaitkevix.cloud/sh · © '+new Date().getFullYear()+' VAITKEVIX, SIA. '+L3('Visas tiesības aizsargātas.','Все права защищены.','All rights reserved.');
   const title=(ws,t,sub,cols)=>{ ws.mergeCells(1,1,1,cols); const a=ws.getCell(1,1); a.value=t; a.font={size:16,bold:true,color:{argb:INK}}; a.alignment={vertical:'middle'};
     for(let i=1;i<=cols;i++) ws.getCell(1,i).fill=fill(ACC); ws.getRow(1).height=34;
     if(sub!=null){ ws.mergeCells(2,1,2,cols); const b=ws.getCell(2,1); b.value=sub; b.font={size:10,color:{argb:INK2}}; } };
@@ -1918,44 +1973,44 @@ async function xlsxTame(d, c, meta){
   const end=(ws)=>{ const r=ws.rowCount+2; ws.getCell(r,1).value=copy; ws.getCell(r,1).font={size:9,color:{argb:MUTE}}; };
   const sheet=(name)=>wb.addWorksheet(name,{views:[{showGridLines:false}],pageSetup:{paperSize:9,fitToPage:true,fitToWidth:1,fitToHeight:0}});
   // Tāme
-  const t=sheet('Tāme'); title(t,'Sanitārās apkopes tāme','Struktūra atbilst MK noteikumu Nr. 408 tāmes pozīcijai «1.1. Dzīvojamās mājas sanitārā apkope».',5);
-  const obj=[['Nosaukums',o.nosaukums||''],['Adrese',o.adrese||''],['Pasūtītājs',o.pasutitajs||''],['Ēkas sērija',(o.serija?SER.name(o.serija):'—')+(o.gads?' · '+o.gads+'. g.':'')+(o.stavi?' · '+o.stavi+' st.':'')],
-    ['Sagatavots',lvDate(o.sagatavots)],['Izpildītājs',o.izpilditajs||''],['Dzīvokļi / dzīvokļu m²',(o.dzivokli||'')+' / '+(o.lietderiga||'')],['Budžeta ID',meta.id||''],['Autors',meta.autors||''],['Statuss',meta.statuss||'']];
+  const t=sheet(L3('Tāme','Смета','Estimate')); title(t,L3('Sanitārās apkopes tāme','Смета санитарного обслуживания','Sanitary maintenance estimate'),L3('Struktūra atbilst MK noteikumu Nr. 408 tāmes pozīcijai «1.1. Dzīvojamās mājas sanitārā apkope».','Структура соответствует позиции сметы правил MK № 408 «1.1. Санитарное обслуживание жилого дома».','Structure follows item “1.1. Sanitary maintenance of a residential building” of Cabinet Regulation No. 408.'),5);
+  const obj=[[L3('Nosaukums','Название','Name'),o.nosaukums||''],[L3('Adrese','Адрес','Address'),o.adrese||''],[L3('Pasūtītājs','Заказчик','Client'),o.pasutitajs||''],[L3('Ēkas sērija','Серия здания','Building series'),(o.serija?serN(o.serija):'—')+(o.gads?' · '+o.gads+L3('. g.',' г.',''):'')+(o.stavi?' · '+o.stavi+L3(' st.',' эт.',' fl.'):'')],
+    [L3('Sagatavots','Подготовлено','Prepared'),lvDate(o.sagatavots)],[L3('Izpildītājs','Исполнитель','Contractor'),o.izpilditajs||''],[L3('Dzīvokļi / dzīvokļu m²','Квартиры / м² квартир','Flats / flats m²'),(o.dzivokli||'')+' / '+(o.lietderiga||'')],[L3('Budžeta ID','ID бюджета','Budget ID'),meta.id||''],[L3('Autors','Автор','Author'),meta.autors||''],[L3('Statuss','Статус','Status'),stT(meta.statuss||'')]];
   obj.forEach((v,i)=>{ t.getCell(4+i,1).value=v[0]; t.getCell(4+i,2).value=v[1]; }); body(t,4,3+obj.length,2); for(let i=0;i<obj.length;i++) t.getCell(4+i,1).font={size:10,color:{argb:MUTE}};
-  [['Cena mēnesī bez PVN',c.bezPVN],['Cena mēnesī ar PVN',c.arPVN],['Uzk. izd. = € / dzīvokļu m² (bez PVN)',c.perM2bez==null?'':c.perM2bez]].forEach((v,i)=>{ const a=t.getCell(4+i,4), b=t.getCell(4+i,5);
+  [[L3('Cena mēnesī bez PVN','Цена в месяц без НДС','Monthly price excl. VAT'),c.bezPVN],[L3('Cena mēnesī ar PVN','Цена в месяц с НДС','Monthly price incl. VAT'),c.arPVN],[L3('Uzk. izd. = € / dzīvokļu m² (bez PVN)','Уборка = € / м² квартир (без НДС)','Cleaning = € / flat m² (excl. VAT)'),c.perM2bez==null?'':c.perM2bez]].forEach((v,i)=>{ const a=t.getCell(4+i,4), b=t.getCell(4+i,5);
     a.value=v[0]; b.value=v[1]; [a,b].forEach(x=>{ x.font={bold:true,size:10,color:{argb:INK}}; x.fill=fill(SOFT); x.border=line; }); });
   t.getCell(4,5).font={bold:true,size:14,color:{argb:INK}}; t.getCell(4,5).fill=fill(ACC); t.getCell(4,4).fill=fill(ACC); t.getCell(4,5).numFmt=EUR; t.getCell(5,5).numFmt=EUR; t.getCell(6,5).numFmt='0.0000 "€"';
-  const R=15; put(t,R,[['Nr.','Pozīcija (MK 408 — 1.1. Sanitārā apkope)','Mēnesī','Gadā','Daļa']]); head(t,R,5,[3,4,5]);
-  const L=(c.lines||[]); L.forEach((l,i)=>t.getRow(R+1+i).values=[l.nr||'',l.name,l.men,l.gada,l.dala==null?'':l.dala]);
+  const R=15; put(t,R,[[L3('Nr.','№','No.'),L3('Pozīcija (MK 408 — 1.1. Sanitārā apkope)','Позиция (MK 408 — 1.1. Санитарное обслуживание)','Item (MK 408 — 1.1. Sanitary maintenance)'),L3('Mēnesī','В месяц','Monthly'),L3('Gadā','В год','Yearly'),L3('Daļa','Доля','Share')]]); head(t,R,5,[3,4,5]);
+  const L=(c.lines||[]); L.forEach((l,i)=>t.getRow(R+1+i).values=[l.nr||'',TR(LINE_T,l.name),l.men,l.gada,l.dala==null?'':l.dala]);
   if(L.length){ body(t,R+1,R+L.length,5); fmt(t,R+1,R+L.length,3,EUR); fmt(t,R+1,R+L.length,4,EUR); fmt(t,R+1,R+L.length,5,'0.0%'); L.forEach((l,i)=>{ t.getCell(R+1+i,1).font={size:10,color:{argb:MUTE}}; if(l.bold) tot(t,R+1+i,5,!!l.total); }); }
   t.getColumn(1).width=16; t.getColumn(2).width=50; t.getColumn(3).width=18; t.getColumn(4).width=32; t.getColumn(5).width=18; end(t);
   // Platības
-  const pl=sheet('Platības'); title(pl,'Platības',subT,3); put(pl,4,[['Zona','Tips','Platība, m²']]); head(pl,4,3,[3]);
-  const TP={iek:'Koplietošanas iekštelpas',cieti:'Teritorija — cietie segumi',gar:'Garāža / pazemes stāvvieta'};
-  const pr=(d.telpas||[]).map(z=>[z.nosaukums, TP[z.tips]||'Teritorija — zālāji / apstādījumi', Number(z.m2)||0]); const A=c.areas||{};
-  pr.push(['Koplietošanas iekštelpas kopā','',A.iek],['Teritorija kopā','',A.ter],['Logi (aprēķins)','',A.logi]); put(pl,5,pr); body(pl,5,4+pr.length,3); fmt(pl,5,4+pr.length,3,'#,##0.0#');
+  const plN=L3('Platības','Площади','Areas'); const pl=sheet(plN); title(pl,plN,subT,3); put(pl,4,[[L3('Zona','Зона','Zone'),L3('Tips','Тип','Type'),L3('Platība, m²','Площадь, м²','Area, m²')]]); head(pl,4,3,[3]);
+  const TP={iek:L3('Koplietošanas iekštelpas','Общие помещения','Common indoor areas'),cieti:L3('Teritorija — cietie segumi','Территория — твёрдые покрытия','Grounds — hard surfaces'),gar:L3('Garāža / pazemes stāvvieta','Гараж / подземный паркинг','Garage / underground parking')};
+  const pr=(d.telpas||[]).map(z=>[z.nosaukums, TP[z.tips]||L3('Teritorija — zālāji / apstādījumi','Территория — газоны / насаждения','Grounds — lawns / planting'), Number(z.m2)||0]); const A=c.areas||{};
+  pr.push([L3('Koplietošanas iekštelpas kopā','Общие помещения, всего','Common indoor areas total'),'',A.iek],[L3('Teritorija kopā','Территория, всего','Grounds total'),'',A.ter],[L3('Logi (aprēķins)','Окна (расчёт)','Windows (calculated)'),'',A.logi]); put(pl,5,pr); body(pl,5,4+pr.length,3); fmt(pl,5,4+pr.length,3,'#,##0.0#');
   for(let i=pr.length-3;i<pr.length;i++) tot(pl,5+i,3); pl.getColumn(1).width=46; pl.getColumn(2).width=34; pl.getColumn(3).width=16; end(pl);
   // Darbi
-  const w=sheet('Darbi'); title(w,'Regulārie darbi',subT,8); put(w,4,[['Darbs','Zona','Izpildītājs','Platība, m²','Reizes mēnesī','Ražība, m² / h','Stundas mēnesī','Izmaksas mēnesī']]); head(w,4,8,[4,5,6,7,8]);
-  const wr=(c.darbi||[]).map(x=>[x.nosaukums,x.zona,x.izp,x.area,x.reizes,x.raziba,x.h,x.cost]); wr.push(['Kopā','','','','','',(c.hA||0)+(c.hS||0),c.darbiCost]); put(w,5,wr); body(w,5,4+wr.length,8);
+  const w=sheet(L3('Darbi','Работы','Jobs')); title(w,L3('Regulārie darbi','Регулярные работы','Regular jobs'),subT,8); put(w,4,[[L3('Darbs','Работа','Job'),L3('Zona','Зона','Zone'),L3('Izpildītājs','Исполнитель','Worker'),L3('Platība, m²','Площадь, м²','Area, m²'),L3('Reizes mēnesī','Раз в месяц','Times per month'),L3('Ražība, m² / h','Выработка, м² / ч','Output, m² / h'),L3('Stundas mēnesī','Часов в месяц','Hours per month'),L3('Izmaksas mēnesī','Расходы в месяц','Monthly cost')]]); head(w,4,8,[4,5,6,7,8]);
+  const wr=(c.darbi||[]).map(x=>[x.nosaukums,TR(IZP_T,x.zona),TR(IZP_T,x.izp),x.area,x.reizes,x.raziba,x.h,x.cost]); wr.push([L3('Kopā','Итого','Total'),'','','','','',(c.hA||0)+(c.hS||0),c.darbiCost]); put(w,5,wr); body(w,5,4+wr.length,8);
   fmt(w,5,4+wr.length,4,'#,##0'); fmt(w,5,4+wr.length,5,'#,##0.00'); fmt(w,5,4+wr.length,6,'#,##0'); fmt(w,5,4+wr.length,7,'#,##0.0'); fmt(w,5,4+wr.length,8,EUR); tot(w,4+wr.length,8,true);
   w.getColumn(1).width=60; [2,3].forEach(i=>w.getColumn(i).width=20); [4,5,6,7,8].forEach(i=>w.getColumn(i).width=15); end(w);
   // Sezonālie darbi
-  const se=sheet('Sezonālie darbi'); title(se,'Sezonālie darbi',subT,6); put(se,4,[['Sezonālais darbs','Platība, m²','Cena reizē (€/m² vai €/gab.)','Reizes gadā','Summa gadā','Mēnesī']]); head(se,4,6,[2,3,4,5,6]);
-  const sr=(c.sezon||[]).map(x=>[x.nosaukums,x.area,x.cena,x.reizes,x.gada,x.men]); sr.push(['Kopā','','','',c.sezonGada,c.sezonMen]); put(se,5,sr); body(se,5,4+sr.length,6);
+  const seN=L3('Sezonālie darbi','Сезонные работы','Seasonal jobs'); const se=sheet(seN); title(se,seN,subT,6); put(se,4,[[L3('Sezonālais darbs','Сезонная работа','Seasonal job'),L3('Platība, m²','Площадь, м²','Area, m²'),L3('Cena reizē (€/m² vai €/gab.)','Цена за раз (€/м² или €/шт.)','Price per time (€/m² or €/pcs)'),L3('Reizes gadā','Раз в год','Times per year'),L3('Summa gadā','Сумма в год','Yearly total'),L3('Mēnesī','В месяц','Monthly')]]); head(se,4,6,[2,3,4,5,6]);
+  const sr=(c.sezon||[]).map(x=>[x.nosaukums,x.area,x.cena,x.reizes,x.gada,x.men]); sr.push([L3('Kopā','Итого','Total'),'','','',c.sezonGada,c.sezonMen]); put(se,5,sr); body(se,5,4+sr.length,6);
   fmt(se,5,4+sr.length,2,'#,##0'); fmt(se,5,4+sr.length,3,'#,##0.000'); fmt(se,5,4+sr.length,4,'#,##0'); fmt(se,5,4+sr.length,5,EUR); fmt(se,5,4+sr.length,6,EUR); tot(se,4+sr.length,6,true);
   se.getColumn(1).width=60; [2,3,4,5,6].forEach(i=>se.getColumn(i).width=17); end(se);
   // Inventārs
-  const inv=sheet('Inventārs'); title(inv,'Inventārs',subT,4); put(inv,4,[['Grupa','Pozīcija','Apraksts','Cena']]); head(inv,4,4,[4]);
-  const ir=[]; [['Iekštelpu uzkopšanai',d.invIek],['Pagalma uzkopšanai',d.invPag]].forEach(g=>(g[1]||[]).filter(x=>x.on).forEach(x=>ir.push([g[0],x.nosaukums,x.apraksts||'',Number(x.cena)||0])));
-  ir.push(['Kopā','','',c.invTotal],['Nolietojums mēnesī (÷ '+P.invMen+' mēn.)','','',c.inv]); put(inv,5,ir); body(inv,5,4+ir.length,4); fmt(inv,5,4+ir.length,4,EUR);
+  const invN=L3('Inventārs','Инвентарь','Equipment'); const inv=sheet(invN); title(inv,invN,subT,4); put(inv,4,[[L3('Grupa','Группа','Group'),L3('Pozīcija','Позиция','Item'),L3('Apraksts','Описание','Description'),L3('Cena','Цена','Price')]]); head(inv,4,4,[4]);
+  const ir=[]; [[L3('Iekštelpu uzkopšanai','Для уборки помещений','For indoor cleaning'),d.invIek],[L3('Pagalma uzkopšanai','Для уборки двора','For yard cleaning'),d.invPag]].forEach(g=>(g[1]||[]).filter(x=>x.on).forEach(x=>ir.push([g[0],x.nosaukums,x.apraksts||'',Number(x.cena)||0])));
+  ir.push([L3('Kopā','Итого','Total'),'','',c.invTotal],[L3('Nolietojums mēnesī (÷ ','Износ в месяц (÷ ','Monthly depreciation (÷ ')+P.invMen+L3(' mēn.)',' мес.)',' mo.)'),'','',c.inv]); put(inv,5,ir); body(inv,5,4+ir.length,4); fmt(inv,5,4+ir.length,4,EUR);
   tot(inv,3+ir.length,4,true); tot(inv,4+ir.length,4,true); inv.getColumn(1).width=28; inv.getColumn(2).width=34; inv.getColumn(3).width=48; inv.getColumn(4).width=16; end(inv);
   // Parametri
-  const pa=sheet('Parametri'); title(pa,'Parametri',subT,2); put(pa,4,[['Parametrs','Vērtība']]); head(pa,4,2,[2]);
-  const prm=[['Apkopējas bruto likme, € / h',P.likmeA],['Sētnieka bruto likme, € / h',P.likmeS],['Minimālā alga, € / mēn.',P.minAlga],['Darba stundas mēnesī',P.stundas],['Atvaļinājuma rezerve',P.atv],['Darba devēja VSAOI',P.vsaoi],
-    ['Pilnā stundas cena — apkopēja',c.fullA],['Pilnā stundas cena — sētnieks',c.fullS],['Neproduktīvais laiks',P.neprod],['Logu daļa no iekštelpām',P.logiDala],['Atkritumu konteineru laukums, m²',P.atkritumi],
-    ['Materiāli — iekštelpas, € / m² mēn.',P.matIek],['Materiāli — teritorija, € / m² mēn.',P.matTer],['Inventāra nolietojums, mēn.',P.invMen],['Transports un sakari, € / mēn.',P.transports],
-    ['Netiešās izmaksas',P.netiesas],['Neparedzētie izdevumi',P.nepar],['Peļņa',P.pelna],['PVN',P.pvn]];
+  const paN=L3('Parametri','Параметры','Settings'); const pa=sheet(paN); title(pa,paN,subT,2); put(pa,4,[[L3('Parametrs','Параметр','Setting'),L3('Vērtība','Значение','Value')]]); head(pa,4,2,[2]);
+  const prm=[[L3('Apkopējas bruto likme, € / h','Ставка брутто уборщицы, € / ч','Cleaner gross rate, € / h'),P.likmeA],[L3('Sētnieka bruto likme, € / h','Ставка брутто дворника, € / ч','Caretaker gross rate, € / h'),P.likmeS],[L3('Minimālā alga, € / mēn.','Минимальная зарплата, € / мес.','Minimum wage, € / mo.'),P.minAlga],[L3('Darba stundas mēnesī','Рабочих часов в месяц','Working hours per month'),P.stundas],[L3('Atvaļinājuma rezerve','Резерв на отпуска','Holiday pay reserve'),P.atv],[L3('Darba devēja VSAOI','Соц. налог работодателя','Employer social tax'),P.vsaoi],
+    [L3('Pilnā stundas cena — apkopēja','Полная цена часа — уборщица','Full hourly cost — cleaner'),c.fullA],[L3('Pilnā stundas cena — sētnieks','Полная цена часа — дворник','Full hourly cost — caretaker'),c.fullS],[L3('Neproduktīvais laiks','Непроизводительное время','Non-productive time'),P.neprod],[L3('Logu daļa no iekštelpām','Доля окон от помещений','Window share of indoor area'),P.logiDala],[L3('Atkritumu konteineru laukums, m²','Площадка контейнеров, м²','Bin area, m²'),P.atkritumi],
+    [L3('Materiāli — iekštelpas, € / m² mēn.','Материалы — помещения, € / м² мес.','Materials — indoors, € / m² mo.'),P.matIek],[L3('Materiāli — teritorija, € / m² mēn.','Материалы — территория, € / м² мес.','Materials — grounds, € / m² mo.'),P.matTer],[L3('Inventāra nolietojums, mēn.','Износ инвентаря, мес.','Equipment depreciation, months'),P.invMen],[L3('Transports un sakari, € / mēn.','Транспорт и связь, € / мес.','Transport and phone, € / mo.'),P.transports],
+    [L3('Netiešās izmaksas','Косвенные расходы','Indirect costs'),P.netiesas],[L3('Neparedzētie izdevumi','Непредвиденные расходы','Contingency'),P.nepar],[L3('Peļņa','Прибыль','Profit'),P.pelna],[L3('PVN','НДС','VAT'),P.pvn]];
   put(pa,5,prm); body(pa,5,4+prm.length,2); [5,6,9,10,16,17,18,19].forEach(i=>pa.getCell(4+i,2).numFmt='0.00%'); pa.getColumn(1).width=44; pa.getColumn(2).width=18; end(pa);
   return bufB64(await wb.xlsx.writeBuffer());
 }
@@ -1963,25 +2018,27 @@ async function xlsxTame(d, c, meta){
 async function xlsxList(list){
   await loadExcel();
   const INK='FF17201C', LINE='FFDFE5E2', ACC='FFE2DDF2', SOFT='FFF3F5F4', EUR='#,##0.00 "€"';
-  const wb=new ExcelJS.Workbook(), ws=wb.addWorksheet('Budžeti',{views:[{state:'frozen',ySplit:4,showGridLines:false}]});
-  const head=['ID','Objekts','Adrese','Pasūtītājs','Izpildītājs','Autors','Statuss','Sagatavots','Sērija','Dzīvokļu m²','Cena mēnesī bez PVN','Cena mēnesī ar PVN','Cena gadā bez PVN','€ / m² mēn. bez PVN','Versija','Atjaunots','Vadības komentārs'];
-  ws.mergeCells(1,1,1,head.length); ws.getCell(1,1).value='Budžetu saraksts'; ws.getCell(1,1).font={size:16,bold:true}; for(let i=1;i<=head.length;i++) ws.getCell(1,i).fill={type:'pattern',pattern:'solid',fgColor:{argb:ACC}}; ws.getRow(1).height=34;
-  ws.getCell(2,1).value=new Date().toLocaleDateString('lv-LV')+' · '+list.length+' budžeti';
+  const wb=new ExcelJS.Workbook(), ws=wb.addWorksheet(L3('Budžeti','Бюджеты','Budgets'),{views:[{state:'frozen',ySplit:4,showGridLines:false}]});
+  const head=LG()==='ru'?['ID','Объект','Адрес','Заказчик','Исполнитель','Автор','Статус','Подготовлено','Серия','М² квартир','Цена в месяц без НДС','Цена в месяц с НДС','Цена в год без НДС','€ / м² мес. без НДС','Версия','Обновлено','Комментарий руководства']
+    :LG()==='en'?['ID','Property','Address','Client','Contractor','Author','Status','Prepared','Series','Flats m²','Monthly price excl. VAT','Monthly price incl. VAT','Yearly price excl. VAT','€ / m² mo. excl. VAT','Version','Updated','Management comment']
+    :['ID','Objekts','Adrese','Pasūtītājs','Izpildītājs','Autors','Statuss','Sagatavots','Sērija','Dzīvokļu m²','Cena mēnesī bez PVN','Cena mēnesī ar PVN','Cena gadā bez PVN','€ / m² mēn. bez PVN','Versija','Atjaunots','Vadības komentārs'];
+  ws.mergeCells(1,1,1,head.length); ws.getCell(1,1).value=L3('Budžetu saraksts','Список бюджетов','Budget list'); ws.getCell(1,1).font={size:16,bold:true}; for(let i=1;i<=head.length;i++) ws.getCell(1,i).fill={type:'pattern',pattern:'solid',fgColor:{argb:ACC}}; ws.getRow(1).height=34;
+  ws.getCell(2,1).value=new Date().toLocaleDateString(LOC())+' · '+L3(list.length+' budžeti','бюджетов: '+list.length,PLN(list.length,[],[],['budget','budgets']));
   ws.getRow(4).values=head; ws.getRow(4).eachCell(c=>{ c.font={bold:true,size:10,color:{argb:'FFFFFFFF'}}; c.fill={type:'pattern',pattern:'solid',fgColor:{argb:INK}}; });
-  list.forEach(m=>ws.addRow([m.id,m.nosaukums,m.adrese,m.pasutitajs,m.izpilditajs,m.autors,m.statuss,m.sagatavots,m.serija?SER.name(m.serija):'—',m.plat||'',m.bezPVN,m.arPVN,Math.round(m.bezPVN*12*100)/100,m.perM2||'',m.versija,String(m.atjaunots||'').replace('T',' '),m.komentars||'']));
+  list.forEach(m=>ws.addRow([m.id,m.nosaukums,m.adrese,m.pasutitajs,m.izpilditajs,m.autors,stT(m.statuss),m.sagatavots,m.serija?serN(m.serija):'—',m.plat||'',m.bezPVN,m.arPVN,Math.round(m.bezPVN*12*100)/100,m.perM2||'',m.versija,String(m.atjaunots||'').replace('T',' '),m.komentars||'']));
   const n=list.length, t=5+n;
   for(let r=5;r<t;r++){ ws.getRow(r).eachCell({includeEmpty:true},c=>{ c.font={size:10}; c.border={bottom:{style:'thin',color:{argb:LINE}}}; }); ws.getCell(r,10).numFmt='#,##0.0#'; [11,12,13].forEach(i=>ws.getCell(r,i).numFmt=EUR); ws.getCell(r,14).numFmt='0.0000 "€"'; }
-  if(n){ ws.getCell(t,10).value='Kopā'; [11,12,13].forEach(i=>{ const col=String.fromCharCode(64+i); ws.getCell(t,i).value={formula:'SUM('+col+'5:'+col+(t-1)+')'}; ws.getCell(t,i).numFmt=EUR; });
+  if(n){ ws.getCell(t,10).value=L3('Kopā','Итого','Total'); [11,12,13].forEach(i=>{ const col=String.fromCharCode(64+i); ws.getCell(t,i).value={formula:'SUM('+col+'5:'+col+(t-1)+')'}; ws.getCell(t,i).numFmt=EUR; });
     for(let i=1;i<=head.length;i++){ const c=ws.getCell(t,i); c.font={bold:true,size:10}; c.fill={type:'pattern',pattern:'solid',fgColor:{argb:ACC}}; } ws.autoFilter={from:{row:4,column:1},to:{row:4+n,column:head.length}}; }
   head.forEach((h,i)=>ws.getColumn(i+1).width=Math.max(12,Math.min(40,h.length+4))); ws.getColumn(2).width=30; ws.getColumn(3).width=34;
-  ws.getCell(t+2,1).value='SELECTUM HOME · vaitkevix.cloud/sh · © '+new Date().getFullYear()+' VAITKEVIX, SIA. Visas tiesības aizsargātas.';
+  ws.getCell(t+2,1).value='SELECTUM HOME · vaitkevix.cloud/sh · © '+new Date().getFullYear()+' VAITKEVIX, SIA. '+L3('Visas tiesības aizsargātas.','Все права защищены.','All rights reserved.');
   return bufB64(await wb.xlsx.writeBuffer());
 }
 function download(f){
   const bin=atob(f.b64), u8=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
   const url=URL.createObjectURL(new Blob([u8],{type:f.mime}));
   const a=document.createElement('a'); a.href=url; a.download=f.name; document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),30000); toast('Lejupielādēts: '+f.name,'ok');
+  setTimeout(()=>URL.revokeObjectURL(url),30000); toast(L3('Lejupielādēts: ','Скачано: ','Downloaded: ')+f.name,'ok');
 }
 addEventListener('beforeunload', e=>{ if(S.dirty){ e.preventDefault(); e.returnValue=''; } });
 
@@ -1994,12 +2051,12 @@ async function fastStart(pin){
   S.pin=pin; S.user=u; try{ S.settings=JSON.parse(ls.get('budzets_set')||'{}'); }catch(e){ S.settings={}; } startApp();
   try{ const r=await api('login'); S.user=r.user; S.settings=r.settings||{}; setObjList(r.objekti, r.objektiKad); ls.set('budzets_user',JSON.stringify(r.user)); ls.set('budzets_set',JSON.stringify(S.settings));
     if(r.user.role!==u.role||r.user.name!==u.name){ $('brandSub').textContent=S.user.name+' · '+roleLabel(S.user.role); } }
-  catch(err){ if(/PIN/i.test(err.message)){ toast('PIN vairs nav derīgs — ienāciet vēlreiz','err'); logout(); } }
+  catch(err){ if(/PIN/i.test(err.message)){ toast(L3('PIN vairs nav derīgs — ienāciet vēlreiz','PIN больше не действует — войдите снова','PIN is no longer valid — sign in again'),'err'); logout(); } }
 }
 (function boot(){
   const m=location.hash.match(/^#kadastrs=([A-Za-z0-9_-]+)/);
   if(m){ try{ S.pendingKad=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/'))))); }catch(e){} history.replaceState(null,'',location.pathname+location.search); }
-  const p=ls.get('budzets_pin'); if(p) fastStart(p); else { showLogin(); if(S.pendingKad) $('loginErr').textContent='Ienāciet — kadastra dati tiks ielikti jaunā budžetā.'; }
+  const p=ls.get('budzets_pin'); if(p) fastStart(p); else { showLogin(); if(S.pendingKad) $('loginErr').textContent=L3('Ienāciet — kadastra dati tiks ielikti jaunā budžetā.','Войдите — данные кадастра попадут в новый бюджет.','Sign in — the cadastre data will go into a new budget.'); }
 })();
 
 </script>
@@ -2007,28 +2064,49 @@ async function fastStart(pin){
 window.SHX = { app: 'budz', external: true, a2hs: true,
   getUser: function () { return S.user ? { name: S.user.name, kind: S.user.role === 'admin' ? 'admin' : S.user.role === 'vadība' ? 'vadiba' : 'gatavotajs' } : null; },
   homeTab: function () { return 'list'; },
-  switchTab: function (t) { if (S.view !== t && t !== 'new') switchView(t); },
-  tours: {
+  switchTab: function (t) { if (S.view !== t && t !== 'new') switchView(t); }
+};
+/* pamācības soļi pašreizējā valodā (pārbūvē, kad valoda mainās) */
+function buildTours() {
+  const menu = { sel: '#helpBtn', title: L3('Izvēlne', 'Меню', 'Menu'), text: L3('Profils, pamācība, pievienošana sākuma ekrānam un iziešana.', 'Профиль, инструкция, добавление на главный экран и выход.', 'Profile, guide, add to home screen and sign out.') };
+  SHX.tours = {
     gatavotajs: [
-      { title: 'Sveiki!', text: 'Īsa pamācība par SH | Budžets. Aizņems pusminūti.' },
-      { sel: '#listSearch', tab: 'list', title: 'Budžeti', text: 'Visi jūsu budžeti. Meklējiet pēc objekta, adreses vai pasūtītāja un uzspiediet, lai atvērtu.' },
-      { sel: '#listFilter', tab: 'list', title: 'Filtrs', text: 'Atlasiet pēc statusa — melnraksts, iesniegts, apstiprināts.' },
-      { sel: '[data-tab="new"]', title: 'Jauns budžets', text: 'Izveidojiet jaunu tāmi. Kadastra datus var ielīmēt — AI aizpildīs formu pats.' },
-      { sel: '#refreshBtn', title: 'Atjaunot', text: 'Ielādē jaunāko sarakstu.' },
-      { sel: '#helpBtn', title: 'Izvēlne', text: 'Profils, pamācība, pievienošana sākuma ekrānam un iziešana.' },
-      { title: 'Viss gatavs!', text: 'Katru budžetu var lejupielādēt PDF vai Excel failā. Veiksmīgu darbu!' }
+      { title: L3('Sveiki!', 'Здравствуйте!', 'Hello!'), text: L3('Īsa pamācība par SH | Budžets. Aizņems pusminūti.', 'Короткая инструкция по SH | Бюджет. Займёт полминуты.', 'A short guide to SH | Budget. Takes half a minute.') },
+      { sel: '#listSearch', tab: 'list', title: L3('Budžeti', 'Бюджеты', 'Budgets'), text: L3('Visi jūsu budžeti. Meklējiet pēc objekta, adreses vai pasūtītāja un uzspiediet, lai atvērtu.', 'Все ваши бюджеты. Ищите по объекту, адресу или заказчику и нажмите, чтобы открыть.', 'All your budgets. Search by property, address or client and tap to open.') },
+      { sel: '#listFilter', tab: 'list', title: L3('Filtrs', 'Фильтр', 'Filter'), text: L3('Atlasiet pēc statusa — melnraksts, iesniegts, apstiprināts.', 'Отберите по статусу — черновик, подан, утверждён.', 'Filter by status — draft, submitted, approved.') },
+      { sel: '[data-tab="new"]', title: L3('Jauns budžets', 'Новый бюджет', 'New budget'), text: L3('Izveidojiet jaunu tāmi. Kadastra datus var ielīmēt — AI aizpildīs formu pats.', 'Создайте новую смету. Данные кадастра можно вставить — AI заполнит форму сам.', 'Create a new estimate. You can paste cadastre data — AI fills in the form.') },
+      { sel: '#refreshBtn', title: L3('Atjaunot', 'Обновить', 'Refresh'), text: L3('Ielādē jaunāko sarakstu.', 'Загружает свежий список.', 'Loads the latest list.') },
+      menu,
+      { title: L3('Viss gatavs!', 'Всё готово!', 'All set!'), text: L3('Katru budžetu var lejupielādēt PDF vai Excel failā. Veiksmīgu darbu!', 'Каждый бюджет можно скачать в PDF или Excel. Удачной работы!', 'Every budget can be downloaded as PDF or Excel. Have a good day at work!') }
     ],
     vadiba: [
-      { title: 'Sveiki!', text: 'Īsa pamācība vadībai. Aizņems pusminūti.' },
-      { sel: '#listSearch', tab: 'list', title: 'Budžeti', text: 'Visi budžeti. Atveriet, lai redzētu versijas, apstiprinātu vai noraidītu ar komentāru.' },
-      { sel: '#listFilter', tab: 'list', title: 'Filtrs', text: 'Atlasiet pēc statusa, piemēram, tikai iesniegtos.' },
-      { sel: '[data-tab="stats"]', tab: 'stats', title: 'Pārskats', text: 'Visi budžeti vienuviet un eksports uz Excel.' },
-      { sel: '#helpBtn', title: 'Izvēlne', text: 'Profils, pamācība, pievienošana sākuma ekrānam un iziešana.' },
-      { title: 'Viss gatavs!', text: 'Veiksmīgu darbu!' }
+      { title: L3('Sveiki!', 'Здравствуйте!', 'Hello!'), text: L3('Īsa pamācība vadībai. Aizņems pusminūti.', 'Короткая инструкция для руководства. Займёт полминуты.', 'A short guide for management. Takes half a minute.') },
+      { sel: '#listSearch', tab: 'list', title: L3('Budžeti', 'Бюджеты', 'Budgets'), text: L3('Visi budžeti. Atveriet, lai redzētu versijas, apstiprinātu vai noraidītu ar komentāru.', 'Все бюджеты. Откройте, чтобы увидеть версии, утвердить или отклонить с комментарием.', 'All budgets. Open one to see versions, approve or reject with a comment.') },
+      { sel: '#listFilter', tab: 'list', title: L3('Filtrs', 'Фильтр', 'Filter'), text: L3('Atlasiet pēc statusa, piemēram, tikai iesniegtos.', 'Отберите по статусу, например, только поданные.', 'Filter by status, for example only submitted.') },
+      { sel: '[data-tab="stats"]', tab: 'stats', title: L3('Pārskats', 'Обзор', 'Overview'), text: L3('Visi budžeti vienuviet un eksports uz Excel.', 'Все бюджеты в одном месте и выгрузка в Excel.', 'All budgets in one place and export to Excel.') },
+      menu,
+      { title: L3('Viss gatavs!', 'Всё готово!', 'All set!'), text: L3('Veiksmīgu darbu!', 'Удачной работы!', 'Have a good day at work!') }
     ]
-  }
-};
-SHX.tours.admin = SHX.tours.gatavotajs.slice(0, 4).concat([SHX.tours.vadiba[3]], SHX.tours.gatavotajs.slice(4));
+  };
+  SHX.tours.admin = SHX.tours.gatavotajs.slice(0, 4).concat([SHX.tours.vadiba[3]], SHX.tours.gatavotajs.slice(4));
+}
+buildTours();
+/* valodas maiņa bez pārlādes */
+function relang() {
+  if (window.SHI) SHI.apply();
+  setTitles();
+  buildTours();
+  if (!S.user) { $('brandSub').textContent = L3('Uzkopšanas tāmes · budžeti', 'Сметы на уборку · бюджеты', 'Cleaning estimates · budgets'); return; }
+  closeSheet();
+  $('brandSub').textContent = S.user.name + ' · ' + roleLabel(S.user.role);
+  drawTabs();
+  document.querySelectorAll('#tabs .tab').forEach(t => t.classList.toggle('active', S.view === 'edit' ? (t.dataset.tab === 'new' && !S.id) : t.dataset.tab === S.view));
+  if (S.view === 'edit') renderEditor();
+  else { drawHero(); drawCounts(); if (S.view === 'list') drawList(); else if (S.view === 'stats') drawStats(); }
+  if (!$('tabs').hidden) placeTabs();
+}
+function setTitles() { [['helpBtn', L3('Palīdzība un profils', 'Помощь и профиль', 'Help and profile')], ['themeBtn', L3('Gaišais / tumšais režīms', 'Светлая / тёмная тема', 'Light / dark mode')], ['refreshBtn', L3('Atjaunot', 'Обновить', 'Refresh')]].forEach(([id, t]) => { const e = $(id); if (e) e.title = t; }); }
+if (window.SHI) { SHI.on(relang); if (LG() !== 'lv') setTitles(); }
 </script>
 <script src="sh-addon.js?v=3"></script>
 <script src="https://vaitkevix.cloud/sh/api/apv.js" defer></script><!-- apvienotie objekti → «Apvienots» (no Mājas lietas) -->
