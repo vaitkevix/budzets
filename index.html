@@ -15,7 +15,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="SH | Budžets">
 <meta name="author" content="VAITKEVIX, SIA">
-<meta name="copyright" content="© VAITKEVIX, SIA">
+<meta name="copyright" content="© VAITKEVIX">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0f6b5c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -856,7 +856,7 @@
 
     <section id="v-edit" class="view"><div id="editBody"></div></section>
   </section>
-  <footer class="copy" data-i18n="bz.copy">© 2026 VAITKEVIX, SIA. Visas tiesības aizsargātas.</footer>
+  <footer class="copy" data-i18n="bz.copy">© 2026 VAITKEVIX. Visas tiesības aizsargātas.</footer>
 </main>
 
 <div class="pricebar" id="pricebar" hidden><div class="pv"><small><span data-i18n="bz.pbm">Mēnesī bez PVN</span><span id="pbM2"></span></small><b id="pbPrice">€0,00</b></div><div class="btn-row" id="pbActs" style="flex:none;gap:6px"></div></div>
@@ -909,13 +909,13 @@ const EG = () => L3('piem.', 'напр.', 'e.g.');
 if (window.SHI) SHI.add({
   lv: { 'bz.backList':'Atpakaļ uz sarakstu', 'bz.help':'Palīdzība un profils', 'bz.theme':'Mainīt tēmu', 'bz.refresh':'Atjaunot', 'bz.login':'Ienākt', 'bz.enterPin':'Ievadiet savu PIN kodu', 'bz.loading':'Lādē…',
     'bz.budgets':'Budžeti', 'bz.listHint':'Uzspiediet uz budžeta, lai to atvērtu.', 'bz.searchPh':'Meklēt objektu, adresi, pasūtītāju…', 'bz.overview':'Pārskats', 'bz.ovHint':'Visi budžeti vienuviet (bez arhivētajiem).',
-    'bz.copy':'© 2026 VAITKEVIX, SIA. Visas tiesības aizsargātas.', 'bz.pbm':'Mēnesī bez PVN' },
+    'bz.copy':'© 2026 VAITKEVIX. Visas tiesības aizsargātas.', 'bz.pbm':'Mēnesī bez PVN' },
   ru: { 'bz.backList':'Назад к списку', 'bz.help':'Помощь и профиль', 'bz.theme':'Сменить тему', 'bz.refresh':'Обновить', 'bz.login':'Войти', 'bz.enterPin':'Введите свой PIN-код', 'bz.loading':'Загрузка…',
     'bz.budgets':'Бюджеты', 'bz.listHint':'Нажмите на бюджет, чтобы открыть его.', 'bz.searchPh':'Искать объект, адрес, заказчика…', 'bz.overview':'Обзор', 'bz.ovHint':'Все бюджеты в одном месте (без архивных).',
-    'bz.copy':'© 2026 VAITKEVIX, SIA. Все права защищены.', 'bz.pbm':'В месяц без НДС' },
+    'bz.copy':'© 2026 VAITKEVIX. Все права защищены.', 'bz.pbm':'В месяц без НДС' },
   en: { 'bz.backList':'Back to list', 'bz.help':'Help and profile', 'bz.theme':'Change theme', 'bz.refresh':'Refresh', 'bz.login':'Sign in', 'bz.enterPin':'Enter your PIN code', 'bz.loading':'Loading…',
     'bz.budgets':'Budgets', 'bz.listHint':'Tap a budget to open it.', 'bz.searchPh':'Search property, address, client…', 'bz.overview':'Overview', 'bz.ovHint':'All budgets in one place (without archived).',
-    'bz.copy':'© 2026 VAITKEVIX, SIA. All rights reserved.', 'bz.pbm':'Monthly excl. VAT' }
+    'bz.copy':'© 2026 VAITKEVIX. All rights reserved.', 'bz.pbm':'Monthly excl. VAT' }
 });
 const WD = ['svētdiena','pirmdiena','otrdiena','trešdiena','ceturtdiena','piektdiena','sestdiena'];
 const MON = ['janvāris','februāris','marts','aprīlis','maijs','jūnijs','jūlijs','augusts','septembris','oktobris','novembris','decembris'];
@@ -1070,7 +1070,7 @@ $('helpBtn').onclick = () => {
       <button onclick="closeSheet();setTimeout(()=>SHXR.a2hs(),250)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 8v6M9 11h6"/></svg> ${L3('Pievienot sākuma ekrānam','Добавить на главный экран','Add to home screen')}</button>
       <button class="red" onclick="logout()">${IC.logout} ${L3('Iziet','Выйти','Sign out')}</button></div>
     <div class="gap"></div><button class="btn btn-glass btn-block" onclick="closeSheet()">${L3('Aizvērt','Закрыть','Close')}</button>
-    <div class="copy">© 2026 VAITKEVIX, SIA. ${L3('Visas tiesības aizsargātas.','Все права защищены.','All rights reserved.')}</div>`, true);
+    <div class="copy">© 2026 VAITKEVIX. ${L3('Visas tiesības aizsargātas.','Все права защищены.','All rights reserved.')}</div>`, true);
 };
 function confirmSheet(title, text, okLabel, onOk, danger){
   openSheet(`<h3>${esc(title)}</h3><p class="lead">${esc(text)}</p><div class="btn-row"><button class="btn btn-glass" onclick="closeSheet()">${L3('Atcelt','Отмена','Cancel')}</button><button class="btn ${danger?'btn-danger':'btn-primary'}" id="cfOk">${esc(okLabel)}</button></div>`, true);
@@ -1961,7 +1961,7 @@ async function xlsxTame(d, c, meta){
   const wb=new ExcelJS.Workbook(); wb.creator='VAITKEVIX, SIA'; wb.company='SELECTUM HOME';
   const fill=a=>({type:'pattern',pattern:'solid',fgColor:{argb:a}}), line={bottom:{style:'thin',color:{argb:LINE}}};
   const subT=[o.nosaukums||o.adrese||'', o.adrese&&o.nosaukums?o.adrese:'', o.pasutitajs||'', lvDate(o.sagatavots)].filter(Boolean).join(' · ');
-  const copy='SELECTUM HOME · vaitkevix.cloud/sh · © '+new Date().getFullYear()+' VAITKEVIX, SIA. '+L3('Visas tiesības aizsargātas.','Все права защищены.','All rights reserved.');
+  const copy='SELECTUM HOME · vaitkevix.cloud/sh · © '+new Date().getFullYear()+' VAITKEVIX. '+L3('Visas tiesības aizsargātas.','Все права защищены.','All rights reserved.');
   const title=(ws,t,sub,cols)=>{ ws.mergeCells(1,1,1,cols); const a=ws.getCell(1,1); a.value=t; a.font={size:16,bold:true,color:{argb:INK}}; a.alignment={vertical:'middle'};
     for(let i=1;i<=cols;i++) ws.getCell(1,i).fill=fill(ACC); ws.getRow(1).height=34;
     if(sub!=null){ ws.mergeCells(2,1,2,cols); const b=ws.getCell(2,1); b.value=sub; b.font={size:10,color:{argb:INK2}}; } };
@@ -2031,7 +2031,7 @@ async function xlsxList(list){
   if(n){ ws.getCell(t,10).value=L3('Kopā','Итого','Total'); [11,12,13].forEach(i=>{ const col=String.fromCharCode(64+i); ws.getCell(t,i).value={formula:'SUM('+col+'5:'+col+(t-1)+')'}; ws.getCell(t,i).numFmt=EUR; });
     for(let i=1;i<=head.length;i++){ const c=ws.getCell(t,i); c.font={bold:true,size:10}; c.fill={type:'pattern',pattern:'solid',fgColor:{argb:ACC}}; } ws.autoFilter={from:{row:4,column:1},to:{row:4+n,column:head.length}}; }
   head.forEach((h,i)=>ws.getColumn(i+1).width=Math.max(12,Math.min(40,h.length+4))); ws.getColumn(2).width=30; ws.getColumn(3).width=34;
-  ws.getCell(t+2,1).value='SELECTUM HOME · vaitkevix.cloud/sh · © '+new Date().getFullYear()+' VAITKEVIX, SIA. '+L3('Visas tiesības aizsargātas.','Все права защищены.','All rights reserved.');
+  ws.getCell(t+2,1).value='SELECTUM HOME · vaitkevix.cloud/sh · © '+new Date().getFullYear()+' VAITKEVIX. '+L3('Visas tiesības aizsargātas.','Все права защищены.','All rights reserved.');
   return bufB64(await wb.xlsx.writeBuffer());
 }
 function download(f){
@@ -2108,7 +2108,7 @@ function relang() {
 function setTitles() { [['helpBtn', L3('Palīdzība un profils', 'Помощь и профиль', 'Help and profile')], ['themeBtn', L3('Gaišais / tumšais režīms', 'Светлая / тёмная тема', 'Light / dark mode')], ['refreshBtn', L3('Atjaunot', 'Обновить', 'Refresh')]].forEach(([id, t]) => { const e = $(id); if (e) e.title = t; }); }
 if (window.SHI) { SHI.on(relang); if (LG() !== 'lv') setTitles(); }
 </script>
-<script src="sh-addon.js?v=3"></script>
+<script src="sh-addon.js?v=4"></script>
 <script src="https://vaitkevix.cloud/sh/api/apv.js" defer></script><!-- apvienotie objekti → «Apvienots» (no Mājas lietas) -->
 </body>
 </html>
