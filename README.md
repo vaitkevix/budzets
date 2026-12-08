@@ -6,4 +6,4 @@ Sanitārās apkopes tāmes (MK 408, poz. 1.1.) — gatavotāju un vadības profi
 - `config.js` — Apps Script API saite (/exec)
 - `apps-script/Code.gs` — API un dati (Google Sheet «Budžets»); AI: Script properties → `ANTHROPIC_API_KEY`
 
-© VAITKEVIX, SIA
+© VAITKEVIX

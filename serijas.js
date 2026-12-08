@@ -1,4 +1,4 @@
-/* SH | Budžets — ēku sērijas un to vektora attēli (SVG). © VAITKEVIX, SIA.
+/* SH | Budžets — ēku sērijas un to vektora attēli (SVG). © VAITKEVIX.
    Attēli ir vienkāršotas fasāžu ilustrācijas (stāvi, materiāls, balkoni / lodžijas, jumts). */
 (function (root) {
   // f — stāvi, w — sekcijas, c — fasāde, m — materiāls, win — logi, b — balkoni, r — jumts, a — akcents

@@ -1,4 +1,4 @@
-/* SH | Budžets — kadastrs.lv nolasītājs (grāmatzīme «SH Kadastrs»). © VAITKEVIX, SIA.
+/* SH | Budžets — kadastrs.lv nolasītājs (grāmatzīme «SH Kadastrs»). © VAITKEVIX.
    Darbojas tikai kadastrs.lv lapā ar lietotāja paša pieslēgšanos (Smart-ID).
    Nolasa būvi (vai vairākas būves uz zemes vienības), zemes vienību un koplietošanas telpu grupas ar telpām,
    un atver SH | Budžets ar šiem datiem (jauns budžets vai pievienot esošam). */
@@ -40,7 +40,7 @@
     '.foot{display:block;padding:10px 6px 2px;text-align:center;font-size:11px;color:var(--ink3)}' +
     '</style><div class="w"><div class="hero"><span class="kick">SH | Kadastrs</span><span class="h">Kadastrs → SH</span>' +
     '<button class="x" id="shk_x" title="Aizvērt" aria-label="Aizvērt">×</button><span class="bar"><i id="shk_p"></i></span></div>' +
-    '<div class="card" id="shk_s">Sāku…</div><span class="foot">© ' + new Date().getFullYear() + ' VAITKEVIX, SIA</span></div>';
+    '<div class="card" id="shk_s">Sāku…</div><span class="foot">© ' + new Date().getFullYear() + ' VAITKEVIX</span></div>';
   document.body.appendChild(host);
   const box = root;
   const $s = () => box.querySelector('#shk_s');
