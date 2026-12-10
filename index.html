@@ -1261,7 +1261,14 @@ function drawPricebar(c){
     else b=[SAVE().replace('u-btn line','u-btn')];
   }
   else if(canReview()) b=[B('green',B_IC.ok,L3('Izskatīt','Рассмотреть','Review'),"setSec('review')")];
+  if(m.statuss==='Apstiprināts' && isMgmt() && S.id && !S.histVer && !S.dirty) b.unshift(B('green',B_IC.ok,'Pievienot Mājas lietā','mlAdd()','mlBtn'));
   $('pbActs').innerHTML=b.join(''); $('pbActs').hidden=!b.length;
+}
+async function mlAdd(){
+  const b=$('mlBtn'); if(b) busyBtn(b,true);
+  try{ const r=await api('mlAdd',{id:S.id}); toast(r.exists?'Šis objekts jau ir Mājas lietā':'Pievienots Mājas lietai: '+r.adrese,'ok'); }
+  catch(e){ toast(e.message,'err'); }
+  if(b) busyBtn(b,false);
 }
 async function decideNow(st){
   const n=($('revNote')||{}).value||'', b=$(st==='Apstiprināts'?'revOk':'revNo'); busyBtn(b,true);
