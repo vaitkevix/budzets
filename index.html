@@ -952,6 +952,7 @@ function blankBudget(){
 
 /* ================== Aprēķins (atbilst Numbers tāmei) ================== */
 function calc(d){
+  if(d.metode==='m2') return calcM2(d);
   const P=d.param;
   const iek=r2(d.telpas.filter(z=>z.tips==='iek').reduce((s,z)=>s+pnum(z.m2),0));
   const cieti=r2(d.telpas.filter(z=>z.tips==='cieti').reduce((s,z)=>s+pnum(z.m2),0));
@@ -1026,6 +1027,43 @@ function calc(d){
 
 
 /* ================== Redaktors ================== */
+/* €/m² metode — tieši kā vecajā Google tāmē: personāls = m² × €/m² (bruto) + VSAOI, ×13 (13. alga), + neparedzētie, + inventārs/36 mēn., + administrācija; papildu darbi = m² × € × reizes + administrācija */
+function persDefault(){ return [{id:uid(),on:true,nosaukums:'Apkopēja',zona:'Iekštelpas',src:'iek',m2:0,cena:0.5},{id:uid(),on:true,nosaukums:'Sētnieks',zona:'Pagalms',src:'ter',m2:0,cena:0.1}]; }
+function calcM2(d){
+  const P=d.param, sum=(t)=>r2(d.telpas.filter(z=>z.tips===t).reduce((s,z)=>s+pnum(z.m2),0));
+  const iek=sum('iek'), cieti=sum('cieti'), zale=sum('zale'), ter=r2(cieti+zale), gar=r2(sum('gar')+pnum(P.stavvieta)), logi=r2(iek*pnum(P.logiDala));
+  const areas={iek,cieti,zale,ter,logi,gar,atkr:pnum(P.atkritumi),stav:gar};
+  const area = row => { if(!row.src) return pnum(row.m2); if(row.src.indexOf('z:')===0){ const z=d.telpas.find(t=>'z:'+t.id===row.src); return z?pnum(z.m2):0; } return areas[row.src]||0; };
+  const soc=pnum(P.vsaoi), nep=pnum(P.nepar), adm=pnum(P.netiesas), invMen=pnum(P.invMen);
+  const invIekT=r2(d.invIek.filter(x=>x.on).reduce((s,x)=>s+pnum(x.cena),0)), invPagT=r2(d.invPag.filter(x=>x.on).reduce((s,x)=>s+pnum(x.cena),0)), invTotal=r2(invIekT+invPagT);
+  const P2=(d.pers||[]), on=P2.filter(x=>x.on).length, invRow = on&&invMen>0 ? invTotal/invMen*12/on : 0;
+  const rowCalc={}, pers=[]; let T={br:0,so:0,g13:0,ne:0,iv:0,ad:0,gada:0};
+  P2.forEach(x=>{ const a=area(x), br=a*pnum(x.cena), so=br*soc, g13=13*(br+so), ne=g13*nep, iv=x.on?invRow:0, ad=(g13+ne+iv)*adm, gada=g13+ne+iv+ad;
+    rowCalc[x.id]={area:a,bruto:br,soc:so,g13,nep:ne,inv:iv,adm:ad,gada,men:gada/12,cost:gada/12};
+    if(!x.on) return; T.br+=br; T.so+=so; T.g13+=g13; T.ne+=ne; T.iv+=iv; T.ad+=ad; T.gada+=gada;
+    pers.push({nosaukums:x.nosaukums,zona:x.zona||'',area:a,cena:pnum(x.cena),bruto:r2(br),soc:r2(so),g13:r2(g13),nep:r2(ne),inv:r2(iv),adm:r2(ad),men:r2(gada/12),gada:r2(gada)}); });
+  let sG=0, sA=0; const sezon=[];
+  d.sezon.forEach(x=>{ const a=area(x), gada=a*pnum(x.cena)*pnum(x.reizes), am=gada/12, ad=am*adm, men=am+ad;
+    rowCalc[x.id]={area:a,gada:r2(gada),amort:am,adm:ad,men};
+    if(!x.on) return; sG+=gada; sA+=ad*12;
+    sezon.push({nosaukums:x.nosaukums,area:a,cena:pnum(x.cena),reizes:pnum(x.reizes),gada:r2(gada),amort:r2(am),adm:r2(ad),men:r2(men)}); });
+  const sezonGada=r2(sG), sezonMen=r2((sG+sA)/12);
+  const tiesasU=(T.br+T.so)+(T.g13/12-(T.br+T.so))+T.ne/12+T.iv/12+sG/12, netU=T.ad/12+sA/12;
+  const tiesas=r2(tiesasU), netiesas=r2(netU), pasizm=r2(tiesasU+netU), pelna=r2(pasizm*pnum(P.pelna)), bezPVN=r2(pasizm+pelna), pvn=r2(bezPVN*pnum(P.pvn)), arPVN=r2(bezPVN+pvn);
+  const L=(nr,name,men,o)=>Object.assign({nr,name,men:r2(men),gada:r2(men*12),dala: bezPVN? men/bezPVN : 0},o||{});
+  const lines=[ L('1.1.','Darba alga (bruto)',T.br), L('1.2.','Darba devēja VSAOI',T.so), L('1.3.','13. alga (ar VSAOI)',T.g13/12-(T.br+T.so)),
+    L('1.4.','Neparedzētie izdevumi ('+pct(nep,0)+')',T.ne/12), L('1.5.','Inventāra nolietojums ('+invMen+' mēn.)',T.iv/12), L('1.6.','Papildu darbi',sG/12),
+    L('','Tiešās izmaksas kopā',tiesasU,{bold:true}), L('2.','Administrācija ('+pct(adm,0)+')',netU), L('','Pašizmaksa',pasizm,{bold:true}) ];
+  let n=3; if(pelna) lines.push(L((n++)+'.','Peļņa',pelna));
+  lines.push(L('','Cena bez PVN',bezPVN,{bold:true}));
+  lines.push(Object.assign(L((n++)+'.','PVN',pvn),{dala:pnum(P.pvn)}));
+  lines.push(Object.assign(L('','CENA AR PVN',arPVN,{bold:true,total:true}),{dala:null}));
+  const pl=pnum(d.objekts.lietderiga), perM2=pl>0? arPVN/pl : null, perM2bez=pl>0? bezPVN/pl : null;
+  return {m2:true,pl,perM2,perM2bez,areas,fullA:0,fullS:0,hA:0,hS:0,algaA:r2(T.br),algaS:0,darbi:[],darbiCost:0,pers,persMen:r2(T.gada/12),sezon,sezonGada,sezonMen,invTotal,invIekT,invPagT,inv:invMen>0?r2(invTotal/invMen):0,
+    materiali:0,tiesas,netiesas,nepar:r2(T.ne/12),pasizm,pelna,bezPVN,pvn,arPVN,minH:0,minOkA:true,minOkS:true,minOk:true,lines,rowCalc};
+}
+function setMetode(v){ S.d.metode=v==='m2'?'m2':''; if(S.d.metode==='m2' && !(S.d.pers||[]).length) S.d.pers=persDefault(); S.dirty=true; draft.save(); renderEditor(); }
+
 function newBudget(){
   if(S.view==='edit' && S.dirty) return confirmSheet('Nesaglabātas izmaiņas','Sākt jaunu budžetu bez saglabāšanas?','Sākt jaunu',()=>{ S.dirty=false; S.view=''; newBudget(); },true);
   S.id=null; S.meta={statuss:'Melnraksts',autors:S.user.name,versija:0}; S.d=blankBudget(); S.ro=false; S.sec='objekts'; S.dirty=false; S.histVer=null; S.aiUndo=null;
@@ -1055,7 +1093,7 @@ function showBudget(id, r, versija){
     openEditor();
   }
 }
-function migrate(d){ const b=blankBudget(); d=d||{}; ['objekts','param'].forEach(k=>d[k]=Object.assign({},b[k],d[k]||{})); ['telpas','darbi','sezon','invIek','invPag'].forEach(k=>{ if(!Array.isArray(d[k])) d[k]=b[k]; d[k].forEach(x=>{ if(!x.id) x.id=uid(); }); }); return d; }
+function migrate(d){ const b=blankBudget(); d=d||{}; ['objekts','param'].forEach(k=>d[k]=Object.assign({},b[k],d[k]||{})); ['telpas','darbi','sezon','invIek','invPag'].forEach(k=>{ if(!Array.isArray(d[k])) d[k]=b[k]; d[k].forEach(x=>{ if(!x.id) x.id=uid(); }); }); if(!Array.isArray(d.pers)) d.pers=[]; return d; }
 function copyBudget(){
   const d=JSON.parse(JSON.stringify(S.d)); d.objekts.sagatavots=isoToday(); d.objekts.nosaukums=(d.objekts.nosaukums||'')+' (kopija)';
   S.id=null; S.meta={statuss:'Melnraksts',autors:S.user.name,versija:0}; S.d=d; S.ro=false; S.histVer=null; S.dirty=true; S.sec='objekts'; openEditor(); toast('Izveidota kopija — saglabājiet to','ok');
@@ -1187,6 +1225,7 @@ const OUT={
   iek:c=>nfmt(c.areas.iek)+' m²', ter:c=>nfmt(c.areas.ter)+' m²', cieti:c=>nfmt(c.areas.cieti)+' m²', zale:c=>nfmt(c.areas.zale)+' m²', logi:c=>nfmt(c.areas.logi)+' m²', gar:c=>nfmt(c.areas.gar)+' m²', m2:c=>c.perM2bez==null?'€ / m² —':eur4(c.perM2bez)+' / m² '+'bez PVN',
   darbiSum:c=>`${nfmt(r1(c.hA+c.hS),1)} h · ${eur(c.darbiCost)}`, sezSum:c=>`${eur(c.sezonGada)} gadā · ${eur(c.sezonMen)} mēn.`,
   invI:c=>eur(c.invIekT), invP:c=>eur(c.invPagT), inv:c=>`${eur(c.invTotal)} ÷ ${S.d.param.invMen} mēn. = ${eur(c.inv)} mēnesī`,
+  persR:(c,k)=>eurR(c.rowCalc[k]?.men), bruto:(c,k)=>eur(c.rowCalc[k]?.bruto), persSum:c=>eur(c.persMen)+' mēn.',
   fullA:c=>eur(c.fullA)+' / h', fullS:c=>eur(c.fullS)+' / h',
   minC:c=>c.minOk?'<span style="color:var(--green)">✓ '+'atbilst'+'</span>':'<span style="color:var(--red)">⚠ '+'zem min. algas'+'</span>'
 };
@@ -1224,6 +1263,7 @@ function addRow(list){
   const n={ telpas:{id:uid(),nosaukums:'',tips:'iek',m2:0},
     darbi:{id:uid(),on:true,nosaukums:'',zona:'iekštelpas',izp:'Apkopēja',src:'',m2:0,reizes:1,raziba:100},
     sezon:{id:uid(),on:true,nosaukums:'',src:'',m2:0,cena:0,reizes:1},
+    pers:{id:uid(),on:true,nosaukums:'',zona:'',src:'',m2:0,cena:0},
     invIek:{id:uid(),on:true,nosaukums:'',apraksts:'',cena:0}, invPag:{id:uid(),on:true,nosaukums:'',apraksts:'',cena:0} }[list];
   S.d[list].push(n); S.dirty=true; renderEditor();
 }
@@ -1281,7 +1321,18 @@ const PANES={
     const sz=S.d.sezon.map((x,i)=>row('sezon',x,i,`${nfmt(x.reizes)}× gadā · <span data-o="gada" data-k="${x.id}">${OUT.gada(c,x.id)}</span> gadā`,'menR')).join('');
     const add=(l,t)=>S.ro?'':`<button type="button" class="bz-link" onclick="addRow2('${l}')">+ ${t}</button>`;
     const P=S.d.param;
-    return `${dz?`<div class="u-card">${dz}</div>`:''}
+    const met=`<label class="u-field"><span>Aprēķina metode</span><select class="u-input" onchange="setMetode(this.value)" ${S.ro?'disabled':''}><option value="" ${S.d.metode==='m2'?'':'selected'}>Pēc darba stundām</option><option value="m2" ${S.d.metode==='m2'?'selected':''}>Pēc € / m² (kā Google tāmē)</option></select></label>`;
+    if(S.d.metode==='m2'){
+      const pr=S.d.pers.map((x,i)=>row('pers',x,i,`${esc(x.zona||'')} · <span data-o="area" data-k="${x.id}">${OUT.area(c,x.id)}</span> m² × ${eur4(x.cena)}`,'persR')).join('');
+      return `${met}<div class="bz-line"><span style="color:var(--u-ink-2);font-weight:800">Personāls</span><span data-o="persSum">${OUT.persSum(c)}</span></div>
+      ${pr?`<div class="u-card">${pr}</div>`:''}${S.ro?'':`<div class="bz-line"><span></span>${add('pers','Personāls')}</div>`}
+      <div class="bz-line"><span style="color:var(--u-ink-2);font-weight:800">Papildu darbi</span><span data-o="sezSum">${OUT.sezSum(c)}</span></div>
+      ${sz?`<div class="u-card">${sz}</div>`:''}${S.ro?'':`<div class="bz-line"><span></span>${add('sezon','Papildu darbs')}</div>`}
+      <div class="u-card">
+        <button type="button" class="u-row" onclick="setSec('inv')"><div class="u-t"><b>Inventārs</b><small data-o="inv">${OUT.inv(c)}</small></div>${CHEV}</button>
+        <button type="button" class="u-row" onclick="setSec('param')"><div class="u-t"><b>Parametri</b><small>VSAOI ${pctS(P.vsaoi)} · neparedzētie ${pctS(P.nepar)} · administrācija ${pctS(P.netiesas)} · PVN ${pctS(P.pvn)}</small></div>${CHEV}</button>
+      </div>`; }
+    return `${met}${dz?`<div class="u-card">${dz}</div>`:''}
       <div class="bz-line"><span data-o="darbiSum">${OUT.darbiSum(c)}</span>${add('darbi','Darbs')}</div>
       <div class="bz-line"><span style="color:var(--u-ink-2);font-weight:800">Sezonālie darbi</span><span data-o="sezSum">${OUT.sezSum(c)}</span></div>
       ${sz?`<div class="u-card">${sz}</div>`:''}
@@ -1299,6 +1350,8 @@ const PANES={
       ${uf('Nolietojums, mēn.',uin('param.invMen',{t:'n'}),'Tāmē'+': <b data-o="inv">'+OUT.inv(c)+'</b>')}`;
   },
   param(c){ const p='param.';
+    if(S.d.metode==='m2') return `<h2 class="bz-h2">Parametri</h2><p class="bz-hint">€ / m² metode: alga = m² × € / m², + VSAOI, × 13 (13. alga), + neparedzētie, + inventārs, + administrācija.</p>
+      <div class="bz-g2">${uf('VSAOI, %',uin(p+'vsaoi',{t:'pct'}))}${uf('Neparedzētie, %',uin(p+'nepar',{t:'pct'}))}${uf('Administrācija, %',uin(p+'netiesas',{t:'pct'}))}${uf('Inventāra nolietojums, mēn.',uin(p+'invMen',{t:'n'}))}${uf('Peļņa, %',uin(p+'pelna',{t:'pct'}))}${uf('PVN, %',uin(p+'pvn',{t:'pct'}))}</div>`;
     return `<h2 class="bz-h2">Parametri</h2><p class="bz-hint">2026. gada noklusējumi — mainiet tikai, ja vajag. ${`Stundas = m² × reizes ÷ ražība × (1 + ${pct(S.d.param.neprod,0)} neproduktīvais laiks).`}</p>
       <p class="u-cap" style="padding:0">Darba samaksa</p>
       <div class="bz-g2 bz-g3">${uf('Apkopēja, €/h',uin(p+'likmeA',{t:'n'}))}${uf('Sētnieks, €/h',uin(p+'likmeS',{t:'n'}))}${uf('Min. alga, €/mēn.',uin(p+'minAlga',{t:'n'}))}
@@ -1315,7 +1368,7 @@ const PANES={
     return `<div class="u-card">
         <div class="u-kv grand"><span>Cena mēnesī bez PVN</span><b>${eur(c.bezPVN)}</b></div>
         <div class="u-kv"><span>Cena gadā bez PVN</span><b>${eur(c.bezPVN*12)}</b></div>
-        <div class="u-kv"><span>Stundas mēnesī (apkopēja / sētnieks)</span><b>${nfmt(c.hA,1)} / ${nfmt(c.hS,1)} h</b></div>
+        ${c.m2?'<div class="u-kv"><span>Metode</span><b>€ / m²</b></div>':`<div class="u-kv"><span>Stundas mēnesī (apkopēja / sētnieks)</span><b>${nfmt(c.hA,1)} / ${nfmt(c.hS,1)} h</b></div>`}
         <div class="u-kv"><span>Uzk. izd. = € / dzīvokļu m² bez PVN</span><b>${c.perM2bez==null?'— (ievadiet dzīvokļu m²)':eur4(c.perM2bez)}</b></div>
         <div class="u-kv"><span>Ar PVN ${pct(S.d.param.pvn,0)} (uzziņai)</span><b>${eur(c.arPVN)} / mēn.</b></div>
       </div>
@@ -1329,7 +1382,7 @@ const PANES={
     return `<div class="u-card">
         <div class="u-kv"><span>Cena mēnesī</span><b>${eurR(c.bezPVN)}</b></div>
         <div class="u-kv"><span>€ / m²</span><b>${c.perM2bez==null?'—':(c.perM2bez.toFixed(2).replace('.',','))}</b></div>
-        <div class="u-kv"><span>Darba stundas</span><b>${Math.round(c.hA+c.hS)} h</b></div>
+        ${c.m2?'':`<div class="u-kv"><span>Darba stundas</span><b>${Math.round(c.hA+c.hS)} h</b></div>`}
         <div class="u-kv"><span>Peļņa</span><b>${pctS(P.pelna)}</b></div></div>
       <label class="u-field"><span>Komentārs</span><textarea class="u-input" id="revNote" placeholder="Nav obligāti"></textarea></label>
       <div class="u-card"><button type="button" class="u-row" onclick="setSec('tame')" style="min-height:64px"><div class="u-t"><b>Atvērt tāmi</b><small>Objekts, platības, darbi, PDF un Excel</small></div>${CHEV}</button></div>
@@ -1358,7 +1411,12 @@ function openRow(list,i){
      +`<div class="bz-g2">${uf('m²',x.src?out('area'):uin(P+'m2',{t:'n'}))}${uf('Reizes mēnesī',uin(P+'reizes',{t:'n'}))}</div>`
      +uf('Ražība, m² / h',uin(P+'raziba',{t:'n'}))
      +`<div class="bz-calc"><div><small>Stundas mēnesī</small><b data-o="h" data-k="${x.id}">${OUT.h(c,x.id)}</b></div><div><small>Izmaksas mēnesī</small><b data-o="cost" data-k="${x.id}">${OUT.cost(c,x.id)}</b></div></div>`; }
-  else if(list==='sezon'){ t='Sezonālais darbs';
+  else if(list==='pers'){ t='Personāls';
+    f=swr+uf('Amats',uin(P+'nosaukums',{ph:'piem. Apkopēja'}))+uf('Dati',uin(P+'zona',{ph:'piem. Iekštelpas'}))
+     +uf('Platība no',src('Ievadīt m²'))
+     +`<div class="bz-g2">${uf('m²',x.src?out('area'):uin(P+'m2',{t:'n'}))}${uf('€ / m² (bruto alga)',uin(P+'cena',{t:'n'}))}</div>`
+     +`<div class="bz-calc"><div><small>Bruto mēnesī</small><b data-o="bruto" data-k="${x.id}">${OUT.bruto(c,x.id)}</b></div><div><small>€ / mēn. ar visu</small><b data-o="men" data-k="${x.id}">${OUT.men(c,x.id)}</b></div></div>`; }
+  else if(list==='sezon'){ t=S.d.metode==='m2'?'Papildu darbs':'Sezonālais darbs';
     f=swr+uf('Darba nosaukums',uin(P+'nosaukums',{ph:'Sezonālais darbs'}))
      +uf('Daudzums no',src('Ievadīt (m² vai gab.)'))
      +`<div class="bz-g2">${uf('m² / gab.',x.src?out('area'):uin(P+'m2',{t:'n'}))}${uf('Cena reizē, €',uin(P+'cena',{t:'n'}))}</div>`
